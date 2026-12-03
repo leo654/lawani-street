@@ -1,0 +1,1717 @@
+[
+ {
+  "slug": "kicksjoint",
+  "title": "Kicksjoint",
+  "date": "2025-06",
+  "summary": "A culture-led sneaker marketplace identity built to move confidently across campaigns, commerce, and community.",
+  "fields": [
+   "Branding",
+   "Experience",
+   "Digital"
+  ],
+  "disciplines": [
+   "Branding",
+   "Experience",
+   "Commerce"
+  ],
+  "mark": "assets/projects/kicksjoint/images/kj1-Cq26eBnf.webp",
+  "panel": "assets/projects/kicksjoint/images/web/23-eyE2pWYy.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/kicksjoint/images/web/23-eyE2pWYy.webp",
+    "alt": "Kicksjoint identity artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/kicksjoint/images/web/kj5-CmZihZgy.webp",
+    "alt": "Kicksjoint campaign artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/kicksjoint/images/web/hero1.webp",
+    "alt": "",
+    "plain": true
+   },
+   {
+    "image": "assets/projects/kicksjoint/images/web/kj2.webp",
+    "alt": "Kicksjoint brand application",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "Founded in 2018 from a passion for basketball, Kicksjoint grew around players, collectors and fans. Its identity and experience, however, varied from one touchpoint to the next."
+   },
+   {
+    "heading": "Inner world",
+    "text": "Kicksjoint grew from basketball and the people around it: players, collectors and fans. The idea was to let that community carry the brand, not just the products."
+   },
+   {
+    "heading": "Visual world",
+    "text": "A recognisable identity built as one flexible system, so the storefront, campaigns and social read as the same brand."
+   },
+   {
+    "heading": "Execution",
+    "text": "Sneaker marketplaces often look alike. I shaped a recognisable identity and one flexible system for the storefront, campaigns and social, then paired it with a digital experience that gives community the same weight as checkout."
+   }
+  ],
+  "opening": {
+   "kind": "image",
+   "media": "assets/projects/kicksjoint/images/side-B8vMTBsm.webp",
+   "alt": "Kicksjoint editorial composition",
+   "loading": "lazy",
+   "fetchPriority": null,
+   "figureClass": "cs-story__media ll-reveal"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/logoh.png",
+     "alt": "Kicksjoint identity construction",
+     "loading": "eager",
+     "fetchPriority": "low",
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "square",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/1-C6bswRKq.webp",
+     "alt": "Kicksjoint monogram application",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/2-CMl3K3g7.png",
+     "alt": "Kicksjoint wordmark application",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/bg1-CBbMX3wQ.png",
+     "alt": "Kicksjoint identity construction",
+     "loading": "eager",
+     "fetchPriority": "low",
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "square",
+    "left": {
+     "kind": "embed",
+     "embedUrl": "KICKSJOINT_Animated_Logo_Blinds.html?embed=1&v=20261026-smoother-logo-pointer",
+     "embedTitle": "Animated Kicksjoint logo",
+     "figureClass": "cs-gallery__media--animated-icons"
+    },
+    "right": {
+     "kind": "embed",
+     "embedUrl": "kicksjoint-icons-animated-v6.html?embed=1&v=20261112-ball-single",
+     "embedTitle": "Looping Kicksjoint animated brand icons",
+     "figureClass": "cs-gallery__media--animated-icons"
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "video",
+     "media": "assets/projects/kicksjoint/video/kicksjoint-animation-4k-Bt-WlyCZ.mp4",
+     "poster": "assets/projects/kicksjoint/images/poster-kicksjoint-animation-4k-Bt-WlyCZ.webp",
+     "width": 3840,
+     "height": 2160,
+     "preload": "none"
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/7-BCq_huw1.webp",
+     "alt": "Kicksjoint campaign composition",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/shop.png",
+     "alt": "Kicksjoint monogram over an outdoor basketball court",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/hero-CcsiwF4x.webp",
+     "alt": "Kicksjoint monogram over an outdoor basketball court",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/sm.png",
+     "alt": "Kicksjoint monogram over an outdoor basketball court",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/kj2-DpnsDMuo.png",
+     "alt": "Kicksjoint identity construction",
+     "loading": "eager",
+     "fetchPriority": "low",
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "square",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/10-BLOSFOy1.png",
+     "alt": "Kicksjoint symbol study",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/10b-AsFO7K6U.webp",
+     "alt": "Kicksjoint brand detail",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "landscape",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/6-D6BcXrC_.webp",
+     "alt": "Kicksjoint graphic system",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/c2-BfP1AfKV.png",
+     "alt": "Kicksjoint presentation system",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/slide-Jl3VZMHG.png",
+     "alt": "Kicksjoint closing campaign layout",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "landscape",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/9.png",
+     "alt": "Kicksjoint digital expression",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/kicksjoint/images/23-eyE2pWYy.png",
+     "alt": "Kicksjoint campaign system",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "video",
+     "media": "assets/projects/kicksjoint/video/laceup-dramatic-4k-evuIk98W.mp4",
+     "poster": "assets/projects/kicksjoint/images/poster-laceup-dramatic-4k-evuIk98W.webp",
+     "width": 3840,
+     "height": 2160,
+     "preload": "none"
+    },
+    "rowClass": null
+   }
+  ],
+  "seo": {
+   "title": "Kicksjoint | Lawani St",
+   "description": "Kicksjoint — a culture-led identity and digital experience by Lawani St.",
+   "socialDescription": "A culture-led identity built for campaigns, commerce and community.",
+   "image": "assets/img/og/kicksjoint.jpg",
+   "imageAlt": null
+  }
+ },
+ {
+  "slug": "ademi",
+  "title": "Ademi",
+  "date": "2025-06",
+  "summary": "An expressive identity system that gives Ademi a confident rhythm across campaigns, product moments, and digital storytelling.",
+  "fields": [
+   "Branding",
+   "Campaign",
+   "Experience"
+  ],
+  "disciplines": [
+   "Branding",
+   "Art direction"
+  ],
+  "mark": "assets/projects/ademi/images/ademi1-JCu3hbMF.png",
+  "panel": "assets/projects/ademi/images/web/6.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/ademi/images/web/claypng.webp",
+    "alt": "Ademi visual system",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/ademi/images/web/1-BE4PKmdI.webp",
+    "alt": "Ademi identity artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/ademi/images/web/bg1hero.webp",
+    "alt": "Ademi brand application",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/ademi/images/web/17-wUE9_IbN.webp",
+    "alt": "Ademi pattern tote bag",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "Ademi needed an expressive identity that could give its campaigns, product moments and digital stories a confident visual rhythm."
+   },
+   {
+    "heading": "Inner world",
+    "text": "Ademi tells its story across campaigns, product moments and digital stories, so the brand needed a personality confident enough to carry all three."
+   },
+   {
+    "heading": "Visual world",
+    "text": "An expressive identity with a confident visual rhythm, flexible enough for each touchpoint to feel distinctive while staying recognisably Ademi."
+   },
+   {
+    "heading": "Execution",
+    "text": "I built a flexible identity system that lets each touchpoint feel distinctive while keeping the brand recognisable as one connected world."
+   }
+  ],
+  "opening": {
+   "kind": "image",
+   "media": "assets/projects/ademi/images/adehome.png",
+   "alt": "Ademi editorial product visual",
+   "loading": "eager",
+   "fetchPriority": null,
+   "figureClass": "cs-story__media ll-reveal"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/6.png",
+     "alt": "Ademi project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/8-Dk2mUCej.png",
+     "alt": "Ademi project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/2-BVVp_vF1.png",
+     "alt": "Ademi project visual 02",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/3-BQqKY93F.png",
+     "alt": "Ademi project visual 03",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/1-BE4PKmdI.png",
+     "alt": "Ademi project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/5-q4QtUOYr.png",
+     "alt": "Ademi project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/9-BGPLpkV2.png",
+     "alt": "Ademi project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/home1.png",
+     "alt": "Ademi project visual 06",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/bg1hero.png",
+     "alt": "Ademi project visual 07",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null,
+     "width": 1483,
+     "height": 833
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/10-DQlNGbwv.png",
+     "alt": "Ademi project visual 08",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/11b-BqQEQXZR.png",
+     "alt": "Ademi project visual 09",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/14-BTC4-Zsv.png",
+     "alt": "Ademi project visual 10",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/13-Bz2bqZeJ.png",
+     "alt": "Ademi project visual 11",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "video",
+     "media": "assets/projects/ademi/video/ademi-720-K5lW9e6R.mp4",
+     "poster": "assets/projects/ademi/images/bg1hero.webp",
+     "width": 1280,
+     "height": 722,
+     "preload": "none"
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/16-B4owQTLb.png",
+     "alt": "Ademi project visual 01",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/12-wTvKB5rG.png",
+     "alt": "Ademi project visual 12",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/15-BJTuwD67.png",
+     "alt": "Ademi project visual 13",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/ademi3-Jy-K9aFV.png",
+     "alt": "Ademi project visual 01",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/18-sJc2niWm.png",
+     "alt": "Ademi project visual 01",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/index.png",
+     "alt": "Ademi project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/ademi1.png",
+     "alt": "Ademi project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/20-0eySctBv.png",
+     "alt": "Ademi project visual 14",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/social.png",
+     "alt": "Ademi project visual 15",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/17-wUE9_IbN.webp",
+     "alt": "Ademi project visual 01",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/ademi/images/12b-jsT2cATk.png",
+     "alt": "Ademi project visual 01",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   }
+  ],
+  "seo": {
+   "title": "Ademi | Lawani St",
+   "description": "An expressive identity system built to give Ademi a confident rhythm across campaigns, product moments and digital storytelling.",
+   "socialDescription": null,
+   "image": "assets/img/og/ademi.jpg",
+   "imageAlt": null
+  }
+ },
+ {
+  "slug": "enterscale",
+  "title": "EnterScale",
+  "date": "2025-06",
+  "summary": "A strategy-led identity for a growth partner, turning operational clarity into a sharp and scalable brand system.",
+  "fields": [
+   "Strategy",
+   "Branding",
+   "Digital"
+  ],
+  "disciplines": [
+   "Strategy",
+   "Branding"
+  ],
+  "mark": "assets/projects/enterscale/images/1-DTnqEUpJ.png",
+  "panel": "assets/projects/enterscale/images/web/10b-4ilySQQw.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/enterscale/images/web/bag.webp",
+    "alt": "EnterScale identity artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/enterscale/images/web/ent-BRcqzdOq.webp",
+    "alt": "EnterScale identity artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/enterscale/images/web/right-CgRB2XbA.webp",
+    "alt": "EnterScale brand application",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/enterscale/images/web/10b-4ilySQQw.webp",
+    "alt": "EnterScale campaign artwork",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "EnterScale helps businesses move ideas toward scalable ventures. Its identity needed to make that growth ambition clear and credible."
+   },
+   {
+    "heading": "Inner world",
+    "text": "EnterScale helps businesses move ideas toward scalable ventures. The brand had to feel as clear and credible as the growth it promises."
+   },
+   {
+    "heading": "Visual world",
+    "text": "A strategy-led visual identity, from the logo to a broader brand system, built to stay consistent as the business evolves."
+   },
+   {
+    "heading": "Execution",
+    "text": "I developed a strategy-led visual identity, from logo to a broader brand system, built to create a consistent presence and evolve with the business."
+   }
+  ],
+  "opening": {
+   "kind": "image",
+   "media": "assets/projects/enterscale/images/stroke.png",
+   "alt": "EnterScale growth made visible",
+   "loading": "eager",
+   "fetchPriority": null,
+   "figureClass": "cs-story__media ll-reveal"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/1-DTnqEUpJ.png",
+     "alt": "EnterScale project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/1b-4NTdIScn.png",
+     "alt": "EnterScale project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/left2-JHDyzQpg.webp",
+     "alt": "EnterScale project visual 02",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/right-CgRB2XbA.webp",
+     "alt": "EnterScale project visual 03",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/4-Cup1nSHx.png",
+     "alt": "EnterScale project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/5-DUbP7Klb.png",
+     "alt": "EnterScale project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/Ar.png",
+     "alt": "EnterScale project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/10-B86s4UwU.png",
+     "alt": "EnterScale project visual 06",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/13-DUtXfd-u.png",
+     "alt": "EnterScale project visual 07",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/7a-FB8nQo02.png",
+     "alt": "EnterScale project visual 08",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/left1b-BnlGR8mw.png",
+     "alt": "EnterScale project visual 09",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/9-JSN_Ki2c.png",
+     "alt": "EnterScale project visual 10",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/10b-4ilySQQw.png",
+     "alt": "EnterScale project visual 11",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/flask.png",
+     "alt": "EnterScale project visual 10",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/bag.png",
+     "alt": "EnterScale project visual 11",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/enterscale/images/station.png",
+     "alt": "EnterScale project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   }
+  ],
+  "seo": {
+   "title": "EnterScale | Lawani St",
+   "description": "A strategy-led identity for a growth partner, translating operational clarity into a sharp and scalable brand system.",
+   "socialDescription": null,
+   "image": "assets/img/og/enterscale.jpg",
+   "imageAlt": null
+  }
+ },
+ {
+  "slug": "vatug",
+  "title": "VatuG",
+  "date": "2025-06",
+  "summary": "A flexible identity and digital toolkit that gives VatuG more clarity, consistency, and confidence at every customer touchpoint.",
+  "fields": [
+   "Branding",
+   "Digital",
+   "Product"
+  ],
+  "disciplines": [
+   "Identity",
+   "Digital"
+  ],
+  "mark": "assets/projects/vatug/images/vatug-CYO_Xzgn.png",
+  "panel": "assets/projects/vatug/images/web/vatug-CYO_Xzgn.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/vatug/images/web/vatug-CYO_Xzgn.webp",
+    "alt": "VatuG identity artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/vatug/images/web/right-CZEB_MTx.webp",
+    "alt": "VatuG digital product",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/vatug/images/web/3dlogo.webp",
+    "alt": "VatuG brand application",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/vatug/images/web/bgt.webp",
+    "alt": "VatuG campaign artwork",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "VatuG needed a digital-first identity with a strong product edge—one that could signal trust, momentum and technical ambition."
+   },
+   {
+    "heading": "Inner world",
+    "text": "VatuG sits between trust and momentum. The brand needed to feel dependable and technically ambitious at once."
+   },
+   {
+    "heading": "Visual world",
+    "text": "A digital-first visual system with a strong product edge: confident enough to stand apart, clear enough to support the product experience."
+   },
+   {
+    "heading": "Execution",
+    "text": "I built the visual system around that balance: confident enough to stand apart, clear enough to support the product experience."
+   }
+  ],
+  "opening": {
+   "kind": "image",
+   "media": "assets/projects/vatug/images/vatug-_QpiRmjL.png",
+   "alt": "VatuG digital identity system",
+   "loading": "eager",
+   "fetchPriority": null,
+   "figureClass": "cs-story__media ll-reveal"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/1-CmEwjFYK.png",
+     "alt": "VatuG project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/3-CXx8g8Tt.png",
+     "alt": "VatuG project visual 02",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/6-GERg8_N_.png",
+     "alt": "VatuG project visual 03",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/font.png",
+     "alt": "VatuG project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/4-FmMavCiE.png",
+     "alt": "VatuG project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/7-BwDX9RJu.webp",
+     "alt": "VatuG project visual 06",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/8-2iXqfKMZ.webp",
+     "alt": "VatuG project visual 07",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/9-BgivhN5-.png",
+     "alt": "VatuG project visual 08",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/10-d_Gf12JT.png",
+     "alt": "VatuG project visual 09",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/11-BHrm_Xbw.webp",
+     "alt": "VatuG project visual 10",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/12-sSWlNi7I.webp",
+     "alt": "VatuG project visual 11",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/13-CJa-AKos.webp",
+     "alt": "VatuG project visual 12",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/stn-DrSq4zcw.webp",
+     "alt": "VatuG project visual 13",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/first-9IJoV1bb.png",
+     "alt": "VatuG project visual 14",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/right-CZEB_MTx.png",
+     "alt": "VatuG project visual 15",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/vatug/images/13b-CTcFTwUu.webp",
+     "alt": "VatuG project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   }
+  ],
+  "seo": {
+   "title": "VatuG | Lawani St",
+   "description": "A digital-first identity with a strong product edge, designed to communicate trust, momentum and technical ambition.",
+   "socialDescription": null,
+   "image": "assets/img/og/vatug.jpg",
+   "imageAlt": null
+  }
+ },
+ {
+  "slug": "dsl",
+  "title": "Doorstep Logistics",
+  "date": "2025-06",
+  "summary": "A service and product experience that makes logistics feel simpler, more transparent, and easier to trust from booking to delivery.",
+  "fields": [
+   "Strategy",
+   "Experience",
+   "Product"
+  ],
+  "disciplines": [
+   "Product",
+   "Experience"
+  ],
+  "mark": "assets/projects/dsl/images/Artboard22-CwtQ9zpa.png",
+  "panel": "assets/projects/dsl/images/web/hero-CyDgLXdC.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/dsl/images/web/Artboard22-CwtQ9zpa.webp",
+    "alt": "Doorstep Logistics identity",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/dsl/images/web/ui-a0uQBlac.webp",
+    "alt": "Doorstep Logistics interface",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/dsl/images/web/21-Ddg6hQJ9.webp",
+    "alt": "Doorstep Logistics product experience",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/dsl/images/web/laptop-D-H7bZW3.webp",
+    "alt": "Doorstep Logistics website",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "Doorstep Logistics needed an identity and product interface that could communicate speed and reliability while making the customer experience clearer."
+   },
+   {
+    "heading": "Inner world",
+    "text": "Doorstep Logistics is about speed and reliability. The brand needed to make both feel obvious to the customer."
+   },
+   {
+    "heading": "Visual world",
+    "text": "One visual language shared by the service identity and the product interface, so the journey feels clearer from the first interaction."
+   },
+   {
+    "heading": "Execution",
+    "text": "I brought the service identity and interface into one digital experience, designed to make the journey easier to understand from the first interaction."
+   }
+  ],
+  "opening": {
+   "kind": "image",
+   "media": "assets/projects/dsl/images/ui-a0uQBlac.png",
+   "alt": "Doorstep Logistics product experience",
+   "loading": "eager",
+   "fetchPriority": null,
+   "figureClass": "cs-story__media ll-reveal"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/bg1-CofLDtqD.png",
+     "alt": "Doorstep Logistics project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/bg-DoQhsofZ.png",
+     "alt": "Doorstep Logistics project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/hero.png",
+     "alt": "Doorstep Logistics project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/4c-ADdWLdo3.png",
+     "alt": "Doorstep Logistics project visual 02",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/pg1-DycLvICw.png",
+     "alt": "Doorstep Logistics project visual 03",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/pg3-CtAJwBbC.png",
+     "alt": "Doorstep Logistics project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/social-DX8odkK6.png",
+     "alt": "Doorstep Logistics project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/5c-DbW18cjU.png",
+     "alt": "Doorstep Logistics project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/Artboard 1-02-gu93xijv.png",
+     "alt": "Doorstep Logistics project visual 06",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/Artboard 1-03-CVNR3BzJ.png",
+     "alt": "Doorstep Logistics project visual 07",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/21-Ddg6hQJ9.webp",
+     "alt": "Doorstep Logistics project visual 08",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/22-DkAEj9fq.png",
+     "alt": "Doorstep Logistics project visual 09",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/dsl/images/inv-BiSVlqyE.png",
+     "alt": "Doorstep Logistics project visual 10",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "video",
+     "media": "assets/projects/dsl/video/dsl-720-BgcIMOTO.mp4",
+     "poster": "assets/projects/dsl/images/hero-CyDgLXdC.webp",
+     "width": 1280,
+     "height": 724,
+     "preload": "none"
+    }
+   }
+  ],
+  "seo": {
+   "title": "Doorstep Logistics | Lawani St",
+   "description": "A logistics identity and product interface shaped around speed, reliability and a cleaner customer experience.",
+   "socialDescription": null,
+   "image": "assets/img/og/dsl.jpg",
+   "imageAlt": null
+  }
+ },
+ {
+  "slug": "tyol",
+  "title": "TYOL",
+  "date": "2025-06",
+  "summary": "A campaign world designed to make lagos feel visible, participatory, and culturally alive across content, events, and social moments.",
+  "fields": [
+   "Branding",
+   "Campaign",
+   "Content"
+  ],
+  "disciplines": [
+   "Campaign",
+   "Content"
+  ],
+  "mark": "assets/projects/tyol/images/tyol-C7GGi9ne.png",
+  "panel": "assets/projects/tyol/images/web/bg-CADNc8dW.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/tyol/images/web/tyol-C7GGi9ne.webp",
+    "alt": "TYOL campaign artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/tyol/images/web/2b-CN9nfJV8.webp",
+    "alt": "TYOL editorial artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/tyol/images/web/1a-CV0NDyPR.webp",
+    "alt": "TYOL campaign landscape",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/tyol/images/web/bg-CADNc8dW.webp",
+    "alt": "TYOL content system",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "The Yellow of Lagos needed a campaign system to carry emotional storytelling across content, visuals and launch moments."
+   },
+   {
+    "heading": "Inner world",
+    "text": "The Yellow of Lagos is built on emotional storytelling. The idea was one recognisable world, with room for each story to feel personal."
+   },
+   {
+    "heading": "Visual world",
+    "text": "A campaign system across content, visuals and launch moments, held together by one recognisable look."
+   },
+   {
+    "heading": "Execution",
+    "text": "I shaped the work as one recognisable world, while leaving each story and moment room to feel personal."
+   }
+  ],
+  "opening": {
+   "kind": "video",
+   "media": "assets/projects/tyol/video/tyol-DuxsMtZx.mp4",
+   "poster": "assets/projects/tyol/images/poster-tyol-DuxsMtZx.webp",
+   "width": 540,
+   "height": 540,
+   "preload": "metadata"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/bg2-D7-5KpXc.png",
+     "alt": "TYOL project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "component",
+     "component": "tyol-logo"
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/1a-CV0NDyPR.png",
+     "alt": "TYOL project visual 03",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/3-NtH9vc-Y.png",
+     "alt": "TYOL project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/13-CI9QnX5Z.png",
+     "alt": "TYOL project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/bg33-BVH91tmE.webp",
+     "alt": "TYOL project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/1-CG4mH9XZ.webp",
+     "alt": "TYOL project visual 06",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/9-BQwo7RkI.png",
+     "alt": "TYOL project visual 07",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/2a-Tq1ROrWA.png",
+     "alt": "TYOL project visual 08",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/side2-klqskq0h.png",
+     "alt": "TYOL project visual 09",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/10a-DZOIP4_l.png",
+     "alt": "TYOL project visual 10",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/2b-CN9nfJV8.png",
+     "alt": "TYOL project visual 11",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/side2-klqskq0h.png",
+     "alt": "TYOL project visual 12",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/2f-DmNAxymG.webp",
+     "alt": "TYOL project visual 13",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/2c-BCxSJcgv.webp",
+     "alt": "TYOL project visual 14",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/tyol/images/7-CIY0G4WC.webp",
+     "alt": "TYOL project visual 15",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   }
+  ],
+  "seo": {
+   "title": "TYOL | Lawani St",
+   "description": "A campaign system for The Yellow of Lagos, created to carry emotional storytelling across content, visuals and launch moments.",
+   "socialDescription": null,
+   "image": "assets/img/og/tyol.jpg",
+   "imageAlt": null
+  }
+ },
+ {
+  "slug": "bpm",
+  "title": "Beat Per Minute",
+  "date": "2025-06",
+  "summary": "A high-energy identity and campaign system that turns rhythm, performance, and nightlife culture into a recognisable visual pulse.",
+  "fields": [
+   "Branding",
+   "Campaign",
+   "Content"
+  ],
+  "disciplines": [
+   "Branding",
+   "Music"
+  ],
+  "mark": "assets/projects/bpm/images/bpm2-B-3U8Xip.webp",
+  "panel": "assets/projects/bpm/images/web/bpmjjj-DIgpfPTf.webp",
+  "listGallery": [
+   {
+    "image": "assets/projects/bpm/images/web/bpm2-B-3U8Xip.webp",
+    "alt": "Beat Per Minute identity artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/bpm/images/web/dj1-feJlXmXt.webp",
+    "alt": "Beat Per Minute event photography",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/bpm/images/web/dj2-vmux5N_i.webp",
+    "alt": "Beat Per Minute performance artwork",
+    "plain": false
+   },
+   {
+    "image": "assets/projects/bpm/images/web/bpm1-BID9Q6oi.webp",
+    "alt": "Beat Per Minute campaign application",
+    "plain": false
+   }
+  ],
+  "story": [
+   {
+    "heading": "Discovery",
+    "text": "Beat Per Minute needed a music-led identity that could hold the energy of the project across digital experiences, events and community touchpoints."
+   },
+   {
+    "heading": "Inner world",
+    "text": "Beat Per Minute is led by music. The brand needed to hold the energy of the project and the pulse of its community."
+   },
+   {
+    "heading": "Visual world",
+    "text": "A flexible visual rhythm that carries the same pulse from digital experiences to events and community touchpoints."
+   },
+   {
+    "heading": "Execution",
+    "text": "I built a flexible visual rhythm that carries the same pulse from one context to the next, giving each expression room to move while keeping it recognisably BPM."
+   }
+  ],
+  "opening": {
+   "kind": "video",
+   "media": "assets/projects/bpm/video/bpm-720-CFZWbfdk.mp4",
+   "poster": "assets/projects/bpm/images/bpm-BNEU7knP.webp",
+   "width": 1280,
+   "height": 720,
+   "preload": "none"
+  },
+  "gallery": [
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/bpm/images/bpm2-B-3U8Xip.webp",
+     "alt": "Beat Per Minute project visual 01",
+     "loading": "eager",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "embed",
+     "embedUrl": "bpm3.html?embed=1",
+     "embedTitle": "Animated Beat Per Minute logo",
+     "figureClass": null
+    },
+    "rowClass": "cs-gallery__row--bpm-animation"
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/bpm/images/dj1-feJlXmXt.webp",
+     "alt": "Beat Per Minute project visual 02",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/bpm/images/dj2-vmux5N_i.webp",
+     "alt": "Beat Per Minute project visual 03",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "pair",
+    "shape": "normal",
+    "left": {
+     "kind": "image",
+     "media": "assets/projects/bpm/images/bpmjjj-DIgpfPTf.webp",
+     "alt": "Beat Per Minute project visual 04",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "right": {
+     "kind": "image",
+     "media": "assets/projects/bpm/images/bpm1-BID9Q6oi.webp",
+     "alt": "Beat Per Minute project visual 05",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    }
+   },
+   {
+    "blockType": "feature",
+    "item": {
+     "kind": "image",
+     "media": "assets/projects/bpm/images/bpm-BNEU7knP.webp",
+     "alt": "Beat Per Minute project visual 06",
+     "loading": "lazy",
+     "fetchPriority": null,
+     "figureClass": null
+    },
+    "rowClass": null
+   }
+  ],
+  "seo": {
+   "title": "Beat Per Minute | Lawani St",
+   "description": "A music-led identity with a flexible visual rhythm for digital experiences, events and community touchpoints.",
+   "socialDescription": null,
+   "image": "assets/img/og/bpm.jpg",
+   "imageAlt": null
+  }
+ }
+]

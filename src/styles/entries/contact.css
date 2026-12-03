@@ -1,0 +1,136 @@
+@import "./marks/contact.css";
+@import "../design-tokens.css";
+@import "../design-tokens-standard.css";
+@import "../text-measure.css";
+@import "../lamalama-ui-site.css";
+@import "../motion-system.css";
+@import "../motion-kit.css";
+@import "../pitchdeck-overlay.css";
+@import "../contact-page.css";
+@import "../theme-system.css";
+@import "../site-font.css";
+@import "../cookie-consent.css";
+@import "../ui-polish.css";
+
+@import "../button-system.css";
+
+@import "../menu-system.css";
+@import "../site-footer.css";
+@import "../button-unified.css";
+@import "../site-polish.css";
+@import "../type-grid.css";
+
+/* Keep the contact controls crisp on the light editorial surface. */
+html body.ll-contact-page {
+  --ll-glass-control-surface: transparent;
+  --ll-glass-control-line: rgba(var(--ll-brand-charcoal-rgb), 0.28);
+  --ll-glass-control-ink: var(--ll-brand-charcoal);
+  --ll-glass-control-hover: var(--ll-orange);
+  --ll-glass-control-hover-line: var(--ll-orange);
+  --ll-glass-control-hover-ink: var(--ll-brand-charcoal);
+  --ll-button-surface: transparent;
+  --ll-button-ink: var(--ll-brand-charcoal);
+  --ll-button-hover-surface: var(--ll-orange);
+  --ll-button-hover-ink: var(--ll-brand-charcoal);
+}
+
+html body.ll-contact-page .project-form__button {
+  height: var(--ll-control-height, 50px) !important;
+  min-height: var(--ll-control-height, 50px) !important;
+  background: transparent !important;
+  color: var(--ll-brand-charcoal);
+  border-color: rgba(var(--ll-brand-charcoal-rgb), 0.36);
+}
+
+html body.ll-contact-page .project-form__button:not(.project-form__button--secondary) {
+  --ll-glass-control-hover: var(--ll-orange);
+  --ll-glass-control-hover-line: var(--ll-orange);
+  --ll-glass-control-hover-ink: var(--ll-brand-charcoal);
+}
+
+/* Keep the contact card in the site's Gridlite type system and uppercase treatment. */
+html body.ll-contact-page .contact-card *:not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab):not(:is(
+  .ll-button,
+  .ll-action-link,
+  .cs-footer__actions a,
+  .ll-deck-contact a,
+  .ll-service-product__cta,
+  .ll-footer__project-cta > a,
+  .project-form__button,
+  .project-form__option,
+  .lwa-filter button,
+  .ll-button *,
+  .ll-action-link *,
+  .cs-footer__actions a *,
+  .ll-deck-contact a *,
+  .ll-service-product__cta *,
+  .ll-footer__project-cta > a *,
+  .project-form__button *,
+  .project-form__option *,
+  .lwa-filter button *,
+  h1,
+  h1 *,
+  .contact-kicker,
+  .contact-kicker *,
+  .contact-email-alternative,
+  .contact-email-alternative *,
+  .contact-form__privacy,
+  .contact-form__privacy *
+)) {
+  font-family: "Gridlite", sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+}
+
+/* The headline and the intro and note copy keep the site's body weight and uppercase treatment (the controls stay at 600).
+   The card-wide rule in contact-page.css still supplies the family and uppercase. */
+
+/* Keep the primary action high-contrast against global button treatments. */
+html body.ll-contact-page .contact-card .contact-form__submit {
+  background: var(--ll-brand-cream) !important;
+  color: var(--ll-brand-charcoal) !important;
+  border-color: var(--ll-brand-cream) !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__submit:hover {
+  background: transparent !important;
+  color: var(--ll-brand-cream) !important;
+}
+
+/* Prevent global action-button states from recoloring the custom select. */
+html body.ll-contact-page .contact-card .contact-form__select-trigger,
+html body.ll-contact-page .contact-card .contact-form__select-trigger:hover,
+html body.ll-contact-page .contact-card .contact-form__select-trigger:focus,
+html body.ll-contact-page .contact-card .contact-form__select-trigger:active {
+  background: transparent !important;
+  color: var(--ll-brand-cream) !important;
+  border-color: rgba(var(--ll-brand-cream-rgb), 0.24) !important;
+  box-shadow: none !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__select-option,
+html body.ll-contact-page .contact-card .contact-form__select-option > span {
+  background: transparent !important;
+  color: var(--ll-brand-cream) !important;
+  box-shadow: none !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__select-option:hover,
+html body.ll-contact-page .contact-card .contact-form__select-option:focus-visible,
+html body.ll-contact-page .contact-card .contact-form__select-option[aria-selected="true"],
+html body.ll-contact-page .contact-card .contact-form__select-option:hover > span,
+html body.ll-contact-page .contact-card .contact-form__select-option:focus-visible > span,
+html body.ll-contact-page .contact-card .contact-form__select-option[aria-selected="true"] > span {
+  background: var(--ll-brand-cream) !important;
+  color: var(--ll-brand-charcoal) !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__select-option > span:last-child {
+  color: rgba(var(--ll-brand-cream-rgb), 0.48) !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__select-option:hover > span:last-child,
+html body.ll-contact-page .contact-card .contact-form__select-option:focus-visible > span:last-child,
+html body.ll-contact-page .contact-card .contact-form__select-option[aria-selected="true"] > span:last-child {
+  color: rgba(var(--ll-brand-charcoal-rgb), 0.58) !important;
+}

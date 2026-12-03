@@ -1,0 +1,46 @@
+/* Desktop résumé slide: match the compact, top-led reference composition. */
+
+@media (min-width: 981px) and (hover: hover) and (pointer: fine) {
+  html body.ll-deck-page.ll-pitch-page {
+    background-color: #f2f1ec;
+    background-image: repeating-conic-gradient(#c9c9c6 0% 25%, #f2f1ec 0% 50%);
+    background-position: 0 0;
+    background-size: 12px 12px;
+  }
+
+  html body.ll-deck-page.ll-pitch-page .ll-deck {
+    inset: 5px;
+    background: #f2f1ec;
+  }
+
+  html body.ll-deck-page.ll-pitch-page .ll-deck__stage {
+    border-radius: 0;
+  }
+
+  html body.ll-deck-page.ll-pitch-page .ll-deck__menu-toggle {
+    top: 18px;
+    left: 16px;
+    right: auto;
+    width: 60px;
+    height: 60px;
+    background: rgba(242, 241, 236, 0.84);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  html body.ll-deck-page.ll-pitch-page .ll-deck__menu-icon {
+    width: 20px;
+  }
+
+  html body.ll-deck-page.ll-pitch-page .ll-deck__menu-icon i {
+    height: 2px;
+  }
+
+  html body.ll-deck-page.ll-pitch-page .ll-deck__close {
+    top: 18px;
+    right: 16px;
+    width: 60px;
+    height: 60px;
+    background: rgba(242, 241, 236, 0.84);
+  }
+}

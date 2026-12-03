@@ -1,0 +1,100 @@
+{
+ "home": {
+  "title": "Lawani St | Independent Creative Studio",
+  "path": "/",
+  "description": "Lawani St is an independent creative studio building distinctive identities, digital products, and experiences.",
+  "socialDescription": "Distinctive identities, digital products, and experiences for ambitious brands.",
+  "imageAlt": "Lawani St — independent creative studio",
+  "themeColor": "#efeee8"
+ },
+ "work": {
+  "title": "Selected Work | Lawani St — Independent Creative Studio",
+  "path": "/work",
+  "description": "Selected identities, digital products, and campaigns created for ambitious brands by Lawani St.",
+  "themeColor": "#e8e7e1"
+ },
+ "ademi": {
+  "title": "Ademi | Lawani St",
+  "path": "/ademi",
+  "description": "An expressive identity system built to give Ademi a confident rhythm across campaigns, product moments and digital storytelling.",
+  "image": "assets/img/og/ademi.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "bpm": {
+  "title": "Beat Per Minute | Lawani St",
+  "path": "/bpm",
+  "description": "A music-led identity with a flexible visual rhythm for digital experiences, events and community touchpoints.",
+  "image": "assets/img/og/bpm.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "dsl": {
+  "title": "Doorstep Logistics | Lawani St",
+  "path": "/dsl",
+  "description": "A logistics identity and product interface shaped around speed, reliability and a cleaner customer experience.",
+  "image": "assets/img/og/dsl.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "enterscale": {
+  "title": "EnterScale | Lawani St",
+  "path": "/enterscale",
+  "description": "A strategy-led identity for a growth partner, translating operational clarity into a sharp and scalable brand system.",
+  "image": "assets/img/og/enterscale.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "kicksjoint": {
+  "title": "Kicksjoint | Lawani St",
+  "path": "/kicksjoint",
+  "description": "Kicksjoint — a culture-led identity and digital experience by Lawani St.",
+  "socialDescription": "A culture-led identity built for campaigns, commerce and community.",
+  "image": "assets/img/og/kicksjoint.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "tyol": {
+  "title": "TYOL | Lawani St",
+  "path": "/tyol",
+  "description": "A campaign system for The Yellow of Lagos, created to carry emotional storytelling across content, visuals and launch moments.",
+  "image": "assets/img/og/tyol.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "vatug": {
+  "title": "VatuG | Lawani St",
+  "path": "/vatug",
+  "description": "A digital-first identity with a strong product edge, designed to communicate trust, momentum and technical ambition.",
+  "image": "assets/img/og/vatug.jpg",
+  "type": "article",
+  "themeColor": "#e8e7e1"
+ },
+ "contact": {
+  "title": "Start a Project | Lawani St",
+  "path": "/contact",
+  "description": "Start a project with Lawani St. Share the ambition, scope, timeline, and what success should look like.",
+  "socialDescription": "Tell me what you are building. I will reply with clear next steps.",
+  "themeColor": "#0b0d0c"
+ },
+ "privacy": {
+  "title": "Privacy & Cookies | Lawani St",
+  "path": "/privacy",
+  "description": "How Lawani St handles project inquiries, email drafts, and cookie preferences on this website.",
+  "themeColor": "#f4f2ec"
+ },
+ "notFound": {
+  "title": "Page not found | Lawani St",
+  "description": "The requested page could not be found.",
+  "themeColor": "#000000",
+  "robots": "noindex, follow"
+ },
+ "pitchdeck": {
+  "title": "Resume | Lawani St",
+  "path": "/pitchdeck",
+  "description": "The Lawani St resume: experience, capabilities, selected work, and ways to collaborate.",
+  "socialDescription": "A sharp look at the Lawani St studio, its thinking, capabilities, work, and working style.",
+  "imageAlt": "Lawani St — independent creative studio",
+  "themeColor": "#070807"
+ }
+}

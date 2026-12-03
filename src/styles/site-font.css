@@ -1,0 +1,200 @@
+/* Typography and shared controls; use design-tokens.css for foundation values. */
+
+html body,
+html body :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption,
+  legend,
+  summary,
+  time,
+  small,
+  strong,
+  em,
+  cite,
+  th,
+  td,
+  [role="button"],
+  [class*="__title"],
+  [class*="__heading"],
+  [class*="__label"],
+  [class*="__text"],
+  [class*="__meta"],
+  [class*="__kicker"],
+  .H1,
+  .H2,
+  .hero-title,
+  .work-title,
+  .work-title-text,
+  .work-hero__masthead,
+  .ll-label
+),
+html body :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  button,
+  label,
+  li,
+  blockquote,
+  figcaption,
+  [role="button"],
+  [class*="__title"],
+  [class*="__heading"],
+  [class*="__label"],
+  [class*="__text"],
+  [class*="__meta"],
+  [class*="__kicker"],
+  .H1,
+  .H2,
+  .hero-title,
+  .work-title,
+  .work-title-text,
+  .work-hero__masthead,
+  .ll-label
+) :not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab) {
+  font-family: "Gridlite", sans-serif !important;
+}
+
+html body {
+  font-size: var(--ll-type-body);
+  line-height: var(--ll-leading-body);
+/*   font-weight: 700; */
+}
+
+html body,
+html body *:not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab):not(:is(
+  .ll-button,
+  .ll-action-link,
+  .cs-footer__actions a,
+  .ll-deck-contact a,
+  .ll-service-product__cta,
+  .ll-footer__project-cta > a,
+  .project-form__button,
+  .project-form__option,
+  .lwa-filter button,
+  .ll-button *,
+  .ll-action-link *,
+  .cs-footer__actions a *,
+  .ll-deck-contact a *,
+  .ll-service-product__cta *,
+  .ll-footer__project-cta > a *,
+  .project-form__button *,
+  .project-form__option *,
+  .lwa-filter button *
+)) {
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
+html body :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+html body:not(:where(body).ll-deck-page) h1 {
+  font-size: var(--ll-type-h1) !important;
+  line-height: var(--ll-leading-h1);
+  letter-spacing: var(--ll-ls-tight);
+}
+
+html body:not(:where(body).ll-deck-page) h2 {
+  font-size: var(--ll-type-h2) !important;
+  line-height: var(--ll-leading-h2);
+  letter-spacing: var(--ll-ls-tight);
+}
+
+html body:not(:where(body).ll-deck-page) h3 {
+  font-size: var(--ll-type-h3) !important;
+  line-height: var(--ll-leading-h3);
+  letter-spacing: -0.02em;
+}
+
+html body:not(:where(body).ll-deck-page) h4 {
+  font-size: var(--ll-type-h4) !important;
+  line-height: var(--ll-leading-h4);
+  letter-spacing: -0.01em;
+}
+
+html body:not(:where(body).ll-deck-page) :is(h5, h6) {
+  font-size: var(--ll-type-body) !important;
+  line-height: var(--ll-leading-h4);
+  letter-spacing: 0;
+}
+
+html body.case-study h1.cs-title {
+  font-size: var(--ll-type-project-title) !important;
+}
+
+html body :is(p, li, dd, dt, blockquote, figcaption) {
+  font-weight: 700;
+}
+
+html body :is(.ll-label, [class*="__eyebrow"], [class*="__meta"], [class*="__kicker"]) {
+  font-size: var(--ll-type-compact-metadata);
+  line-height: var(--ll-leading-label);
+  letter-spacing: var(--ll-ls-wide);
+}
+
+html body :is(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], .ll-button) {
+  font-size: var(--ll-type-button);
+  line-height: var(--ll-leading-button);
+}
+
+.ll-arrow-glyph {
+  display: inline-grid;
+  place-items: center;
+  overflow: visible;
+  font-family: "Gridlite", sans-serif !important;
+  font-size: var(--ll-text-10);
+  letter-spacing: 0;
+  line-height: 1;
+  text-align: center;
+  color: currentColor;
+  stroke: none;
+}
+
+.ll-arrow-glyph__character {
+  display: block;
+  line-height: 1;
+}
+
+.ll-arrow-glyph--left .ll-arrow-glyph__character {
+  transform: rotate(180deg);
+}
+
+.ll-arrow-glyph--down .ll-arrow-glyph__character {
+  transform: rotate(90deg);
+}
+
+.ll-arrow-glyph--up .ll-arrow-glyph__character {
+  transform: rotate(-90deg);
+}
+
+.ll-arrow-glyph--up-right .ll-arrow-glyph__character {
+  transform: rotate(-45deg);
+}
+
+.ll-arrow-glyph--chevron-down .ll-arrow-glyph__character {
+  font-size: 0.85em;
+}

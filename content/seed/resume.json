@@ -1,0 +1,284 @@
+{
+ "cv": {
+  "name": "Leonard Lawani",
+  "portrait": "assets/site/pitchdeck/images/lion-BMKLQASZ.png",
+  "portraitAlt": "Leonard Lawani",
+  "portraitWidth": 1122,
+  "portraitHeight": 1402,
+  "email": "leonardlawani@gmail.com",
+  "phone": "+44 734439 6926",
+  "linkedinUrl": "https://www.linkedin.com/in/leonardlawani/",
+  "linkedinLabel": "LinkedIn · leonardlawani",
+  "headline": "Senior Brand Designer & Creative Lead · 9+ years",
+  "summary": "Senior Brand Designer and Creative Lead with 9+ years helping startups and growth-stage companies turn complex products into distinctive, commercially effective brands. Experienced leading multidisciplinary teams across fintech, technology, lifestyle, sports and consumer sectors.\n\nCombines design leadership with a background in technology and business systems to connect brand, product and growth.",
+  "education": [
+   {
+    "label": "BSc",
+    "school": "Middlesex University London",
+    "course": "Management Information Systems"
+   }
+  ],
+  "skills": [
+   {
+    "label": "Core expertise",
+    "value": "Brand identity design · Visual identity systems · Creative direction · Brand strategy · Campaign and marketing design · Art direction · Motion design · Design systems · Visual storytelling · UX/UI design"
+   },
+   {
+    "label": "Software",
+    "value": "Figma · Adobe Creative Suite · After Effects · Illustrator · Photoshop · InDesign"
+   },
+   {
+    "label": "Leadership",
+    "value": "Communication · Problem solving · Mentorship"
+   }
+  ],
+  "experience": [
+   {
+    "years": "2024–2025",
+    "role": "Icanopii · Canada — Creative Lead"
+   },
+   {
+    "years": "2024",
+    "role": "Arveety Limited · London — Lead Designer"
+   },
+   {
+    "years": "2023",
+    "role": "Kicksjoint — Creative Director"
+   },
+   {
+    "years": "2022",
+    "role": "Tinkbod — Graphic Designer"
+   },
+   {
+    "years": "2020–2021",
+    "role": "Enterscale — Design Lead"
+   },
+   {
+    "years": "2015–2018",
+    "role": "Koophouse — Creative Lead"
+   }
+  ],
+  "chapter": {
+   "label": "Résumé",
+   "thumb": "assets/site/pitchdeck/images/leo-B8lGBeQC.png",
+   "width": 695,
+   "height": 600
+  }
+ },
+ "services": {
+  "heading": "Expertise",
+  "items": [
+   {
+    "name": "Branding",
+    "anchor": "branding",
+    "kicker": "[ Brand identity ]",
+    "line": "Strategy, identity and systems",
+    "description": "Distinctive brand foundations made to clarify what you stand for, sharpen how you show up and keep every touchpoint working as one.",
+    "image": "assets/site/pitchdeck/images/brand-C4k3QnUC.png",
+    "imageAlt": "White ceramic bottle with a blank label",
+    "width": 1127,
+    "height": 1396,
+    "engagements": [
+     {
+      "label": "Brand launch",
+      "reason": "Brand identity"
+     },
+     {
+      "label": "Identity refresh",
+      "reason": "Brand identity"
+     },
+     {
+      "label": "Campaign system",
+      "reason": "Campaign"
+     }
+    ],
+    "included": "Brand identity, logo design, campaign systems, motion, photo and video direction, and 3D.",
+    "process": "Discovery and strategy lead into a focused identity system, production toolkit and practical rollout guidance.",
+    "bestFor": "New ventures, repositioning, launches and teams ready for a clearer, more consistent presence."
+   },
+   {
+    "name": "Digital Design",
+    "anchor": "digital",
+    "kicker": "[ Digital design ]",
+    "line": "Products, platforms and commerce",
+    "description": "Clear digital experiences that turn complex journeys into useful, intuitive products people understand and want to use.",
+    "image": "assets/site/pitchdeck/images/markt-BNYhO1Dd.webp",
+    "imageAlt": "Ceramic burger sculpture",
+    "width": 1254,
+    "height": 1254,
+    "engagements": [
+     {
+      "label": "Website experience",
+      "reason": "Website"
+     },
+     {
+      "label": "Digital product",
+      "reason": "Digital product"
+     },
+     {
+      "label": "E-commerce platform",
+      "reason": "Website"
+     }
+    ],
+    "included": "Digital strategy, content UI/UX, product design, art direction, visual design and e-commerce.",
+    "process": "Journeys and requirements are shaped into prototypes, a scalable interface system and production-ready design.",
+    "bestFor": "Websites, platforms and products that need stronger usability, clearer hierarchy and a distinctive visual voice."
+   },
+   {
+    "name": "Marketing",
+    "anchor": "marketing",
+    "kicker": "[ Growth systems ]",
+    "line": "Campaigns, content and demand",
+    "description": "Joined-up marketing systems that translate a strong proposition into campaigns, content and demand people can act on.",
+    "image": "assets/site/pitchdeck/images/bgu-Dk8qzQzh.webp",
+    "imageAlt": "Ceramic tote bag",
+    "width": 1186,
+    "height": 1327,
+    "engagements": [
+     {
+      "label": "Growth campaign",
+      "reason": "Campaign"
+     },
+     {
+      "label": "B2B demand engine",
+      "reason": "Campaign"
+     },
+     {
+      "label": "Always-on content",
+      "reason": "Campaign"
+     }
+    ],
+    "included": "Growth strategy, B2B lead generation, paid media, inbound marketing, content activation, email and AI optimisation.",
+    "process": "A clear audience and offer become a connected campaign system with focused creative, channels and measurement.",
+    "bestFor": "Teams building awareness, launching an offer or creating a more consistent path from attention to action."
+   }
+  ],
+  "chapter": {
+   "label": "What I do",
+   "thumb": "assets/site/pitchdeck/images/bcd-BLXB021z.png",
+   "width": 1000,
+   "height": 1000
+  }
+ },
+ "vibe": {
+  "heading": "My Vibe",
+  "text": "Big ambition without the agency theatre. I stay close, move quickly and care about the details that make the whole thing click. The mix below captures that balance: bold ideas, disciplined systems and visual craft with a human edge.",
+  "tiles": [
+   {
+    "kind": "image",
+    "media": "assets/projects/bpm/images/dj1-feJlXmXt.webp",
+    "alt": "Monochrome crowd and Beat Per Minute identity",
+    "width": 1834,
+    "height": 1037
+   },
+   {
+    "kind": "image",
+    "media": "assets/site/shared/images/1-BLCKCObR.jpg",
+    "alt": "Kicksjoint identity composition",
+    "width": 2309,
+    "height": 3464
+   },
+   {
+    "kind": "image",
+    "media": "assets/site/pitchdeck/images/car-Caqa8aJY.jpg",
+    "alt": "The Yellow of Lagos digital experience",
+    "width": 3464,
+    "height": 2309
+   },
+   {
+    "kind": "image",
+    "media": "assets/site/pitchdeck/images/strat-DbFXknu_.webp",
+    "alt": "Creative workspace detail",
+    "width": 1240,
+    "height": 1240
+   },
+   {
+    "kind": "image",
+    "media": "assets/site/pitchdeck/images/leo-B8lGBeQC.png",
+    "alt": "Ademi product identity",
+    "width": 695,
+    "height": 600
+   },
+   {
+    "kind": "video",
+    "media": "assets/site/pitchdeck/video/lnd-IJyMypNx.mp4",
+    "poster": "assets/projects/ademi/images/bg1hero.webp"
+   }
+  ],
+  "chapter": {
+   "label": "My vibe",
+   "thumb": "assets/site/pitchdeck/images/direction-e97_LeGx.gif",
+   "width": 540,
+   "height": 540
+  }
+ },
+ "thoughts": {
+  "heading": "Thoughts",
+  "topics": [
+   "Brand",
+   "Creativity",
+   "Digital",
+   "Culture",
+   "Strategy"
+  ],
+  "cards": [
+   {
+    "title": "Ademi",
+    "slug": "ademi",
+    "image": "assets/projects/ademi/images/ademi1-JCu3hbMF.png",
+    "alt": "Ademi skincare packaging and brand identity",
+    "width": 866,
+    "height": 866,
+    "copy": "A considered identity bringing a new point of view to everyday skincare."
+   },
+   {
+    "title": "Kicksjoint",
+    "slug": "kicksjoint",
+    "image": "assets/projects/kicksjoint/images/kj2-DpnsDMuo.webp",
+    "alt": "Kicksjoint basketball campaign",
+    "width": 2684,
+    "height": 1509,
+    "copy": "A culture-led sports identity built to move with the community around it."
+   },
+   {
+    "title": "The Yellow of Lagos",
+    "slug": "tyol",
+    "image": "assets/site/pitchdeck/images/tyol1-IsRbfge_.webp",
+    "alt": "The Yellow of Lagos digital experience",
+    "width": 1834,
+    "height": 1032,
+    "copy": "A digital experience celebrating the voices, colour and rhythm of Lagos."
+   }
+  ],
+  "chapter": {
+   "label": "Thoughts",
+   "thumb": "assets/projects/ademi/images/ademi1-JCu3hbMF.png",
+   "width": 866,
+   "height": 866
+  }
+ },
+ "talk": {
+  "heading": "Let’s talk",
+  "lead": "Brand, digital and campaign work for startups and growing teams. Based in London, working across time zones.",
+  "cities": [
+   {
+    "name": "Los Angeles",
+    "timeZone": "America/Los_Angeles"
+   },
+   {
+    "name": "New York",
+    "timeZone": "America/New_York"
+   },
+   {
+    "name": "Paris",
+    "timeZone": "Europe/Paris"
+   }
+  ],
+  "chapter": {
+   "label": "Let's talk",
+   "thumb": "assets/site/pitchdeck/images/hero-N9wlOehc.jpg",
+   "width": 1600,
+   "height": 1000
+  }
+ }
+}

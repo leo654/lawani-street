@@ -1,0 +1,153 @@
+{
+ "hero": {
+  "sectionNote": "All in or not at all",
+  "titleLines": [
+   "Creative Portfolio",
+   "'27"
+  ],
+  "stat": "200+ Projects",
+  "followLabel": "Let's connect",
+  "socials": [
+   {
+    "label": "Instagram +",
+    "url": "https://www.instagram.com/leonardlawani/",
+    "network": "instagram"
+   },
+   {
+    "label": "LinkedIn +",
+    "url": "https://www.linkedin.com/in/leonardlawani/",
+    "network": "linkedin"
+   }
+  ],
+  "video": "assets/site/home/video/hmm.mp4",
+  "poster": "assets/site/home/images/hero-poster.webp",
+  "showreel": "assets/site/home/video/hero-Dwri7hyj.mp4"
+ },
+ "services": {
+  "sectionNote": "Expertise",
+  "heading": "My design\nexpertise",
+  "eyebrow": "Independent practice — 2026",
+  "copy": "I help founders and growing businesses turn complex ideas into distinctive brand identities that build trust, communicate value, and make their products easier to recognise and choose.\n\nFrom logo design and typography to colour systems and visual direction, I create cohesive identities that differentiate your business, connect with your target audience, and support your commercial goals. Every design decision is grounded in what your brand needs to communicate, who it needs to reach, and the problem it needs to solve.",
+  "email": "talktolawanistreet@gmail.com",
+  "categories": [
+   {
+    "title": "Branding",
+    "anchor": "service-branding",
+    "items": [
+     "Brand strategy",
+     "Visual identity",
+     "Art direction",
+     "Typography & color",
+     "Brand systems",
+     "Motion identity"
+    ]
+   },
+   {
+    "title": "Digital Design",
+    "anchor": "service-digital-design",
+    "items": [
+     "UX research",
+     "UI & product design",
+     "Digital experiences",
+     "Design systems",
+     "E-commerce"
+    ]
+   },
+   {
+    "title": "Marketing",
+    "anchor": "service-marketing",
+    "items": [
+     "Campaign strategy",
+     "Campaign creative",
+     "Content systems",
+     "Social & digital campaigns",
+     "Creative activation"
+    ]
+   }
+  ]
+ },
+ "clients": {
+  "logos": [
+   {
+    "image": "content/seed/files/client-mtn.svg",
+    "name": "MTN",
+    "width": 1000,
+    "height": 1000
+   },
+   {
+    "image": "content/seed/files/client-flutterwave.svg",
+    "name": "Flutterwave",
+    "width": 1834,
+    "height": 1032
+   },
+   {
+    "image": "assets/site/home/images/ican-B4v27b_K.svg",
+    "name": "icanopi.com",
+    "width": 2925,
+    "height": 1644
+   },
+   {
+    "image": "assets/site/home/images/kicksj-t4ElK1p0.svg",
+    "name": "Kicksjoint",
+    "width": 1920,
+    "height": 1079
+   },
+   {
+    "image": "assets/site/home/images/pae-DEQZEJ46.svg",
+    "name": "PAE",
+    "width": 1000,
+    "height": 1000
+   },
+   {
+    "image": "content/seed/files/client-the-yellow-of-lagos.svg",
+    "name": "The Yellow of Lagos",
+    "width": 1834,
+    "height": 1032
+   },
+   {
+    "image": "content/seed/files/client-vatug.svg",
+    "name": "VatuG",
+    "width": 2925,
+    "height": 1644
+   }
+  ]
+ },
+ "about": {
+  "sectionNote": "How I get work done",
+  "label": "[ About Me in pictures ]",
+  "photo": {
+   "image": "assets/site/shared/images/1-BLCKCObR.jpg",
+   "alt": "A creative studio workspace filled with plants and design materials",
+   "width": 1024,
+   "height": 1024
+  },
+  "avatar": {
+   "file": "assets/site/shared/video/stuff-DQVpiR1I.mp4",
+   "poster": "assets/site/home/images/memoji-poster.webp",
+   "width": 640,
+   "height": 480,
+   "label": "Animated avatar of Leonard waving"
+  },
+  "swatch": {
+   "file": "assets/site/home/video/amber-portrait.mp4",
+   "poster": "assets/site/home/images/amber-portrait-poster.webp",
+   "width": 720,
+   "height": 1366
+  },
+  "portrait": {
+   "file": "assets/site/home/video/holo-CU50mWlw.mp4",
+   "poster": "assets/site/home/images/holo-poster.webp",
+   "width": 1122,
+   "height": 1395,
+   "label": "Leonard Lawani"
+  },
+  "cup": {
+   "sleeveTop": "I love",
+   "sleeveBottom": "Coffee",
+   "label": "A takeaway coffee cup that says I love coffee, slowly turning in 3D"
+  },
+  "heading": "From idea to impact.",
+  "text": "I’m a senior designer specialising in branding, digital design and marketing, with close to ten years of experience across identity systems, digital experiences, campaigns, UX/UI and creative direction. I bring strategy and craft together to turn ambitious ideas into distinctive brands, useful products and campaigns people can connect with, from concept through production.\n\nMore recently, I’ve been developing the interactive and motion side of my work further, including animated brand identities, digital experiences and interface concepts.",
+  "resumeLabel": "See full résumé"
+ }
+}

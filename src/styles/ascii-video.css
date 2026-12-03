@@ -1,0 +1,10 @@
+/* Video Background Styling */
+.ll-capabilities {
+  position: relative;
+}
+
+/* Ensure navigation elements are above the video */
+.ll-service-links {
+  position: relative;
+  z-index: 10;
+}

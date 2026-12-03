@@ -1,0 +1,432 @@
+/* ==========================================================================
+   Work page: project index
+   A title row ("All projects – [2025]" and the count), a ruled row of column
+   labels, then a sticky preview on the left (the project number and a picture)
+   beside the list, grouped by year: number, title, field and an arrow.
+   Pointing at or tabbing to a row shows its picture and number in the preview.
+   On tablets and phones the preview gives way to a small picture in each row.
+   Loaded last on work.html; the font, colours and header are the site's own.
+   ========================================================================== */
+
+html body.work-index .lwx {
+  --lwx-ink: var(--ll-brand-charcoal, #20221f);
+  --lwx-muted: rgba(32, 34, 31, 0.62);
+  --lwx-rule: rgba(32, 34, 31, 0.16);
+  --lwx-tile: rgba(32, 34, 31, 0.05);
+  --lwx-cols: repeat(12, minmax(0, 1fr));
+  --lwx-gap: var(--ll-grid-gap, 24px);
+  --lwx-big: 30px;
+  --lwx-title: 15px;
+  --lwx-small: 12px;
+  --lwx-label: 10px;
+
+  padding: clamp(132px, 11vw, 176px) var(--ll-gutter, 36px) clamp(48px, 5vw, 80px);
+  color: var(--lwx-ink);
+  font-family: var(--ll-sans, "Gridlite", sans-serif);
+}
+
+html body.work-index .lwx :is(h1, h2, p, ol, li) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  list-style: none;
+}
+
+/* The site sizes every h1 and h2 as page headings (with !important); here the
+   title, count and big number share one size and the year label is small. */
+html body.work-index:not(#lwx) .lwx :is(.lwx-title, .lwx-count, .lwx-preview__number) {
+  max-width: none;
+  font-size: var(--lwx-big) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html body.work-index:not(#lwx) .lwx .lwx-year__label {
+  max-width: none;
+  font-size: var(--lwx-small) !important;
+  line-height: 15px !important;
+  letter-spacing: 0.04em !important;
+}
+
+html body.work-index .lwx-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Title row ---------------------------------------------------------------- */
+html body.work-index .lwx-head {
+  display: grid;
+  grid-template-columns: var(--lwx-cols);
+  column-gap: var(--lwx-gap);
+  align-items: end;
+  margin-bottom: clamp(56px, 6vw, 96px);
+}
+
+html body.work-index .lwx-title,
+html body.work-index .lwx-count {
+  font-size: var(--lwx-big);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+html body.work-index .lwx-title {
+  grid-column: 7 / 12;
+}
+
+html body.work-index .lwx-count {
+  grid-column: 12;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* Column labels ------------------------------------------------------------ */
+html body.work-index .lwx-labels {
+  display: grid;
+  grid-template-columns: var(--lwx-cols);
+  column-gap: var(--lwx-gap);
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--lwx-rule);
+  color: var(--lwx-muted);
+  font-size: var(--lwx-label);
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+html body.work-index .lwx-labels__preview { grid-column: 1 / 5; }
+html body.work-index .lwx-labels__no { grid-column: 7; }
+html body.work-index .lwx-labels__title { grid-column: 8 / 10; }
+html body.work-index .lwx-labels__field { grid-column: 10 / 12; }
+
+html body.work-index .lwx-labels__go {
+  grid-column: 12;
+  justify-self: end;
+  width: 12px;
+  height: 12px;
+  flex-basis: 12px;
+}
+
+/* Body: preview + list ------------------------------------------------------ */
+html body.work-index .lwx-body {
+  display: grid;
+  grid-template-columns: var(--lwx-cols);
+  column-gap: var(--lwx-gap);
+  align-items: start;
+  padding-top: 16px;
+}
+
+html body.work-index .lwx-preview {
+  grid-column: 1 / 4;
+  position: sticky;
+  top: 96px;
+}
+
+html body.work-index .lwx-preview__number {
+  margin-bottom: 16px;
+  font-size: var(--lwx-big);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+html body.work-index .lwx-preview__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--lwx-tile);
+}
+
+html body.work-index .lwx-preview__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 220ms var(--motion-ease-out, ease);
+}
+
+html body.work-index .lwx-preview__image.is-active {
+  opacity: 1;
+}
+
+/* Years and rows: each year spans columns 6-12, its label in column 6 and its
+   rows on the same columns as the labels above (subgrid). */
+html body.work-index .lwx-years {
+  display: grid;
+  grid-column: 6 / -1;
+  grid-template-columns: subgrid;
+}
+
+html body.work-index .lwx-year {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-bottom: 24px;
+}
+
+html body.work-index .lwx-year + .lwx-year {
+  padding-top: 24px;
+  border-top: 1px solid var(--lwx-rule);
+}
+
+html body.work-index .lwx-year__label {
+  grid-column: 1;
+  padding-top: 10px;
+  color: var(--lwx-muted);
+  font-size: var(--lwx-small);
+  line-height: 15px;
+  letter-spacing: 0.04em;
+}
+
+html body.work-index .lwx-list {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: subgrid;
+}
+
+html body.work-index .lwx-list__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+html body.work-index .lwx-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 35px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+html body.work-index .lwx-row__thumb {
+  display: none;
+}
+
+html body.work-index .lwx-row__no,
+html body.work-index .lwx-row__field {
+  color: var(--lwx-muted);
+  font-size: var(--lwx-small);
+  line-height: 15px;
+  letter-spacing: 0.04em;
+  transition: color 160ms var(--motion-ease-out, ease);
+}
+
+html body.work-index .lwx-row__no {
+  grid-column: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+html body.work-index .lwx-row__title {
+  grid-column: 2 / 4;
+  font-size: var(--lwx-title);
+  line-height: 15px;
+  letter-spacing: 0.02em;
+}
+
+html body.work-index .lwx-row__field {
+  grid-column: 4 / -1;
+  grid-row: 1;
+  padding-right: 32px;
+}
+
+html body.work-index .lwx-row__arrow {
+  grid-column: -2 / -1;
+  grid-row: 1;
+  justify-self: end;
+  transition: transform 220ms var(--motion-ease-out, ease), color 160ms var(--motion-ease-out, ease);
+}
+
+/* The row being looked at reads in full ink, like the preview beside it. */
+html body.work-index .lwx-row.is-active :is(.lwx-row__no, .lwx-row__field) {
+  color: var(--lwx-ink);
+}
+
+html body.work-index .lwx-row:is(:hover, :focus-visible) .lwx-row__arrow {
+  color: var(--ll-orange, #ff4f12);
+  transform: translate(2px, -2px);
+}
+
+html body.work-index .lwx-row:focus-visible {
+  outline: 1px solid var(--lwx-ink);
+  outline-offset: 2px;
+}
+
+/* The title, count and big number are 30px, so "All projects – [2025]" sits on
+   one line beside the count, as in a contents page; 40px once the title's
+   five columns are wide enough for it (1920px screens). */
+@media (min-width: 1920px) {
+  html body.work-index .lwx {
+    --lwx-big: 40px;
+  }
+}
+
+/* Laptops 1024-1439px: the list needs nine columns to keep each title and
+   field on one line (in seven, "Doorstep Logistics" and "[Branding, Campaign,
+   Experience]" wrapped to two lines below 1440px), so it starts at column 4,
+   the year label sits on its own line above the rows, and the preview keeps a
+   gap to its right instead. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  html body.work-index .lwx-title { grid-column: 4 / 12; }
+  html body.work-index .lwx-labels__preview { grid-column: 1 / 4; }
+  html body.work-index .lwx-labels__no { grid-column: 4; }
+  html body.work-index .lwx-labels__title { grid-column: 5 / 8; }
+  html body.work-index .lwx-labels__field { grid-column: 8 / 12; }
+
+  html body.work-index .lwx-preview { padding-right: var(--lwx-gap); }
+  html body.work-index .lwx-years { grid-column: 4 / -1; }
+
+  html body.work-index .lwx-year__label {
+    grid-column: 1 / -1;
+    padding: 10px 0 6px;
+  }
+
+  html body.work-index .lwx-list { grid-column: 1 / -1; }
+  html body.work-index .lwx-row__title { grid-column: 2 / 5; }
+  html body.work-index .lwx-row__field { grid-column: 5 / -1; }
+}
+
+/* --------------------------------------------------------------------------
+   Tablets and phones (up to 1023px): no preview column; each row shows its own
+   picture, then number, title, field and arrow across the full width.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  html body.work-index .lwx {
+    --lwx-big: 30px;
+    padding-top: 128px;
+  }
+
+  html body.work-index .lwx-head,
+  html body.work-index .lwx-labels,
+  html body.work-index .lwx-body {
+    display: block;
+  }
+
+  html body.work-index .lwx-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  html body.work-index .lwx-labels {
+    display: grid;
+    grid-template-columns: 64px 48px minmax(0, 1fr) minmax(0, 1fr) 14px;
+    column-gap: 16px;
+  }
+
+  html body.work-index .lwx-labels__preview { display: none; }
+  html body.work-index .lwx-labels__no { grid-column: 2; }
+  html body.work-index .lwx-labels__title { grid-column: 3; }
+  html body.work-index .lwx-labels__field { grid-column: 4; }
+  html body.work-index .lwx-labels__go { grid-column: 5; }
+
+  html body.work-index .lwx-preview { display: none; }
+
+  html body.work-index :is(.lwx-years, .lwx-year, .lwx-list, .lwx-list__item) {
+    display: block;
+  }
+
+  html body.work-index .lwx-year__label {
+    padding: 10px 0 8px;
+  }
+
+  html body.work-index .lwx-row {
+    grid-template-columns: 64px 48px minmax(0, 1fr) minmax(0, 1fr) 14px;
+    column-gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--lwx-rule);
+  }
+
+  html body.work-index .lwx-row__thumb {
+    display: block;
+    grid-column: 1;
+    width: 64px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--lwx-tile);
+  }
+
+  html body.work-index .lwx-row__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  html body.work-index .lwx-row__no { grid-column: 2; }
+  html body.work-index .lwx-row__title { grid-column: 3; }
+
+  html body.work-index .lwx-row__field {
+    grid-column: 4;
+    padding-right: 0;
+  }
+
+  html body.work-index .lwx-row__arrow {
+    grid-column: 5;
+  }
+
+  /* No preview column here, so no row is marked as the one being looked at. */
+  html body.work-index .lwx-row.is-active :is(.lwx-row__no, .lwx-row__field) {
+    color: var(--lwx-muted);
+  }
+}
+
+/* Phones: the field moves under the title. */
+@media (max-width: 600px) {
+  html body.work-index .lwx {
+    --lwx-big: 20px;
+    padding-top: 112px;
+  }
+
+  html body.work-index .lwx-head {
+    margin-bottom: 40px;
+  }
+
+  html body.work-index .lwx-labels {
+    grid-template-columns: 64px 40px minmax(0, 1fr) 14px;
+    column-gap: 12px;
+  }
+
+  html body.work-index .lwx-labels__field { display: none; }
+  html body.work-index .lwx-labels__go { grid-column: 4; }
+
+  html body.work-index .lwx-row {
+    grid-template-columns: 64px 40px minmax(0, 1fr) 14px;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: start;
+  }
+
+  html body.work-index .lwx-row__thumb { grid-row: 1 / 3; }
+  html body.work-index .lwx-row__no { grid-row: 1; }
+  html body.work-index .lwx-row__title { grid-row: 1; }
+
+  html body.work-index .lwx-row__field {
+    grid-column: 3 / 5;
+    grid-row: 2;
+  }
+
+  html body.work-index .lwx-row__arrow {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.work-index :is(.lwx-preview__image, .lwx-row__arrow, .lwx-row__no, .lwx-row__field) {
+    transition: none;
+  }
+}

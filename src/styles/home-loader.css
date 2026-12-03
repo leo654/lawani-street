@@ -1,0 +1,11 @@
+
+
+:where(body).home-index .ll-home-hero__media {
+  transition: opacity var(--ll-dur-base) ease, visibility 0s linear var(--ll-dur-base);
+}
+
+html:not(.home-preloader-active) :where(body).home-index .ll-home-hero__media {
+  visibility: visible;
+  transition-delay: 0s;
+}
+

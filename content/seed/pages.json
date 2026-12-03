@@ -1,0 +1,40 @@
+{
+ "contact": {
+  "kicker": "( LEAVE YOUR DETAILS )",
+  "heading": "OPEN THE DOOR",
+  "emailIntro": "Or just write:",
+  "projectTypes": [
+   "Brand identity",
+   "Website",
+   "Digital product",
+   "Campaign",
+   "Creative direction",
+   "Something else"
+  ],
+  "submitLabel": "Send details",
+  "reassurance": "No spam. I’ll reply personally.",
+  "privacyNote": "This opens an email draft. Nothing sends until you do."
+ },
+ "privacy": {
+  "heading": "Privacy & cookies",
+  "updated": "Updated 26 November 2026",
+  "html": "<p>This notice explains what happens when you contact Lawani St through this website and how the cookie preference controls work.</p> <h2>Project inquiries</h2> <p>The project form asks for your name and email address, an optional phone number, the type of project and a short message. When you send the form, the website asks your email app to open a draft addressed to<br/><a href=\"mailto:talktolawanistreet@gmail.com\">talktolawanistreet@gmail.com</a>. The website does not send that draft or save your form answers to its own server or browser storage. Nothing is sent until you choose to send the email from your email app.</p> <p>If you send the email, your email provider transmits it and the receiving mailbox holds it so Lawani St can read and reply. The website does not set an automatic deletion schedule for email messages. To ask about an inquiry you sent, including a request to correct or remove it, contact<br/><a href=\"mailto:talktolawanistreet@gmail.com\">talktolawanistreet@gmail.com</a>.</p> <h2>Third-party services</h2> <p>Opening an email draft uses the email app and provider you choose. Links to services such as Calendly and embedded media may take you to third-party services that have their own privacy practices. Review those providers’ notices when using their services.</p> <h2>Your cookie choices</h2> <p>You can accept or decline optional preferences, or choose analytics and marketing preferences individually. Necessary browser storage is always enabled so the website can remember your choice.</p> <h2>What the preference tool stores</h2> <p>Your selection is stored in your browser’s local storage under <code>lawani-cookie-consent</code>. The saved record contains your necessary, analytics, and marketing choices, the consent version, and the time the choice was saved. This preference record is stored on your device and is not sent to Lawani St by the preference tool. You can remove it by clearing this website’s local storage in your browser.</p> <h2>Optional technologies</h2> <p>Choosing analytics or marketing records your preference. The preference tool itself does not load analytics or marketing services. If optional services are added to the website, they should respect the choices saved here. Embedded or linked third-party services may use their own technologies and are governed by their providers’ privacy notices.</p> <h2>Contact</h2> <p>For questions about this notice or information you sent to Lawani St, contact<br/><a href=\"mailto:talktolawanistreet@gmail.com\">talktolawanistreet@gmail.com</a>.</p>"
+ },
+ "settings": {
+  "email": "talktolawanistreet@gmail.com",
+  "instagramUrl": "https://www.instagram.com/leonardlawani/",
+  "linkedinUrl": "https://www.linkedin.com/in/leonardlawani/",
+  "footer": {
+   "tagline": "Independent creative studio",
+   "heading": "Let's Talk.",
+   "label": "[ Get in touch ]",
+   "copy": "Tell me what you’re building. I’ll help shape the next move."
+  },
+  "notFound": {
+   "tickerA": "404 / PAGE NOT FOUND /",
+   "tickerB": "NOTHING HERE / 404 /",
+   "message": "The page you were looking for could not be found.",
+   "buttonLabel": "Back home"
+  }
+ }
+}

@@ -1,0 +1,115 @@
+/* TYOL logo replay control and its SVG animation. */
+:where(body).case-study--tyol .tyol-logo-stage {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(body).case-study--tyol .tyol-logo-stage:focus-visible {
+  outline: 2px solid var(--ll-orange);
+  outline-offset: 4px;
+}
+
+:where(body).case-study--tyol .tyol-logo-stage:disabled {
+  cursor: default;
+}
+
+:where(body).case-study--tyol .tyol-logo-animation {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+:where(body).case-study--tyol .tyol-logo-animation .bg { fill: #0550fd; }
+
+:where(body).case-study--tyol .tyol-logo-animation .g {
+  display: none;
+  fill: none;
+  stroke: var(--ll-brand-black);
+  stroke-width: 0.7;
+}
+
+:where(body).case-study--tyol .tyol-logo-animation .logo {
+  fill: #f3b724;
+  stroke: #f3b724;
+  stroke-width: 1;
+  stroke-linejoin: miter;
+}
+
+:where(body).case-study--tyol .tyol-logo-stage.is-armed .g {
+  display: block;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+:where(body).case-study--tyol .tyol-logo-stage.is-armed .logo {
+  fill: rgba(var(--ll-brand-black-rgb), 0);
+  stroke: var(--ll-brand-black);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+:where(body).case-study--tyol .tyol-logo-stage.is-playing .g {
+  animation:
+    tyol-draw 1.05s var(--ll-ease-out) var(--d) forwards,
+    tyol-gfade 0.55s ease 2.5s forwards;
+}
+
+:where(body).case-study--tyol .tyol-logo-stage.is-playing .logo {
+  animation:
+    tyol-draw 1.45s var(--ll-ease-out) 0.65s forwards,
+    tyol-paint 3.65s var(--ll-ease-out) forwards;
+}
+
+:where(body).case-study--tyol .tyol-logo-animation .g--01 { --d: 0.22s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--02 { --d: 0.32s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--03 { --d: 0.42s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--04 { --d: 0.52s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--05 { --d: 0.27s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--06 { --d: 0.37s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--07 { --d: 0.47s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--08 { --d: 0.57s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--09 { --d: 0.62s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--10 { --d: 0.67s; }
+:where(body).case-study--tyol .tyol-logo-animation .g--11 { --d: 0.72s; }
+
+@keyframes tyol-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tyol-gfade {
+  to { opacity: 0; }
+}
+
+@keyframes tyol-paint {
+  0% { fill: rgba(var(--ll-brand-black-rgb), 0); stroke: var(--ll-brand-black); }
+  38% {
+    fill: rgba(var(--ll-brand-black-rgb), 0);
+    stroke: var(--ll-brand-black);
+    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+  58% { fill: var(--ll-brand-black); stroke: var(--ll-brand-black); }
+  66% {
+    fill: var(--ll-brand-black);
+    stroke: var(--ll-brand-black);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% { fill: #f3b724; stroke: #f3b724; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(body).case-study--tyol .tyol-logo-animation .g { display: none; }
+
+  :where(body).case-study--tyol .tyol-logo-animation .logo {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: #f3b724;
+    stroke: #f3b724;
+  }
+}
