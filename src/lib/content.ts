@@ -127,7 +127,12 @@ const getProjectDocs = cache(async () => {
 });
 
 /** Every published project, in the editor's order. */
-export const getProjects = cache(async () => (await getProjectDocs()).map(toView));
+export const getProjects = cache(async () =>
+  (await getProjectDocs())
+    // A newly-created draft can briefly be empty while its autosave runs. It has no route yet.
+    .filter((project) => Boolean(project.title && project.slug && project.summary && project.date))
+    .map(toView),
+);
 
 /** One project with its case number and the project that follows it. */
 export async function getProject(slug: string) {

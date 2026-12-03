@@ -1,4 +1,5 @@
 import SiteDocument from "@/components/site/SiteDocument";
+import InlineScript from "@/components/site/InlineScript";
 import { DECK_EMBED_SCRIPT } from "@/lib/inline-scripts";
 import { pageMetadata, pageViewport } from "@/lib/content";
 
@@ -10,7 +11,7 @@ export default function DeckLayout({ children }: { children: React.ReactNode }) 
     <SiteDocument
       lightTheme={false}
       deck
-      head={<script dangerouslySetInnerHTML={{ __html: DECK_EMBED_SCRIPT }} />}
+      head={<InlineScript html={DECK_EMBED_SCRIPT} />}
     >
       {children}
     </SiteDocument>

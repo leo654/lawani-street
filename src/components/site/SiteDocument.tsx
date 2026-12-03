@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import FontFaces from "./FontFaces";
+import InlineScript from "./InlineScript";
 import SiteRuntime from "./SiteRuntime";
 import MotionRoot from "@/motion/MotionRoot";
 import LivePreviewRefresh from "@/components/cms/LivePreviewRefresh";
@@ -29,9 +30,9 @@ export default function SiteDocument({ bodyId, lightTheme = true, noJsClass = tr
       {/* A root layout's <head> (App Router); the rule below is aimed at the Pages Router. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <InlineScript html={INTRO_SCRIPT} />
         <style id="ll-first-paint" dangerouslySetInnerHTML={{ __html: FIRST_PAINT_CSS }} />
-        <script dangerouslySetInnerHTML={{ __html: CSS_FAILSAFE_SCRIPT }} />
+        <InlineScript html={CSS_FAILSAFE_SCRIPT} />
         <FontFaces />
         {head}
       </head>
