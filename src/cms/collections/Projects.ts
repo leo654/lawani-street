@@ -209,7 +209,14 @@ export const Projects: CollectionConfig = {
               admin: { description: "The written case study, shown as an accordion. The first section starts open." },
               fields: [
                 { name: "heading", type: "text", required: true },
-                { name: "text", type: "textarea", required: true },
+                { name: "text", label: "Plain text fallback", type: "textarea", admin: { hidden: true } },
+                {
+                  name: "formattedText",
+                  label: "Story text",
+                  type: "richText",
+                  required: true,
+                  admin: { description: "Format with the toolbar: bold, italic, headings, lists, links, and paragraph alignment including justify." },
+                },
               ],
             },
           ],

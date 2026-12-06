@@ -457,17 +457,18 @@ function initWorkIndex(scope: Scope) {
   const rows = all("[data-lwx-row]", root);
   const slides = all<HTMLImageElement>("[data-lwx-slide]", root);
   const number = root.querySelector("[data-lwx-number]");
-  let active = 0;
-  const show = (index: number) => {
-    if (index === active || !rows[index]) return;
-    active = index;
-    rows.forEach((row, i) => row.classList.toggle("is-active", i === index));
-    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
-    if (number) number.textContent = rows[index].getAttribute("data-lwx-no") || "";
+  let activeRow = rows.find((row) => row.classList.contains("is-active")) ?? null;
+  const show = (row: HTMLElement) => {
+    const slideIndex = Number(row.getAttribute("data-lwx-no")) - 1;
+    if (row === activeRow || !Number.isInteger(slideIndex) || !slides[slideIndex]) return;
+    activeRow = row;
+    rows.forEach((item) => item.classList.toggle("is-active", item === row));
+    slides.forEach((slide, index) => slide.classList.toggle("is-active", index === slideIndex));
+    if (number) number.textContent = row.getAttribute("data-lwx-no") || "";
   };
-  rows.forEach((row, index) => {
-    scope.on(row, "pointerenter", (event) => (event.pointerType === "mouse" || event.pointerType === "pen") && show(index));
-    scope.on(row, "focus", () => show(index));
+  rows.forEach((row) => {
+    scope.on(row, "pointerenter", (event) => (event.pointerType === "mouse" || event.pointerType === "pen") && show(row));
+    scope.on(row, "focus", () => show(row));
   });
   // Fetch the other pictures once the page is idle, so the first swap is instant.
   const warm = () => slides.forEach((slide) => (slide.loading = "eager"));

@@ -1,0 +1,137 @@
+/*
+ * Final shared design-system pass.
+ * Keep the Gridlite identity, while making secondary type and interactive
+ * states read at the same scale across the public site.
+ */
+
+:root {
+  --ll-type-compact-metadata: clamp(12px, 0.75vw, 14px);
+  --ll-type-body-small: clamp(14px, 0.85vw, 16px);
+  --ll-type-button: 14px;
+  --ll-leading-label: 1.35;
+  --ll-control-height: 50px;
+
+  --btn-fs-sm: 12px;
+  --btn-fs-md: 14px;
+  --btn-fs-lg: 15px;
+}
+
+/* A visible keyboard position that follows the orange brand accent. */
+html body :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ll-brand-orange, #ff4f12);
+  outline-offset: 3px;
+}
+
+html body :where(button, input, select, textarea, [role="button"]) {
+  accent-color: var(--ll-brand-orange, #ff4f12);
+}
+
+html body :where(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Work index: give its table labels and row details a clear, even scale. */
+html body.work-index .lwx {
+  --lwx-title: clamp(16px, 0.95vw, 18px);
+  --lwx-small: clamp(13px, 0.85vw, 14px);
+  --lwx-label: 13px;
+  --lwx-muted: rgba(32, 34, 31, 0.72);
+}
+
+html body.work-index .lwx-row__title {
+  line-height: 1.2;
+}
+
+html body.work-index .lwx-row__arrow {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  html body.work-index .lwx {
+    --lwx-title: 14px;
+    --lwx-small: 12px;
+    --lwx-label: 11px;
+  }
+
+  html body.work-index .lwx-row__title {
+    line-height: 1.25;
+  }
+
+  html body.work-index .lwx-row__arrow {
+    font-size: 12px;
+  }
+}
+
+/* Case-study identity row: scale the project name, disciplines and year together. */
+html body.case-study h1.cs-title,
+html body.case-study .cs-hero .cs-tags li {
+  font-size: 13px !important;
+}
+
+html body.case-study .cs-hero .cs-tags li {
+  line-height: 1.25;
+}
+
+/* Arrows track their neighboring label instead of reading as a separate scale. */
+html body.case-study:not(#ll-cs) .cs-next__arrow .ll-arrow-glyph {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+  font-size: 12px;
+}
+
+html body.case-study .cs-next-panel__foot .ll-arrow-glyph {
+  font-size: 1em;
+}
+
+/* Contact form field names and privacy copy remain secondary, but are readable. */
+html body.ll-contact-page .contact-kicker,
+html body.ll-contact-page .contact-form__field label {
+  font-size: 12px !important;
+}
+
+html body.ll-contact-page .contact-form__privacy,
+html body.ll-contact-page .contact-form__actions p {
+  font-size: 13px !important;
+  text-align: left !important;
+}
+
+html body.home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
+  font-size: 12px !important;
+}
+
+/* Footer utility copy used to fall back to 10px despite the body scale. */
+html body .cs-footer__label {
+  font-size: 12px !important;
+}
+
+html body .ll-footer__utility :is(a, p, span) {
+  font-size: 12px !important;
+}
+
+html body .ll-footer__utility .ll-arrow-glyph {
+  font-size: 12px !important;
+}
+
+@media (max-width: 560px) {
+  html body .ll-footer__utility :is(a, p, span) {
+    font-size: 11px !important;
+  }
+}
+
+/* Consent controls use the same label scale and standard touch height. */
+#cookie-consent .cookie-consent__title,
+#cookie-consent .cookie-consent__text {
+  font-size: 12px !important;
+}
+
+#cookie-consent .cookie-consent__button {
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  #cookie-consent .cookie-consent__text {
+    font-size: 11px !important;
+  }
+}

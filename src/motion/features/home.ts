@@ -1,6 +1,7 @@
 /** Home page: hero film, service links, skill rows and the About films. */
 import { SCROLL } from "../constants";
 import { all, pageIs } from "../dom";
+import { gsap, ScrollTrigger } from "../gsap";
 import { reducedMotion, scheduleFrame } from "../runtime";
 import type { Scope } from "../scope";
 
@@ -88,6 +89,29 @@ function initAboutVideos(scope: Scope) {
     ),
   );
   videos.forEach((video) => observer.observe(video));
+}
+
+function initManifestoReveal(scope: Scope) {
+  if (reducedMotion()) return;
+  const visual = document.querySelector<HTMLElement>(".ll-manifesto__visual");
+  const panels = all<HTMLElement>("[data-manifesto-reveal]", visual ?? document);
+  if (!visual || panels.length < 2) return;
+
+  panels.forEach((panel, index) => {
+    gsap.set(panel, { autoAlpha: 0, y: 22 });
+    const reveal = gsap.to(panel, { autoAlpha: 1, y: 0, duration: 0.58, ease: "power3.out", paused: true });
+    const trigger = ScrollTrigger.create({
+      trigger: panel,
+      start: `top ${index === 0 ? "84%" : "66%"}`,
+      once: true,
+      onEnter: () => reveal.play(0),
+    });
+    scope.add(() => {
+      trigger.kill();
+      reveal.kill();
+      gsap.set(panel, { clearProps: "opacity,visibility,transform" });
+    });
+  });
 }
 
 function initHomeHero(scope: Scope) {
@@ -181,4 +205,5 @@ export function setupHome(scope: Scope): void {
   initSkillRowSelection(scope);
   initHomeHero(scope);
   initAboutVideos(scope);
+  initManifestoReveal(scope);
 }

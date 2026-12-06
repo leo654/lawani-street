@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "next dev --port ${PORT:-4300}",
     "build": "NEXT_PHASE_EXPORT=1 next build && node tools/post-export.mjs",
-    "build:pages": "NEXT_PHASE_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/lawani-street next build && LAWANI_OUTPUT_DIR=_site node tools/post-export.mjs",
+    "build:pages": "NEXT_PHASE_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/lawani-street next build && node tools/post-export.mjs",
     "preview": "npx serve@14 out --listen ${PORT:-4301}",
-    "lint": "eslint",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
     "payload": "payload",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
-    "seed": "payload run tools/seed.ts"
+    "seed": "payload run tools/seed.ts",
+    "migrate:story-format": "payload run tools/migrate-story-format.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -49,6 +51,6 @@
     "typescript": "^5"
   },
   "engines": {
-    "node": "^22.23.5 || >=24.22.3"
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
   }
 }

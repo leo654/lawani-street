@@ -96,8 +96,7 @@ html[data-theme] body.home-index .ll-manifesto {
   gap: var(--ll-grid-gap);
 }
 
-/* The studio column runs the full height of the video: images on top, then the caption,
-   the spinning cup (left) and an orange block (right) filling the rest. */
+/* The studio column pairs the two portrait images with one wide moving colour study below. */
 :where(body).home-index .ll-manifesto__visual {
   align-items: stretch;
 }
@@ -107,20 +106,13 @@ html[data-theme] body.home-index .ll-manifesto {
 }
 
 :where(body).home-index .ll-manifesto__gallery {
-  grid-template-rows: auto auto minmax(0, 1fr);
-}
-
-:where(body).home-index .ll-manifesto__cup {
-  grid-column: 1;
-  grid-row: 3;
-  aspect-ratio: 0.87;
-  min-height: 0;
+  grid-template-rows: auto auto;
 }
 
 :where(body).home-index .ll-manifesto__gallery figure.ll-manifesto__swatch {
-  grid-column: 2;
-  grid-row: 2 / span 2;
-  aspect-ratio: auto;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  aspect-ratio: 1.6;
   min-width: 0;
   background: var(--ll-orange);
 }
@@ -137,7 +129,7 @@ html[data-theme] body.home-index .ll-manifesto {
 }
 
 :where(body).home-index .ll-manifesto__portrait {
-  align-self: start;
+  align-self: stretch;
 }
 
 :where(body).home-index .ll-manifesto__gallery figure {

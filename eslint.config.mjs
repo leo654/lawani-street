@@ -15,6 +15,13 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "dist/**",
+    "_site/**",
+    "_archive/**",
+    "_to_delete/**",
+    "nextjs/**",
+    "assets/**",
+    ".playwright-mcp/**",
     "next-env.d.ts",
     // Browser scripts carried over from the static site (animations, menu, cursor, deck).
     "src/scripts/**",

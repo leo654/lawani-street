@@ -16,7 +16,21 @@
 # next.js
 /.next/
 /out/
+/dist/
 /_site/
+/nextjs/
+/assets/
+/vite.config.mjs
+/*.html
+/robots.txt
+/sitemap.xml
+/vercel.json
+/_archive/
+/_to_delete/
+/tmp/
+/.playwright-mcp/
+/Claude outputs/
+/Leonard_Lawani_CV.docx
 
 # production
 /build

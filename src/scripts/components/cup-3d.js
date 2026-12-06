@@ -16,6 +16,8 @@
  */
 
 var TAU = Math.PI * 2;
+var VENT_AT = Math.PI / 2;     // the sip notch sits a quarter turn round from the front-facing sleeve print
+var START_THETA = -VENT_AT;    // show the notch and its matching sleeve print on the first frame
 var SEGMENTS = 72;            // quads around the cup
 var PITCH = 17 * Math.PI / 180;  // camera looks down at the cup
 var CAMERA_DISTANCE = 7.5;    // in cup heights; small = stronger perspective
@@ -24,9 +26,11 @@ var SPIN_SECONDS = 11;        // one full turn
 var SILHOUETTE = 2.4;         // outline weight relative to the base line width
 var W_RING = 2.4;             // arcs round the cup (sleeve edges): same weight as the outline
 var W_FINE = 0.8;             // small details
+var W_LID = 1.36;             // the lid's fine lines (creases, groove ring, sip notch): a little over half the outline
+var W_FRAME = 1.9;            // the frame round the sip slot
 var SHADING = 0;              // 0 = flat line art, 1 = soft toon shading on the right-hand side
 var HEIGHT_SCALE = 1.12;      // stretches the whole cup upwards; profile heights are scaled by this once, below
-var TOP_Y = HEIGHT_SCALE;     // height of the lid top
+var TOP_Y = HEIGHT_SCALE;     // height of the lid top (set from the profile)
 
 function norm3(x, y, z) {
   var l = Math.sqrt(x * x + y * y + z * z) || 1;
@@ -69,13 +73,28 @@ function roundPoly(pts, stepDeg) {
 }
 
 var LID_R = 0.35;               // radius of the flat top of the lid (set from the profile)
+var CAP_AT = -1;                // profile index of the crease where the cap rises from the flange (set from the profile)
+
+/* The lid, measured off the reference drawing and rebuilt as a solid of revolution. Radii are in cup units; heights
+   are true heights above the top of the wall (the profile's heights are divided by HEIGHT_SCALE so the stretch
+   below gives them back). From the bottom: the flange (rounded lip, a near-upright side and two shoulder creases),
+   its flat top, the cap (a straight taper, 7.9 degrees, rounded over at the top) and the flat top with a groove
+   ring. */
+var LID = {
+  lipR: 0.4565, lipRound: 0.020,          // flange underside, rounded into the side (the thick lip line)
+  shoulderR: 0.4496, shoulderH: 0.0674,   // top of the flange side: the lower shoulder crease
+  ledgeR: 0.4400, ledgeH: 0.1004,         // the upper shoulder crease, where the flange's flat top begins
+  capR: 0.3822, capH: 0.1141,             // the cap rises from the flange top here
+  topR: 0.3657, topH: 0.2337, topRound: 0.0115,   // top edge of the cap (where cone and top would meet), rounded
+  grooveR: 0.2816                         // groove ring on the top, also the back wall of the sip notch
+};
 
 function buildProfile() {
   function wall(h) { return 0.296 + 0.1266 * h; }        // one straight taper from base to lid (stocky, like a real cup)
   var SB = 0.21, ST = 0.592;                            // sleeve bottom and top (design units): about 46% of the cup, low-centre
   var PROUD = 0.010, BEVEL = 0.056, SR = 0.12;          // sleeve stands PROUD off the wall; its edges ease over BEVEL
-  var LEAN = 0.3217;                                    // the flange side leans in this much per unit of height
-  var FB = 0.41 + LEAN * (0.895 - 0.8225);              // where the flange side meets its underside
+  var WALL_TOP = 0.8225;                                // the wall meets the lid here
+  function lidH(h) { return WALL_TOP + h / HEIGHT_SCALE; }
 
   var pts = [
     [0, 0, 0],
@@ -88,17 +107,20 @@ function buildProfile() {
     [wall(ST) + PROUD, ST, SR],
     [wall(ST + BEVEL / 2) + PROUD / 2, ST + BEVEL / 2, 0, W_RING],
     [wall(ST + BEVEL), ST + BEVEL, SR],
-    [wall(0.8225), 0.8225, 0],                          // top of the wall, under the lid
-    // lid: flange leaning in towards the top, then the collar, then the rim. (-1 marks where the lid starts.)
-    [FB, 0.8225, 0.020, -1],
-    [0.4100, 0.895, 0.012],                             // outer top edge of the flange
-    [0.3880, 0.903, 0.012],                             // where the flange meets the collar
-    [0.3640, 1.0, 0.020],                               // lid rim
-    [0.3000, 1.0, 0, "drop"]
+    [wall(WALL_TOP), WALL_TOP, 0],                      // top of the wall, under the lid
+    // lid (-1 marks where it starts). The creases are sharp corners, so their ring lines sit exactly on them.
+    [LID.lipR, WALL_TOP, LID.lipRound, -1],
+    [LID.shoulderR, lidH(LID.shoulderH), 0, W_LID],
+    [LID.ledgeR, lidH(LID.ledgeH), 0, W_LID],
+    [LID.capR, lidH(LID.capH), 0, W_LID],
+    [LID.topR, lidH(LID.topH), LID.topRound],           // the top edge (its crease is drawn with the top, see drawLidTop)
+    [LID.topR - 0.1, lidH(LID.topH), 0, "drop"]
   ];
-  var p = roundPoly(pts, 6);
+  var p = roundPoly(pts, 6), cap = pts[pts.length - 3];
+  for (var i = 0; i < p.length; i++) if (p[i][0] === cap[0] && p[i][1] === cap[1]) CAP_AT = i;
   LID_R = p[p.length - 1][0];
   p.forEach(function (v) { v[1] *= HEIGHT_SCALE; });
+  TOP_Y = p[p.length - 1][1];
   return p;
 }
 
@@ -186,10 +208,29 @@ function buildOutline(P) {
       }
     }
   }
-  var DM = nd.length - 1, widest = -1;
+  var DM = nd.length - 1, widest = -1, cap = -1, best = 1e9;
   if (newFlange >= 0) for (i = newFlange; i <= DM; i++) if (widest < 0 || nd[i][0] > nd[widest][0]) widest = i;
-  return { D: nd, C: nc, M: DM, flange: newFlange, widest: widest };
+  // the outline point on the crease where the cap rises from the flange: the flange's outline ends there and the
+  // cap's begins (see render)
+  if (CAP_AT >= 0) for (i = Math.max(newFlange, 0); i <= DM; i++) {
+    var dc = Math.hypot(nd[i][0] - P[CAP_AT][0], nd[i][1] - P[CAP_AT][1]);
+    if (dc < best) { best = dc; cap = i; }
+  }
+  function nearest(v) {
+    var q, at = -1, d0 = 1e9;
+    for (q = Math.max(newFlange, 0); q <= DM; q++) {
+      var dq = Math.hypot(nd[q][0] - v[0], nd[q][1] - v[1]);
+      if (dq < d0) { d0 = dq; at = q; }
+    }
+    return at;
+  }
+  // where the top edge starts to round over, and the middle of the rounding (its crease)
+  var round = CAP_AT >= 0 ? nearest(P[CAP_AT + 1]) : -1, crease = CAP_AT >= 0 ? nearest(P[creaseRow(P)]) : -1;
+  return { D: nd, C: nc, M: DM, flange: newFlange, widest: widest, cap: cap, round: round, crease: crease };
 }
+
+/* The row in the middle of the top edge's rounding: its crease line is drawn there. */
+function creaseRow(P) { return Math.round((CAP_AT + 1 + P.length - 1) / 2); }
 
 function mix(a, b, t) {
   return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
@@ -211,6 +252,7 @@ function Cup(root, canvas) {
   this.ctx = canvas.getContext("2d");
   this.profile = buildProfile();
   this.outline = buildOutline(this.profile);
+  this.vent = buildVent(this.profile);
   this.sleeveText = (root.getAttribute("data-cup-sleeve") || "").trim();
   this.sleeveSeg = -1;
   var i;
@@ -226,7 +268,7 @@ function Cup(root, canvas) {
   this.ink = [20, 20, 20];
   this.paper = [239, 238, 232];
   this.texture = null;
-  this.theta = -0.55;
+  this.theta = START_THETA;
   this.readColours();
 }
 
@@ -344,7 +386,7 @@ Cup.prototype.fit = function () {
     }
   });
   var bw = maxX - minX, bh = maxY - minY;
-  var pad = 0.07;
+  var pad = 0.06;                                    // 0.07 before the lid grew taller: the body keeps its size
   this.scale = Math.min(this.W * (1 - pad * 2) / bw, this.H * (1 - pad * 2) / bh);
   this.cx = this.W / 2; this.cy = this.H / 2;
   // recentre
@@ -443,56 +485,60 @@ Cup.prototype.render = function (theta) {
   P.forEach(function (v) { if (v[2] > 0 && ringWeights.indexOf(v[2]) < 0) ringWeights.push(v[2]); });
 
   var flat = tones[0] === tones[1] && tones[1] === tones[2] && tones[2] === tones[3];
-  if (flat) {
-    // Every wall quad is the same paper colour, so each ring of the cup is painted as one polygon per run of
-    // front-facing quads (two fills per ring instead of one per quad). The 1px same-colour stroke closes the
-    // hairline seams between rings. One large path of all the quads is far slower to rasterise than these.
-    ctx.fillStyle = tones[0];
-    ctx.strokeStyle = tones[0];
-    ctx.lineWidth = 1;
-    for (i = 0; i < M; i++) {
-      var fr2 = front[i], rowA = sx[i], rowAy = sy[i], rowB = sx[i + 1], rowBy = sy[i + 1];
-      j = 0;
-      while (j < N) {
-        if (!fr2[j]) { j++; continue; }
-        var j0 = j;
-        while (j < N && fr2[j]) j++;
-        ctx.beginPath();
-        ctx.moveTo(rowA[j0], rowAy[j0]);
-        for (var k = j0 + 1; k <= j; k++) ctx.lineTo(rowA[k], rowAy[k]);
-        for (var k2 = j; k2 >= j0; k2--) ctx.lineTo(rowB[k2], rowBy[k2]);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+  // paints the camera-facing quads of profile rows iFrom..iTo-1 (the cup's surface is all paper in flat line art)
+  function paintStrips(iFrom, iTo) {
+    var ip, jp;
+    if (flat) {
+      // Every quad is the same paper colour, so each ring of the cup is painted as one polygon per run of
+      // front-facing quads (two fills per ring instead of one per quad). The 1px same-colour stroke closes the
+      // hairline seams between rings. One large path of all the quads is far slower to rasterise than these.
+      ctx.fillStyle = tones[0];
+      ctx.strokeStyle = tones[0];
+      ctx.lineWidth = 1;
+      for (ip = iFrom; ip < iTo; ip++) {
+        var fr2 = front[ip], rowA = sx[ip], rowAy = sy[ip], rowB = sx[ip + 1], rowBy = sy[ip + 1];
+        jp = 0;
+        while (jp < N) {
+          if (!fr2[jp]) { jp++; continue; }
+          var j0 = jp;
+          while (jp < N && fr2[jp]) jp++;
+          ctx.beginPath();
+          ctx.moveTo(rowA[j0], rowAy[j0]);
+          for (var k = j0 + 1; k <= jp; k++) ctx.lineTo(rowA[k], rowAy[k]);
+          for (var k2 = jp; k2 >= j0; k2--) ctx.lineTo(rowB[k2], rowBy[k2]);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+    } else {
+      // shaded: strips are painted farthest first, each in its own tone
+      var order = [];
+      for (jp = 0; jp < N; jp++) order.push([cosC[jp], jp]);
+      order.sort(function (a, b) { return a[0] - b[0]; });
+      for (var o = 0; o < N; o++) {
+        jp = order[o][1];
+        var jn = jp + 1;
+        for (ip = iFrom; ip < iTo; ip++) {
+          if (!front[ip][jp]) continue;
+          ctx.beginPath();
+          ctx.moveTo(sx[ip][jp], sy[ip][jp]);
+          ctx.lineTo(sx[ip][jn], sy[ip][jn]);
+          ctx.lineTo(sx[ip + 1][jn], sy[ip + 1][jn]);
+          ctx.lineTo(sx[ip + 1][jp], sy[ip + 1][jp]);
+          ctx.closePath();
+          var fc = tones[shade[ip][jp]];
+          ctx.fillStyle = fc;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = fc;
+          ctx.stroke();
+        }
       }
     }
     ctx.strokeStyle = ink;
-  } else {
-    // shaded: strips are painted farthest first, each in its own tone
-    var order = [];
-    for (j = 0; j < N; j++) order.push([cosC[j], j]);
-    order.sort(function (a, b) { return a[0] - b[0]; });
-    for (var o = 0; o < N; o++) {
-      j = order[o][1];
-      var jn = j + 1;
-      for (i = 0; i < M; i++) {
-        if (!front[i][j]) continue;
-        ctx.beginPath();
-        ctx.moveTo(sx[i][j], sy[i][j]);
-        ctx.lineTo(sx[i][jn], sy[i][jn]);
-        ctx.lineTo(sx[i + 1][jn], sy[i + 1][jn]);
-        ctx.lineTo(sx[i + 1][j], sy[i + 1][j]);
-        ctx.closePath();
-        var fc = tones[shade[i][j]];
-        ctx.fillStyle = fc;
-        ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = fc;
-        ctx.stroke();
-        ctx.strokeStyle = ink;
-      }
-    }
   }
+  paintStrips(0, M);
 
   // sleeve lettering, after every fill so no neighbouring strip can paint over it
   if (tex && sleeveSeg >= 0) {
@@ -533,37 +579,44 @@ Cup.prototype.render = function (theta) {
     else cv = (vnr * P[i][0] + vnh * (P[i][1] - DsP)) / (vnr * DcP);
     contour.push(cv > 0.995 ? null : Math.acos(Math.max(cv, 0.03)));
   }
-  ctx.lineCap = "butt";
   // walk the strips starting at the back of the cup: a ring is only ever drawn on the front half, so none of
   // them is split where the strip numbering wraps round
   var jStart = (((Math.round((Math.PI - theta) / TAU * N - 0.5)) % N) + N) % N;
-  for (var w = 0; w < ringWeights.length; w++) {
-    var wt = ringWeights[w];
-    ctx.lineWidth = lw * wt;
-    ctx.beginPath();
-    for (i = 1; i < M; i++) {
-      if (P[i][2] !== wt) continue;
-      var openRing = false, lim = contour[i] === null ? 9 : contour[i] + 0.04;
-      for (var jk = 0; jk < N; jk++) {
-        j = (jStart + jk) % N;
-        var a = ((j / N * TAU + theta + Math.PI) % TAU + TAU) % TAU - Math.PI;
-        var b = (((j + 1) / N * TAU + theta + Math.PI) % TAU + TAU) % TAU - Math.PI;
-        var phiR = (j + 0.5) / N * TAU + theta;
-        if (Math.cos(phiR) > -0.12 && Math.abs(a) <= lim && Math.abs(b) <= lim && (front[i - 1][j] || front[i][j])) {
-          if (!openRing) { ctx.moveTo(sx[i][j], sy[i][j]); openRing = true; }
-          ctx.lineTo(sx[i][j + 1], sy[i][j + 1]);
-        } else openRing = false;
+  function drawRings(iFrom, iTo) {
+    ctx.lineCap = "butt";
+    for (var w = 0; w < ringWeights.length; w++) {
+      var wt = ringWeights[w];
+      ctx.lineWidth = lw * wt;
+      ctx.beginPath();
+      for (var ir = Math.max(1, iFrom); ir < Math.min(M, iTo); ir++) {
+        if (P[ir][2] !== wt) continue;
+        var openRing = false, lim = contour[ir] === null ? 9 : contour[ir] + 0.04;
+        for (var jk = 0; jk < N; jk++) {
+          var jr = (jStart + jk) % N;
+          var a = ((jr / N * TAU + theta + Math.PI) % TAU + TAU) % TAU - Math.PI;
+          var b = (((jr + 1) / N * TAU + theta + Math.PI) % TAU + TAU) % TAU - Math.PI;
+          var phiR = (jr + 0.5) / N * TAU + theta;
+          if (Math.cos(phiR) > -0.12 && Math.abs(a) <= lim && Math.abs(b) <= lim && (front[ir - 1][jr] || front[ir][jr])) {
+            if (!openRing) { ctx.moveTo(sx[ir][jr], sy[ir][jr]); openRing = true; }
+            ctx.lineTo(sx[ir][jr + 1], sy[ir][jr + 1]);
+          } else openRing = false;
+        }
       }
+      ctx.stroke();
     }
-    ctx.stroke();
+    ctx.lineCap = "round";
   }
-  ctx.lineCap = "round";
+  // the body's rings and the flange's creases; the crease at the foot of the cap is drawn once the cap is in place
+  var capRow = CAP_AT >= 0 ? CAP_AT : M;
+  drawRings(1, capRow);
 
   // Outline. For every vertex of the dense profile the surface turns edge-on to the camera at one azimuth
   // on each side (the contour); joining those points gives a smooth left and right outline whatever the
   // mesh resolution. Rows facing straight up have no contour and use the screen-extreme azimuth.
-  // Vertices below the flange form the wall run; the flange and lid form the lid run.
+  // Vertices below the flange form the wall run and the flange forms the lid run. The cap is a straight cone, so
+  // its outline is worked out exactly instead (see capContour).
   var O = this.outline, D = O.D, C = O.C, DM = O.M, flangeStart = O.flange, widest = O.widest;
+  var capQ = O.cap >= 0 ? O.cap : DM + 1;
   var cup = this;
   function runStart(wallRows) {
     for (var q = 0; q <= DM; q++) {
@@ -572,193 +625,315 @@ Cup.prototype.render = function (theta) {
     }
     return -1;
   }
-  function limbPath(sign, wallRows) {
-    var q0 = runStart(wallRows), pt = [0, 0, 0, 0, 0];
-    if (q0 < 0) return;
+  // one side of the outline over the outline rows qa..qb; with `arc` it starts along the front arc of row qa,
+  // where both sides meet
+  function limbPath(sign, qa, qb, arc) {
+    if (qa < 0) return;
+    var pt = [0, 0, 0, 0, 0], started = false, q;
     ctx.beginPath();
-    // both sides meet along the front arc of the lowest ring that has an outline
-    for (var st = 0; st <= 48; st++) {
-      cup.project(D[q0][0], D[q0][1], sign * C[q0] * st / 48, pt);
-      if (st) ctx.lineTo(pt[0], pt[1]); else ctx.moveTo(pt[0], pt[1]);
+    if (arc) {
+      for (var st = 0; st <= 48; st++) {
+        cup.project(D[qa][0], D[qa][1], sign * C[qa] * st / 48, pt);
+        if (st) ctx.lineTo(pt[0], pt[1]); else ctx.moveTo(pt[0], pt[1]);
+      }
+      started = true;
     }
-    for (var q = q0 + 1; q <= DM; q++) {
-      var isWall = flangeStart >= 0 && q < flangeStart;
-      if (isWall !== wallRows) break;
+    for (q = arc ? qa + 1 : qa; q <= qb; q++) {
       if (C[q] === null) continue;                       // never edge-on here (an underside): bridge straight across
       cup.project(D[q][0], D[q][1], sign * C[q], pt);
-      ctx.lineTo(pt[0], pt[1]);
+      if (started) ctx.lineTo(pt[0], pt[1]); else { ctx.moveTo(pt[0], pt[1]); started = true; }
     }
     ctx.stroke();
   }
-  // The lid is one solid shape filled from the smooth outline (not from the strips, whose edges are
-  // only as fine as the mesh): front arc along the bottom of the flange, up the right limb, across, and
-  // down the left limb.
-  var lq0 = runStart(false);
-  if (lq0 >= 0) {
-    var lp = [0, 0, 0, 0, 0], lq;
-    ctx.beginPath();
-    for (var ls = 0; ls <= 48; ls++) {
-      cup.project(D[lq0][0], D[lq0][1], -C[lq0] + 2 * C[lq0] * ls / 48, lp);
-      if (ls) ctx.lineTo(lp[0], lp[1]); else ctx.moveTo(lp[0], lp[1]);
-    }
-    for (lq = lq0 + 1; lq <= DM; lq++) { if (C[lq] === null) continue; cup.project(D[lq][0], D[lq][1], C[lq], lp); ctx.lineTo(lp[0], lp[1]); }
-    for (lq = DM; lq > lq0; lq--) { if (C[lq] === null) continue; cup.project(D[lq][0], D[lq][1], -C[lq], lp); ctx.lineTo(lp[0], lp[1]); }
-    ctx.closePath();
-    ctx.fillStyle = ink;
-    ctx.fill();
-
-    // the thin white arc under the lid: the flange's top face between its outer edge and the collar.
-    // Seen from above it is widest at the front and runs out to nothing at the sides.
-    var fi = -1, bi = -1, bj = -1;
-    for (i = 0; i <= M; i++) if (P[i][2] === -1) fi = i;
-    for (i = fi; fi >= 0 && i < M; i++) {
-      if (segN[i][1] > 0.5) { if (bi < 0) bi = i; bj = i + 1; }
-      else if (bi >= 0) break;
-    }
-    if (bi > 0) {
-      var edge = function (v, na, nb) {
-        var nr = na[0] + nb[0], nh = na[1] + nb[1], nl = Math.sqrt(nr * nr + nh * nh) || 1;
-        nr /= nl; nh /= nl;
-        var cv = (nr * v[0] + nh * (v[1] - DsP)) / (nr * DcP);
-        return cv >= 1 ? 0 : Math.acos(Math.max(cv, 0.03));
-      };
-      var ca = edge(P[bi], segN[bi - 1], segN[bi]), cb = edge(P[bj], segN[bj - 1], segN[Math.min(bj, M - 1)]);
-      // The arc is cut off where the outline meets it, so it is thinned to a point towards both ends instead:
-      // each pair of points (outer edge, inner edge) is pulled in towards its midpoint by a smooth taper.
-      var BS = 72, bs, bp = [0, 0, 0, 0, 0], bq = [0, 0, 0, 0, 0], outer = [], inner = [];
-      for (bs = 0; bs <= BS; bs++) {
-        var bu = 2 * bs / BS - 1, tp = Math.min(1, (1 - Math.abs(bu)) / 0.6);
-        tp = tp * tp * (3 - 2 * tp);
-        cup.project(P[bi][0], P[bi][1], ca * bu, bp);
-        cup.project(P[bj][0], P[bj][1], cb * bu, bq);
-        var bmx = (bp[0] + bq[0]) / 2, bmy = (bp[1] + bq[1]) / 2;
-        outer.push([bmx + (bp[0] - bmx) * tp, bmy + (bp[1] - bmy) * tp]);
-        inner.push([bmx + (bq[0] - bmx) * tp, bmy + (bq[1] - bmy) * tp]);
-      }
-      ctx.beginPath();
-      for (bs = 0; bs <= BS; bs++) { if (bs) ctx.lineTo(outer[bs][0], outer[bs][1]); else ctx.moveTo(outer[0][0], outer[0][1]); }
-      for (bs = BS; bs >= 0; bs--) ctx.lineTo(inner[bs][0], inner[bs][1]);
-      ctx.closePath();
-      ctx.fillStyle = tones[0];
-      ctx.fill();
-    }
-  }
+  var lidStart = runStart(false), wallStart = runStart(true), wallEnd = flangeStart >= 0 ? flangeStart - 1 : DM;
   ctx.lineWidth = lw * SILHOUETTE;
-  // the lid and flange: nothing can hide them
-  limbPath(-1, false); limbPath(1, false);
+  // the flange: from the lip up both sides and round the back of its flat top (where the cap stands in front of
+  // it, the cap is painted over it below)
+  limbPath(-1, lidStart, capQ - 1, true); limbPath(1, lidStart, capQ - 1, true);
   // the wall only shows below the flange's lower outline
-  var qb = runStart(false);
-  if (flangeStart > 0 && qb >= 0) {
+  if (flangeStart > 0 && lidStart >= 0) {
     ctx.save();
     var pt2 = [0, 0, 0, 0, 0], k2;
     ctx.beginPath();
     cup.project(D[widest][0], D[widest][1], -C[widest], pt2);
     var xl = pt2[0];
     ctx.moveTo(pt2[0], pt2[1]);
-    for (k2 = widest - 1; k2 > qb; k2--) {
+    for (k2 = widest - 1; k2 > lidStart; k2--) {
       if (C[k2] === null) continue;
       cup.project(D[k2][0], D[k2][1], -C[k2], pt2); ctx.lineTo(pt2[0], pt2[1]);
     }
     for (var st2 = 0; st2 <= 48; st2++) {
-      cup.project(D[qb][0], D[qb][1], -C[qb] + 2 * C[qb] * st2 / 48, pt2); ctx.lineTo(pt2[0], pt2[1]);
+      cup.project(D[lidStart][0], D[lidStart][1], -C[lidStart] + 2 * C[lidStart] * st2 / 48, pt2); ctx.lineTo(pt2[0], pt2[1]);
     }
-    for (k2 = qb + 1; k2 <= widest; k2++) {
+    for (k2 = lidStart + 1; k2 <= widest; k2++) {
       if (C[k2] === null) continue;
       cup.project(D[k2][0], D[k2][1], C[k2], pt2); ctx.lineTo(pt2[0], pt2[1]);
     }
     ctx.lineTo(pt2[0], this.H); ctx.lineTo(xl, this.H);
     ctx.closePath();
     ctx.clip();
-    limbPath(-1, true); limbPath(1, true);
+    limbPath(-1, wallStart, wallEnd, true); limbPath(1, wallStart, wallEnd, true);
     ctx.restore();
   } else {
-    limbPath(-1, true); limbPath(1, true);
+    limbPath(-1, wallStart, wallEnd, true); limbPath(1, wallStart, wallEnd, true);
+  }
+
+  // The cap stands in front of the far side of the flange, so its faces (and the top) are painted again over the
+  // flange's outline there; then the cap's own lines go on top.
+  paintStrips(capRow, M);
+  var tp = [0, 0, 0, 0, 0];
+  ctx.beginPath();
+  for (k2 = 0; k2 < 144; k2++) {
+    this.project(LID_R, TOP_Y, k2 / 144 * TAU, tp);
+    if (k2) ctx.lineTo(tp[0], tp[1]); else ctx.moveTo(tp[0], tp[1]);
+  }
+  ctx.closePath();
+  ctx.fillStyle = tones[0];
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  drawRings(capRow, M);
+  ctx.lineWidth = lw * SILHOUETTE;
+  // up the cone, exactly, to where the top edge starts to round over; then round the edge (from the outline data)
+  // to the back, where both sides meet
+  // (where the sip notch cuts through, the outline is left out: the notch draws its own)
+  var cE = P[CAP_AT], cF = P[CAP_AT + 1], qRound = this.outline.round, pen;
+  function capPoint(r, h, phi) {
+    if (cup.inNotch(phi, h, theta)) { pen = false; return; }
+    cup.project(r, h, phi, tp);
+    if (pen) ctx.lineTo(tp[0], tp[1]); else { ctx.moveTo(tp[0], tp[1]); pen = true; }
+  }
+  for (var side = -1; side <= 1; side += 2) {
+    ctx.beginPath();
+    pen = false;
+    for (k2 = 0; k2 <= 64; k2++) {
+      var ct = k2 / 64, cr = cE[0] + (cF[0] - cE[0]) * ct, ch = cE[1] + (cF[1] - cE[1]) * ct;
+      capPoint(cr, ch, side * this.capContour(cr, ch));
+    }
+    for (k2 = qRound + 1; k2 <= DM; k2++) if (C[k2] !== null) capPoint(D[k2][0], D[k2][1], side * C[k2]);
+    ctx.stroke();
   }
 
   this.drawLidTop(ctx, theta, lw);
 };
 
-/* lid top: disc, sip well, flap, vent ------------------------------------- */
-Cup.prototype.lidPoint = function (X, Z, theta, out, y) {
-  var c = Math.cos(theta), s = Math.sin(theta);
-  var x = X * c + Z * s, z = Z * c - X * s;
-  return this.projectXYZ(x, y === undefined ? TOP_Y : y, z, out);
+/* The cap is a straight cone from the crease on the flange (profile row CAP_AT) to where its top edge starts to
+   round over (the next row); at height h (radius r) it turns edge-on to the camera at this azimuth either side of
+   the front. */
+Cup.prototype.capContour = function (r, h) {
+  var P = this.profile, E = P[CAP_AT], F = P[CAP_AT + 1];
+  var dr = F[0] - E[0], dh = F[1] - E[1], l = Math.hypot(dr, dh), nr = dh / l, nh = -dr / l;
+  var cv = (nr * r + nh * (h - CAMERA_DISTANCE * SIN_P)) / (nr * CAMERA_DISTANCE * COS_P);
+  return Math.acos(Math.max(-1, Math.min(1, cv)));
 };
 
+/* Is the point of the cap at azimuth phi (as seen, the cup turned by theta) and height h cut away by the sip
+   notch? Lines of the cap (its outline, the top edge) are left out there; the notch draws its own. */
+Cup.prototype.inNotch = function (phi, h, theta) {
+  var V = this.vent, v = h - V.Hc, a = phi - theta - VENT_AT, half, k;
+  if (v < 1e-4 - V.depth) return false;
+  a = Math.abs(((a + Math.PI) % TAU + TAU) % TAU - Math.PI);
+  if (v >= 0) half = V.aTop;
+  else {
+    var tab = V.half;
+    for (k = 1; k < tab.length && tab[k][0] > v; k++);
+    if (k >= tab.length) half = tab[tab.length - 1][1];
+    else {
+      var f = (v - tab[k - 1][0]) / ((tab[k][0] - tab[k - 1][0]) || 1);
+      half = tab[k - 1][1] + (tab[k][1] - tab[k - 1][1]) * f;
+    }
+    half /= V.capR(h);
+  }
+  return a < half;
+};
+
+/* How squarely a surface through point (x, y, z) with unit normal (nx, ny, nz) faces the camera: the cosine of
+   the angle between its normal and the line of sight, so 1 face on, 0 edge-on, below 0 facing away. (y is up; z
+   towards the camera before it looks down by PITCH.) */
+function facing(x, y, z, nx, ny, nz) {
+  var py2 = y * COS_P - z * SIN_P, pz2 = y * SIN_P + z * COS_P, ny2 = ny * COS_P - nz * SIN_P, nz2 = ny * SIN_P + nz * COS_P;
+  var dz = pz2 - CAMERA_DISTANCE, l = Math.sqrt(x * x + py2 * py2 + dz * dz) || 1;
+  return -(nx * x + ny2 * py2 + nz2 * dz) / l;
+}
+/* 0 below a, 1 above b, eased in between */
+function ramp(v, a, b) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+
+/* How squarely the surface at radius r, height h, azimuth phi, with normal (nr outward, nh up), faces the camera. */
+function faceScore(r, h, phi, nr, nh) {
+  var sp = Math.sin(phi), cp = Math.cos(phi);
+  return facing(r * sp, h, r * cp, nr * sp, nh, nr * cp);
+}
+
+/* lid top: top edge, groove ring and the sip notch ----------------------------------------------------------- */
+
+/* A closed polygon with every corner replaced by a tangent arc of radius rho (see roundPoly). */
+function roundLoop(pts, rho, stepDeg) {
+  var n = pts.length, ext = [[pts[n - 1][0], pts[n - 1][1], 0]], i;
+  for (i = 0; i < n; i++) ext.push([pts[i][0], pts[i][1], rho]);
+  ext.push([pts[0][0], pts[0][1], 0]);
+  var out = roundPoly(ext, stepDeg);
+  return out.slice(1, out.length - 1);
+}
+
+/* Points along a polyline no further apart than `step` (closed: back to the first point too). */
+function densify(pts, step, closed) {
+  var out = [], n = pts.length, i, k;
+  for (i = 0; i < (closed ? n : n - 1); i++) {
+    var a = pts[i], b = pts[(i + 1) % n], parts = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+    for (k = 0; k < parts; k++) out.push([a[0] + (b[0] - a[0]) * k / parts, a[1] + (b[1] - a[1]) * k / parts]);
+  }
+  if (!closed) out.push([pts[n - 1][0], pts[n - 1][1]]);
+  return out;
+}
+
+/* The sip notch, measured off the reference drawing. It is laid out flat, as (u, v): u is the distance round the
+   lid from the middle of the notch, v the height below the top edge. Three outlines:
+   - the notch cut into the cap: a trapezoid whose top corners flare out into the top edge, bottom corners rounded;
+   - its back wall, on the groove ring: a frame with chamfered ends whose top edge is the groove ring itself;
+   - the slot: a dark stadium low down on the back wall.
+   Between the notch and the frame are the floor and sides of the cut. Every outline is symmetric about the notch's
+   middle and is built from straight lines and tangent arcs. */
+var VENT = {
+  depth: 0.0371,
+  notch: [[-0.1416, 0, 0.0192], [-0.1169, -1, 0.0137], [0.1169, -1, 0.0137], [0.1416, 0, 0.0192]],
+  frame: [[-0.0962, 0], [-0.1127, -0.5], [-0.0962, -1], [0.0962, -1], [0.1127, -0.5], [0.0962, 0]], frameRound: 0.0082,
+  slot: { half: 0.0853, v: -0.0283, rad: 0.0088 }
+};
+
+function buildVent(P) {
+  var E = P[CAP_AT], F = P[CAP_AT + 1], d = VENT.depth, Rin = LID.grooveR, Hc = P[creaseRow(P)][1];
+  function capR(h) { return E[0] + (F[0] - E[0]) * (h - E[1]) / (F[1] - E[1]); }   // the cone, carried on up
+  // the notch: from where the left flare leaves the top edge to where the right one rejoins it
+  var pts = [[VENT.notch[0][0] - 0.06, 0, 0]].concat(VENT.notch.map(function (p) { return [p[0], p[1] * d, p[2]]; }));
+  pts.push([VENT.notch[3][0] + 0.06, 0, 0]);
+  var notch = roundPoly(pts, 3), a = 0, b = notch.length - 1;
+  while (a < b && notch[a + 1][1] > -1e-9) a++;
+  while (b > a && notch[b - 1][1] > -1e-9) b--;
+  notch = notch.slice(a, b + 1).map(function (p) { return [p[0], p[1]]; });
+  var frame = roundLoop(VENT.frame.map(function (p) { return [p[0], p[1] * d]; }), VENT.frameRound, 3)
+    .map(function (p) { return [p[0], p[1]]; });
+  var s = VENT.slot, slot = [], k;
+  for (k = 0; k <= 16; k++) { var ar = -Math.PI / 2 + k / 16 * Math.PI; slot.push([s.half + s.rad * Math.cos(ar), s.v + s.rad * Math.sin(ar)]); }
+  for (k = 0; k <= 16; k++) { var al = Math.PI / 2 + k / 16 * Math.PI; slot.push([-s.half + s.rad * Math.cos(al), s.v + s.rad * Math.sin(al)]); }
+  // (u, v) to [radius, height, azimuth from the notch's middle], on the cap or on the back wall
+  function onCap(p) { var h = Hc + p[1], r = capR(h); return [r, h, p[0] / r]; }    // v = 0 on the top-edge crease
+  function onWall(p) { return [Rin, TOP_Y + p[1], p[0] / Rin]; }
+  var STEP = 0.003;
+  var notch3 = densify(notch, STEP).map(onCap);
+  var frame3 = densify(frame, STEP, true).map(onWall);
+  // the top-edge crease from flare to flare, and the frame's top edge (on the groove ring)
+  var topEdge = densify([[notch[0][0], 0], [notch[notch.length - 1][0], 0]], STEP).map(onCap);
+  var fTop = densify([frame[frame.length - 1], frame[0]], STEP).map(onWall);      // the frame's top edge, left to right
+  fTop.reverse();
+  // half-width of the cut (u) at each height below the crease, from the left side of the notch: [v, u], v from 0 down
+  var half = [];
+  for (k = 0; k < notch.length && notch[k][0] < 0; k++) half.push([notch[k][1], -notch[k][0]]);
+  return {
+    notch: notch3, frame: frame3, slot: densify(slot, STEP, true).map(onWall), topEdge: topEdge,
+    frameTop: fTop, depth: d, Rin: Rin, Hc: Hc, half: half, capR: capR, aTop: -notch[0][0] / capR(Hc),
+    // cone normal of the cap (outward, up)
+    capN: (function () { var dr = F[0] - E[0], dh = F[1] - E[1], l = Math.hypot(dr, dh); return [dh / l, -dr / l]; })()
+  };
+}
+
 Cup.prototype.drawLidTop = function (ctx, theta, lw) {
-  var self = this, t = [0, 0, 0, 0, 0], k;
-  var R = LID_R;            // lid top radius (from the profile)
-  var WELL_Z = -0.004;      // sip opening, a hair towards the back of the lid (local z)
-  var WELL_R = 0.278;       // opening
-  var DEPTH = 0.032;        // how far the inner step is sunk: shows as the white crescent on the far side
-  var ink = this.inkCss;
-  function poly(points, close, y) {
-    ctx.beginPath();
-    points.forEach(function (p, idx) {
-      self.lidPoint(p[0], p[1], theta, t, y);
-      if (idx) ctx.lineTo(t[0], t[1]); else ctx.moveTo(t[0], t[1]);
-    });
+  var self = this, t = [0, 0, 0, 0, 0], V = this.vent || (this.vent = buildVent(this.profile));
+  var paper = this.tones[0], ink = this.inkCss, va = VENT_AT + theta, k;
+  function to(p, move) {                               // p = [radius, height, azimuth from the notch's middle]
+    self.project(p[0], p[1], p[2] + va, t);
+    if (move) ctx.moveTo(t[0], t[1]); else ctx.lineTo(t[0], t[1]);
+  }
+  function path(list, close, cont) {                  // cont: carry on from the current point
+    for (var q = 0; q < list.length; q++) to(list[q], q === 0 && !cont);
     if (close) ctx.closePath();
   }
-  function circle(cx, cz, r, n) {
-    var pts = [];
-    for (k = 0; k < n; k++) { var a = k / n * TAU; pts.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
-    return pts;
-  }
-  function quad(p0, p1, p2, n) {
-    var pts = [];
-    for (k = 0; k <= n; k++) {
-      var u = k / n, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
-      pts.push([a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1]]);
+  function ring(r, a0, a1, n, move) {                  // arc of the top face, azimuths seen from the camera
+    for (var q = 0; q <= n; q++) {
+      self.project(r, TOP_Y, a0 + (a1 - a0) * q / n, t);
+      if (move && q === 0) ctx.moveTo(t[0], t[1]); else ctx.lineTo(t[0], t[1]);
     }
-    return pts;
   }
-  // rounded slot: two half circles joined by straight sides, long axis along `rot`
-  function pill(cx, cz, half, rad, rot) {
-    var pts = [], co = Math.cos(rot), si = Math.sin(rot), n = 10, a, ex, ez, side;
-    for (side = 0; side < 2; side++) {
-      for (k = 0; k <= n; k++) {
-        a = (side ? Math.PI / 2 : -Math.PI / 2) + k / n * Math.PI;
-        ex = (side ? -1 : 1) * (half - rad) + rad * Math.cos(a);
-        ez = rad * Math.sin(a);
-        pts.push([cx + ex * co - ez * si, cz + ex * si + ez * co]);
-      }
-    }
-    return pts;
+  function grooveRing() {                              // leave the notch's back-wall edge to its frame
+    ring(V.Rin, va + V.frameTop[V.frameTop.length - 1][2], va + TAU + V.frameTop[0][2], 144, true);
+    path(V.frameTop, false, true);
+    ctx.closePath();
   }
-
   ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = ink;
 
-  // the lid is solid ink
-  poly(circle(0, 0, R, 96), true);
-  ctx.fillStyle = this.inkCss;
-  ctx.fill();
-  ctx.lineWidth = lw * SILHOUETTE;
-  ctx.strokeStyle = this.inkCss;
+  // the top edge: a fine crease along the middle of its rounding, across the front to where the outline takes over
+  // (and not across the notch)
+  var P = this.profile, cq = P[creaseRow(P)], Cm = this.outline.C[this.outline.crease], pen = false;
+  ctx.lineWidth = lw * W_LID;
+  ctx.beginPath();
+  for (k = 0; k <= 240; k++) {
+    var ph = -Cm + 2 * Cm * k / 240;
+    if (this.inNotch(ph, V.Hc, theta)) { pen = false; continue; }
+    self.project(cq[0], cq[1], ph, t);
+    if (pen) ctx.lineTo(t[0], t[1]); else { ctx.moveTo(t[0], t[1]); pen = true; }
+  }
   ctx.stroke();
 
-  // sip opening: white, with one dark arc across it (the far edge of the sunken step), so it reads as a
-  // white crescent on the far side and a lens on the near side
-  var well = circle(0, WELL_Z, WELL_R, 96);
-  poly(well, true);
-  ctx.fillStyle = this.tones[0];
-  ctx.fill();
-  ctx.save();
-  poly(well, true);
-  ctx.clip();
-  poly(circle(0, WELL_Z, WELL_R, 96), true, TOP_Y - DEPTH);
-  ctx.fillStyle = this.tones[0];
-  ctx.fill();
-  ctx.lineWidth = lw * SILHOUETTE;
-  ctx.stroke();
-  ctx.restore();
-
-  // vent: a small white slot beside the opening, slanted along the rim. It is part of the lid, so it turns
-  // with the cup and goes all the way round; at the back it is just seen at a shallow angle.
-  var va = 0.58, vr = WELL_R + 0.056;
-  poly(pill(vr * Math.cos(va), vr * Math.sin(va), 0.055, 0.0115, va + Math.PI / 2), true);
-  ctx.fillStyle = this.tones[0];
-  ctx.fill();
+  // Its rim on the cap: a fine crease where the cap faces the camera, the outline where it has turned away.
+  var front = V.frontBuf || (V.frontBuf = []), n = V.notch.length;
+  for (k = 0; k < n; k++) front[k] = faceScore(V.notch[k][0], V.notch[k][1], V.notch[k][2] + va, V.capN[0], V.capN[1]);
+  function notchRims() {
+    // The old front/back boolean made the rim jump between two widths as it crossed the camera horizon.
+    // Blend the stroke weight across that turn, then group adjacent segments with nearly the same weight.
+    var s0 = 0, buckets = 16;
+    function weightBucket(segment) {
+      var score = (front[segment] + front[segment + 1]) / 2;
+      return Math.round(ramp(score, -0.12, 0.12) * buckets);
+    }
+    while (s0 < n - 1) {
+      var bucket = weightBucket(s0), s1 = s0;
+      while (s1 + 1 < n - 1 && weightBucket(s1 + 1) === bucket) s1++;
+      var frontness = bucket / buckets;
+      ctx.lineWidth = lw * (SILHOUETTE + (W_LID - SILHOUETTE) * frontness);
+      ctx.beginPath();
+      for (var q = s0; q <= s1 + 1; q++) to(V.notch[q], q === s0);
+      ctx.stroke();
+      s0 = s1 + 1;
+    }
+  }
+  // The side walls face into the notch. Where one faces away from the camera, the top face ends at its top edge
+  // (from the flare on the rim in to the corner of the frame) and that edge is part of the outline. Lines that come
+  // and go as a surface turns edge-on grow and shrink with it, so nothing pops in or out as the cup spins.
+  function wallAway(p, sgn) {
+    var ph = p[2] + va;
+    return -facing(p[0] * Math.sin(ph), p[1], p[0] * Math.cos(ph), sgn * Math.cos(ph), 0, -sgn * Math.sin(ph));
+  }
+  var L0 = V.topEdge[0], R0 = V.topEdge[V.topEdge.length - 1], FL = V.frameTop[0], FR = V.frameTop[V.frameTop.length - 1];
+  function sideEdges() {
+    var wL = ramp(wallAway(L0, 1), 0, 0.2), wR = ramp(wallAway(R0, -1), 0, 0.2);
+    if (wL > 0.05) { ctx.lineWidth = lw * SILHOUETTE * wL; ctx.beginPath(); to(L0, true); to(FL); ctx.stroke(); }
+    if (wR > 0.05) { ctx.lineWidth = lw * SILHOUETTE * wR; ctx.beginPath(); to(R0, true); to(FR); ctx.stroke(); }
+  }
+  ctx.strokeStyle = ink;
+  var wall = facing(V.Rin * Math.sin(va), TOP_Y - V.depth / 2, V.Rin * Math.cos(va), Math.sin(va), 0, Math.cos(va));
+  if (wall > 0) {
+    // the back wall faces the camera: the groove ring, the dark slot, the frame round it and the notch
+    var show = ramp(wall, 0.04, 0.3);
+    ctx.lineWidth = lw * W_LID;
+    ctx.beginPath(); grooveRing(); ctx.stroke();
+    if (show > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = show;
+      ctx.beginPath(); path(V.slot, true); ctx.fillStyle = ink; ctx.fill();
+      ctx.lineWidth = lw * (W_LID + (W_FRAME - W_LID) * show);
+      ctx.beginPath(); path(V.frame, false); ctx.stroke();
+      ctx.restore();
+    }
+    notchRims();
+    sideEdges();
+  } else {
+    // seen from behind: the back wall faces away and the top face hides the floor, so the notch is a dip in the
+    // outline: down its far rim, across the edge of the top face (the groove ring there) and up again
+    notchRims();
+    ctx.beginPath(); ring(V.Rin, 0, TAU, 144, true); ctx.closePath(); ctx.fillStyle = paper; ctx.fill();
+    ctx.lineWidth = lw * W_LID;
+    ctx.beginPath(); grooveRing(); ctx.stroke();
+    sideEdges();
+  }
 };
 
 /* ---------------------------------------------------------------------
@@ -778,7 +953,7 @@ function mount(root) {
   // Motion state. `omega` is the cup's own turning speed (it eases back to the slow idle spin after a fling);
   // scrolling the page adds to it for as long as the page is moving.
   var BASE = TAU / SPIN_SECONDS;      // idle speed, rad/s
-  var theta = -0.55, omega = BASE;
+  var theta = START_THETA, omega = BASE;
   var HOVER_SLOW = 0.3;               // idle speed while the pointer is on the cup, so the lettering can be read
   var SETTLE = 1.1;                   // seconds for a fling to ease back to the idle speed
   var MAX_LEAN = 0;                   // the cup stays upright: it turns, it never tilts (set to a few degrees to lean towards the pointer)

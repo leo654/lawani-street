@@ -47,6 +47,15 @@ const pages: Record<string, { title: string; description: string; socialDescript
 const projects: SeedProject[] = JSON.parse(fs.readFileSync(path.join(root, "content/seed/projects.json"), "utf8"));
 
 const payload = await getPayload({ config });
+const resolvedConfig = await config;
+const richTextEditorConfig = await editorConfigFactory.default({ config: resolvedConfig });
+const escapeHTML = (value: string) => value.replace(/[&<>"']/g, (character) => entities[character]);
+const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const textToHTML = (value: string) =>
+  value
+    .split(/\n\s*\n/)
+    .map((paragraph) => `<p>${escapeHTML(paragraph).replace(/\n/g, "<br>")}</p>`)
+    .join("");
 
 // Start from an empty database and media folder.
 for (const collection of ["projects", "media"] as const) {
@@ -123,7 +132,10 @@ for (const p of projects) {
           plain: g.plain,
         })),
       ),
-      story: p.story,
+      story: p.story.map((section) => ({
+        ...section,
+        formattedText: convertHTMLToLexical({ editorConfig: richTextEditorConfig, html: textToHTML(section.text), JSDOM }),
+      })),
       opening: await item(p.opening),
       gallery: await Promise.all(
         p.gallery.map(async (row) =>
@@ -265,7 +277,6 @@ await payload.updateGlobal({
 
 // Contact and privacy pages.
 await payload.updateGlobal({ slug: "contact", overrideAccess: true, draft: false, data: { _status: "published", ...pagesSeed.contact } });
-const resolvedConfig = await config;
 await payload.updateGlobal({
   slug: "privacy",
   overrideAccess: true,
@@ -275,7 +286,7 @@ await payload.updateGlobal({
     heading: pagesSeed.privacy.heading,
     updated: pagesSeed.privacy.updated,
     body: convertHTMLToLexical({
-      editorConfig: await editorConfigFactory.default({ config: resolvedConfig }),
+      editorConfig: richTextEditorConfig,
       html: pagesSeed.privacy.html,
       JSDOM,
     }),

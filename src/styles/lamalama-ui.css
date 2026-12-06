@@ -369,7 +369,7 @@ body:not(:where(body).home-index) .ll-contact-dock__studio {
   border-top: 1px solid var(--ll-light-line);
   background: transparent;
   color: inherit;
-  font-family: "Gridlite", sans-serif !important;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
   text-transform: uppercase;
   font-weight: 800;
   text-align: left;
@@ -564,7 +564,7 @@ html body .ll-menu-reel__media:not(#global-square-corners) {
 }
 
 .ll-menu-reel__label {
-  font-family: "Gridlite", sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif;
   text-transform: uppercase;
 }
 
@@ -842,7 +842,7 @@ h2,
 h3,
 .ll-services-title,
 .ll-manifesto-title {
-  font-family: "Gridlite", sans-serif !important;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
 }
 
 /* Capabilities */
@@ -1637,7 +1637,7 @@ h3,
     min-height: 50px;
     padding: 0 30px;
     border-top: 1px solid rgba(var(--ll-brand-cream-rgb), 0.16);
-    font-family: "Gridlite", sans-serif !important;
+    font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -1649,7 +1649,7 @@ h3,
   .ll-menu-group__items a {
     min-height: 40px;
     padding: 0 30px 0 43px;
-    font-family: "Gridlite", sans-serif;
+    font-family: var(--ll-sans, "Gridlite"), sans-serif;
   }
 
   .ll-mobile-menu__actions {
@@ -1675,7 +1675,7 @@ h3,
     padding: 0 14px;
     place-items: center;
     border-radius: var(--ll-control-radius);
-    font-family: "Gridlite", sans-serif !important;
+    font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
     font-weight: 700;
     text-align: center;
     text-transform: uppercase;
@@ -2495,7 +2495,7 @@ html[data-theme="light"] .ll-manifesto .ll-action-link:is(:hover, :focus-visible
     min-height: 50px;
     padding: 0 16px;
     border-top: 1px solid var(--ll-light-line);
-    font-family: "Gridlite", sans-serif !important;
+    font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
     font-weight: 400;
     text-transform: uppercase;
   }

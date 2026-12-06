@@ -1,4 +1,4 @@
-import { getSettings } from "@/lib/content";
+import { getBranding, getSettings, mediaUrl } from "@/lib/content";
 import SoundToggle from "./SoundToggle";
 
 type Props = {
@@ -8,6 +8,8 @@ type Props = {
   contact?: "deck" | "booking";
   /** Sound toggle (home only). */
   sound?: boolean;
+  /** Keep a project title in the header instead of swapping it for section labels while scrolling. */
+  staticNote?: boolean;
 };
 
 const contactLink = (contact: "deck" | "booking", bookingUrl: string) =>
@@ -16,15 +18,16 @@ const contactLink = (contact: "deck" | "booking", bookingUrl: string) =>
     : { label: "Get in touch", link: { href: bookingUrl, target: "_blank", rel: "noopener noreferrer" } };
 
 /** The floating header: logo, page note and menu button, plus the optional contact and sound docks. */
-export default async function SiteHeader({ note, contact, sound = false }: Props) {
-  const dock = contact ? contactLink(contact, (await getSettings()).bookingUrl) : undefined;
+export default async function SiteHeader({ note, contact, sound = false, staticNote = false }: Props) {
+  const [settings, branding] = await Promise.all([getSettings(), getBranding()]);
+  const dock = contact ? contactLink(contact, settings.bookingUrl) : undefined;
   return (
     <header className="ll-floating-header" data-ll-header="">
       <div className="ll-nav-dock">
         <a className="ll-nav-dock__brand ll-button ll-button--square" href="./" aria-label="Lawani St home">
-          <span aria-hidden="true">L</span>
+          {branding.logo ? <img src={mediaUrl(branding.logo)} alt="" width={48} height={48} /> : <span aria-hidden="true">L</span>}
         </a>
-        <p className="ll-nav-dock__note" data-ll-nav-note="">
+        <p className="ll-nav-dock__note" data-ll-nav-note="" data-ll-note-static={staticNote ? "" : undefined}>
           {note}
         </p>
         <button
@@ -49,7 +52,7 @@ export default async function SiteHeader({ note, contact, sound = false }: Props
         <div className="ll-contact-dock">
           <a className="ll-contact-dock__primary ll-button ll-button--media" {...dock.link}>
             <span className="ll-contact-dock__portrait">
-              <img src="assets/site/shared/images/me-BaibXmoJ.webp" alt="" width="500" height="594" />
+              <img src={mediaUrl(branding.contactPortrait) || "assets/site/shared/images/me-BaibXmoJ.webp"} alt="" width="500" height="594" />
             </span>
             <span>{dock.label}</span>
           </a>

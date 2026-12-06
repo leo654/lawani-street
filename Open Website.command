@@ -14,11 +14,9 @@ fail() {
 command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1 ||
   fail "Node.js is needed. Install the LTS version (24) from https://nodejs.org/ and try again."
 
-# Next.js needs Node 20.9+; the content editor (Payload) needs 22.23.5+ or 24.22.3+.
-node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>20||(a===20&&b>=9)?0:1)' ||
-  fail "This site needs Node.js 20.9 or newer (you have $(node -v)). Install the LTS version (24) from https://nodejs.org/."
+# Payload and Next.js supported Node release lines.
 node -e 'const [a,b,c]=process.versions.node.split(".").map(Number);const ok=a>=27||(a===26&&(b>13||(b===13&&c>=1)))||(a===24&&(b>22||(b===22&&c>=3)))||(a===22&&(b>23||(b===23&&c>=5)));process.exit(ok?0:1)' ||
-  fail "The content editor needs Node.js 24 (you have $(node -v)). Install the LTS version from https://nodejs.org/ and try again."
+  fail "This project needs Node.js 22.23.5+ in the 22.x line, 24.22.3+ in the 24.x line, or 26.13.1+ (you have $(node -v)). Install Node 24 LTS from https://nodejs.org/ or run nvm install from this project folder."
 
 if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
   echo "Installing the project's packages..."

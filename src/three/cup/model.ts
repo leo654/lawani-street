@@ -22,7 +22,7 @@ export class CupModel {
   private readonly spin = new THREE.Group();
   private readonly shape = buildCupShape();
   private readonly colours = cupColours();
-  private readonly materials = buildCupMaterials(this.colours, this.shape, CAMERA);
+  private readonly materials = buildCupMaterials(this.colours);
   private readonly bounds = projectedBounds(this.shape.points);
   private readonly sleeveCanvas = document.createElement("canvas");
   private texture: THREE.CanvasTexture | null = null;

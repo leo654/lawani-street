@@ -382,7 +382,7 @@ html body.work-index :is(
   .cs-footer__contact-card,
   .cs-footer__actions a
 ) {
-  font-family: "Gridlite", sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif;
 }
 
 html body.case-study :is(
@@ -397,7 +397,7 @@ html body.work-index :is(
   .cs-footer__contact-card,
   .cs-footer__actions a
 ) *:not(svg):not(path) {
-  font-family: "Gridlite", sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif;
 }
 
 html[data-theme="light"] body.case-study .cs-footer__contact-card,

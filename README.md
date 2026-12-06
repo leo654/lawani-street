@@ -1,11 +1,12 @@
 # Lawani St — Next.js
 
-The Lawani St site built with Next.js 16 and React 19. It looks and behaves the same as the
-static HTML version: same markup, styles, animations, page transitions and URLs.
+The Lawani St site built with Next.js 16 and React 19. It keeps the markup, styles, animations, page
+transitions and URLs from the former static HTML site. The old Vite source is preserved in the sibling
+`html-legacy-backup-2026-12-06` directory and is not part of this application.
 
 ## Run it
 
-Needs Node.js 20.9 or newer (Node 24 LTS recommended; see `.nvmrc`).
+Needs Node.js 22.23.5 or newer in the 22.x line, 24.22.3 or newer in the 24.x line, or 26.13.1+. The project pins Node 24.22.3 in `.nvmrc`; install it with `nvm install` and `nvm use`.
 
 Double-click `Open Website.command`, or:
 
@@ -20,9 +21,10 @@ The launcher picks the first free port from 4300, so it never collides with othe
 | --- | --- |
 | `npm run dev` | Local development with live reload, on port 4300 |
 | `npm run build` | Static site in `out/`, served from the root of a domain |
-| `npm run build:pages` | Static site in `_site/` for GitHub Pages (`/lawani-street`) |
+| `npm run build:pages` | Static site in `out/` for GitHub Pages (`/lawani-street`) |
 | `npm run preview` | Serves `out/` locally after a build |
-| `npm run lint` | ESLint |
+| `npm run lint` | ESLint for maintained app source |
+| `npm run typecheck` | TypeScript check without emitting files |
 
 ## Editing content
 
@@ -74,8 +76,9 @@ src/
   motion/              Motion as React: smooth scroll (Lenis), the page curtain and in-app page
                        changes, the motion kit (GSAP), cursor, résumé overlay, per-page features
   three/               3D (React Three Fiber, WebGPU with WebGL 2 fallback): the shared canvas,
-                       the footer field, the coffee cup
-  scripts/             Temporary: the drawn coffee cup, until the 3D cup replaces it
+                       the footer field, and a 3D cup kept for comparison (add ?cup=3d to the address)
+  scripts/             The coffee cup: line art drawn on a 2D canvas (components/cup-3d.js), with a
+                       lid rebuilt from a reference drawing
 public/
   assets/              Images, video, fonts and the web manifest (served as-is)
 tools/post-export.mjs  Tidies the static export (see below)
@@ -115,6 +118,7 @@ search & sharing, then **Publish**. Its page, its row on the home page, its line
 
 ## Going live
 
-The deploy workflow (`tools/github-pages.yml` in this folder; `.github/workflows/pages.yml` once this
-project is the root of the repository) builds with `npm run build:pages` on every push to `main` and
-publishes `_site/` to GitHub Pages.
+The active workflow is `.github/workflows/pages.yml`. It checks lint and types, builds with
+`npm run build:pages` on every push to `main`, and publishes `out/` to GitHub Pages. The CMS Publish
+button works from a Git checkout with an upstream configured; it commits only `content/payload.db`
+and `public/media/`.

@@ -14,7 +14,6 @@ const JUSTIFIED_COPY = [
   ".cs-footer__copy",
   "#cookie-consent .cookie-consent__text",
   ".ll-manifesto__copy > p",
-  "#services.ll-skill-sets .ll-skill-sets__copy",
   ".lwa-project__summary-copy",
   ".contact-form__privacy",
   ".cookie-privacy-page__content p",

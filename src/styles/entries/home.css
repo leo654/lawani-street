@@ -31,6 +31,7 @@
 @import "../button-unified.css";
 @import "../site-polish.css";
 @import "../type-grid.css";
+@import "../design-system-polish.css";
 
 @media (min-width: 821px) {
   html body.home-index .ll-home-hero,

@@ -1,11 +1,11 @@
 /** The cup's geometry and materials: lathed wall and lid, the sunken sip well, the vent, sleeve rings and lettering. */
-import { abs, atan, clamp, dFdx, dFdy, dot, float, fwidth, length, mix, normalLocal, normalView, positionLocal, positionViewDirection, positionWorld, smoothstep, texture, uniform, vec2 } from "three/tsl";
+import { clamp, dFdx, dFdy, dot, float, length, mix, normalLocal, normalView, positionLocal, positionViewDirection, smoothstep, texture, uniform, vec2 } from "three/tsl";
 import * as THREE from "three/webgpu";
 import { buildProfile, TOP_Y, W_RING, type ProfilePoint } from "./profile";
 
 const SEGMENTS = 160;
 const WELL_Z = -0.004; // the sip opening sits a hair towards the back of the lid
-const WELL_R = 0.278;
+const WELL_R = 0.278; // the inner well leaves a 0.086-unit rim inside the 0.364-unit lid top
 const DEPTH = 0.032; // how far the opening's floor is sunk
 const LIFT = 0.0008; // keeps flat details off the surface they lie on
 
@@ -64,8 +64,8 @@ const segmentNormal = (a: ProfilePoint, b: ProfilePoint): [number, number] => {
 };
 
 /**
- * The parts that never change: built once from the profile. The lid is ink except the flange's top
- * face (`band`), the thin white arc seen under the lid.
+ * The parts that never change: built once from the profile. The lid, its sealing face, and sip well
+ * use the same dark ink so the top reads as closed.
  */
 export function buildCupShape() {
   const { points, lidRadius } = buildProfile();
@@ -198,7 +198,7 @@ export type CupColours = ReturnType<typeof cupColours>;
  * the cup (`outline`, in cup units) and the inner half is inked onto the surfaces themselves, within
  * `half` device pixels of the edge.
  */
-export function buildCupMaterials(colours: CupColours, shape: CupShape, camera: { y: number; z: number }) {
+export function buildCupMaterials(colours: CupColours) {
   const outline = uniform(0.01);
   const half = uniform(2);
   const paper = new THREE.MeshBasicNodeMaterial();
@@ -216,35 +216,15 @@ export function buildCupMaterials(colours: CupColours, shape: CupShape, camera: 
   // (N·V) grows with the square root of the distance, so the plain estimate reads twice the distance.
   const wall = new THREE.MeshBasicNodeMaterial();
   wall.colorNode = mix(colours.ink, colours.paper, beyond(dot(normalView, positionViewDirection), half, 0.5));
-  // The sunken well: the floor's edge is drawn, half on the floor and half up the wall.
+  // A dark, closed-looking well: its floor and wall blend into the lid instead of reading as a white hole.
   const wellFloor = new THREE.MeshBasicNodeMaterial();
-  wellFloor.colorNode = mix(colours.ink, colours.paper, beyond(float(WELL_R).sub(length(positionLocal.xz.sub(vec2(0, WELL_Z)))), half));
+  wellFloor.colorNode = colours.ink;
   const wellWall = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide });
-  wellWall.colorNode = mix(colours.ink, colours.paper, beyond(positionLocal.y.sub(TOP_Y - DEPTH), half));
+  wellWall.colorNode = colours.ink;
 
-  // The white arc under the lid is widest at the front and thins to a point towards each side, as
-  // drawn: at the sides the true face would show as a notch in the outline.
+  // Keep the flange's sealing face dark so it closes into the lid without a bright exposed arc.
   const band = new THREE.MeshBasicNodeMaterial();
-  if (shape.band) {
-    const { outer, inner } = shape.band;
-    const iOuter = shape.points.indexOf(outer);
-    const iInner = shape.points.indexOf(inner);
-    const reachOuter = contourAngle(shape.points, iOuter, camera.y, camera.z);
-    const reachInner = contourAngle(shape.points, iInner, camera.y, camera.z);
-    const across = clamp(length(positionLocal.xz).sub(inner[0]).div(outer[0] - inner[0]), 0, 1); // 0 inner edge, 1 outer
-    const around = abs(atan(positionWorld.x, positionWorld.z)); // 0 at the front
-    const reach = mix(float(reachInner), float(reachOuter), across);
-    const linear = clamp(float(1).sub(around.div(reach)).div(0.6), 0, 1);
-    const taper = linear.mul(linear).mul(float(3).sub(linear.mul(2)));
-    // Antialiased by hand: the white strip covers `taper` of the band's width, and a pixel covers
-    // `step` of it; where the strip is thinner than a pixel it fades instead of breaking into dots.
-    const step = fwidth(across).max(1e-4);
-    const edge = taper.mul(0.5).sub(abs(across.sub(0.5))).div(step).add(0.5);
-    const white = clamp(edge, 0, 1).min(clamp(taper.div(step), 0, 1));
-    band.colorNode = mix(colours.ink, colours.paper, white);
-  } else {
-    band.colorNode = colours.ink;
-  }
+  band.colorNode = colours.ink;
 
   const lettering = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
   lettering.colorNode = colours.ink;

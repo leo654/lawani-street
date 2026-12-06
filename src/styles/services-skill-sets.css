@@ -41,7 +41,7 @@ html body.home-index #services.ll-skill-sets .ll-skill-sets__rule {
 html body.home-index #services.ll-skill-sets .ll-skill-sets__eyebrow {
   margin: 0 0 18px;
   color: rgba(var(--ll-brand-cream-rgb), 0.58);
-  font-family: var(--ll-mono, "Gridlite"), sans-serif !important;
+  font-family: var(--ll-mono, var(--ll-sans, "Gridlite")), sans-serif !important;
   font-size: var(--ll-text-11);
   font-weight: 400 !important;
   line-height: 1.4;
@@ -57,7 +57,9 @@ html body.home-index #services.ll-skill-sets .ll-skill-sets__copy {
   font-weight: 400 !important;
   letter-spacing: -0.025em;
   line-height: 1.24;
-  text-align: justify;
+  text-align: justify !important;
+  text-align-last: left !important;
+  text-wrap: pretty;
   text-indent: 0 !important;
   text-transform: uppercase !important;
 }
@@ -252,7 +254,7 @@ html body.home-index #services.ll-skill-sets .ll-skill-sets__contact:focus-visib
     max-width: 100%;
     font-size: var(--ll-text-14);
     text-indent: 0 !important;
-    text-align: left;
+    text-align: justify !important;
   }
 
   html body.home-index #services.ll-skill-sets .ll-skill-sets__categories {

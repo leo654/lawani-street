@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import FontFaces from "./FontFaces";
 import InlineScript from "./InlineScript";
 import SiteRuntime from "./SiteRuntime";
 import MotionRoot from "@/motion/MotionRoot";
 import LivePreviewRefresh from "@/components/cms/LivePreviewRefresh";
 import { CSS_FAILSAFE_SCRIPT, FIRST_PAINT_CSS, INTRO_SCRIPT } from "@/lib/inline-scripts";
+import { getBranding } from "@/lib/content";
 
 type Props = {
   bodyId?: string;
@@ -23,10 +24,19 @@ type Props = {
  * The <html> and <body> shell shared by every root layout. Pages identify themselves with
  * data-page on their <main> (e.g. "case-study case-study--vatug"); the stylesheets match that.
  */
-export default function SiteDocument({ bodyId, lightTheme = true, noJsClass = true, head, deck = false, children }: Props) {
+export default async function SiteDocument({ bodyId, lightTheme = true, noJsClass = true, head, deck = false, children }: Props) {
+  const branding = await getBranding();
+  const accent = /^#[\da-fA-F]{6}$/.test(branding.accentColor ?? "") ? branding.accentColor! : "#ff4f12";
+  const accentRgb = [1, 3, 5].map((start) => Number.parseInt(accent.slice(start, start + 2), 16)).join(", ");
+  const brandStyle = {
+    "--ll-brand-orange": accent,
+    "--ll-brand-orange-rgb": accentRgb,
+    "--ll-sans": '"Gridlite", sans-serif',
+    "--ll-mono": '"Gridlite", sans-serif',
+  } as CSSProperties;
   const theme = lightTheme ? { "data-theme-mode": "light", "data-theme": "light" } : {};
   return (
-    <html lang="en" className={noJsClass ? "no-js" : undefined} {...theme} suppressHydrationWarning>
+    <html lang="en" className={noJsClass ? "no-js" : undefined} style={brandStyle} {...theme} suppressHydrationWarning>
       {/* A root layout's <head> (App Router); the rule below is aimed at the Pages Router. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>

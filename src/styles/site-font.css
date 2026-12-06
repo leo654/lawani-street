@@ -73,7 +73,7 @@ html body :is(
   .work-hero__masthead,
   .ll-label
 ) :not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab) {
-  font-family: "Gridlite", sans-serif !important;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
 }
 
 html body {
@@ -83,26 +83,7 @@ html body {
 }
 
 html body,
-html body *:not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab):not(:is(
-  .ll-button,
-  .ll-action-link,
-  .cs-footer__actions a,
-  .ll-deck-contact a,
-  .ll-service-product__cta,
-  .ll-footer__project-cta > a,
-  .project-form__button,
-  .project-form__option,
-  .lwa-filter button,
-  .ll-button *,
-  .ll-action-link *,
-  .cs-footer__actions a *,
-  .ll-deck-contact a *,
-  .ll-service-product__cta *,
-  .ll-footer__project-cta > a *,
-  .project-form__button *,
-  .project-form__option *,
-  .lwa-filter button *
-)) {
+html body *:not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab) {
   font-weight: 700 !important;
   text-transform: uppercase !important;
 }
@@ -165,7 +146,7 @@ html body :is(button, input[type="button"], input[type="submit"], input[type="re
   display: inline-grid;
   place-items: center;
   overflow: visible;
-  font-family: "Gridlite", sans-serif !important;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
   font-size: var(--ll-text-10);
   letter-spacing: 0;
   line-height: 1;

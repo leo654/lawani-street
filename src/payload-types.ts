@@ -95,6 +95,7 @@ export interface Config {
     contact: Contact;
     privacy: Privacy;
     settings: Setting;
+    branding: Branding;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
@@ -102,6 +103,7 @@ export interface Config {
     contact: ContactSelect<false> | ContactSelect<true>;
     privacy: PrivacySelect<false> | PrivacySelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
+    branding: BrandingSelect<false> | BrandingSelect<true>;
   };
   locale: null;
   widgets: {
@@ -186,7 +188,25 @@ export interface Project {
   story?:
     | {
         heading: string;
-        text: string;
+        text?: string | null;
+        /**
+         * Format with the toolbar: bold, italic, headings, lists, links, and paragraph alignment including justify.
+         */
+        formattedText: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
         id?: string | null;
       }[]
     | null;
@@ -512,6 +532,7 @@ export interface ProjectsSelect<T extends boolean = true> {
     | {
         heading?: T;
         text?: T;
+        formattedText?: T;
         id?: T;
       };
   opening?:
@@ -1254,6 +1275,27 @@ export interface Setting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "branding".
+ */
+export interface Branding {
+  id: number;
+  /**
+   * Replaces the L mark in the floating website header. Use a square transparent image.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Portrait shown beside the Get in touch link.
+   */
+  contactPortrait?: (number | null) | Media;
+  /**
+   * Primary highlight color used by buttons and links (6-digit hex).
+   */
+  accentColor?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -1651,6 +1693,18 @@ export interface SettingsSelect<T extends boolean = true> {
               themeColor?: T;
             };
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "branding_select".
+ */
+export interface BrandingSelect<T extends boolean = true> {
+  logo?: T;
+  contactPortrait?: T;
+  accentColor?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

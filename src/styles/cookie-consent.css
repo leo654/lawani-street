@@ -293,7 +293,7 @@
 :where(body).cookie-privacy-page h1 {
   max-width: 720px;
   margin: 0 0 18px;
-  font-family: "Gridlite", Arial, sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), Arial, sans-serif;
   font-size: clamp(44px, 8vw, 88px);
   font-weight: 500;
   letter-spacing: -0.07em;
@@ -308,7 +308,7 @@
 
 :where(body).cookie-privacy-page h2 {
   margin: 34px 0 10px;
-  font-family: "Gridlite", Arial, sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), Arial, sans-serif;
   font-size: 21px;
   font-weight: 500;
   letter-spacing: -0.035em;

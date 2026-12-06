@@ -1,4 +1,5 @@
 import ArrowIcon from "@/components/site/ArrowIcon";
+import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { ProjectView } from "@/lib/content";
 import GalleryFigure from "./GalleryFigure";
 
@@ -24,7 +25,7 @@ export default function CaseStudy({ project, number, next }: Props) {
             <span className="cs-hero__mark" aria-hidden="true">
               <img src={project.mark.src} alt="" width={project.mark.width} height={project.mark.height} decoding="async" />
             </span>
-            <h1 className="cs-title" id="cs-title">
+            <h1 className="cs-title ll-visually-hidden" id="cs-title">
               {project.title}
             </h1>
             <div className="cs-hero__meta">
@@ -48,7 +49,11 @@ export default function CaseStudy({ project, number, next }: Props) {
                   <span className="cs-acc__icon" aria-hidden="true" />
                 </summary>
                 <div className="cs-acc__panel">
-                  <p className="cs-acc__text">{section.text}</p>
+                  {section.formattedText ? (
+                    <RichText className="cs-acc__text cs-acc__rich" data={section.formattedText} />
+                  ) : (
+                    <p className="cs-acc__text">{section.text}</p>
+                  )}
                 </div>
               </details>
             ))}

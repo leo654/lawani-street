@@ -6,7 +6,7 @@ import config from "@payload-config";
 import type { Metadata, Viewport } from "next";
 import { getPayload } from "payload";
 import { cache } from "react";
-import type { Contact, Home, Media, Privacy, Project, Resume, Setting } from "@/payload-types";
+import type { Branding, Contact, Home, Media, Privacy, Project, Resume, Setting } from "@/payload-types";
 import { SITE_URL, asset } from "@/lib/site";
 
 export type Img = { src: string; width: number; height: number; alt: string };
@@ -32,7 +32,7 @@ export type ProjectView = {
   mark: Img;
   panel: Img;
   listGallery: (Img & { plain: boolean })[];
-  story: { heading: string; text: string }[];
+  story: { heading: string; text: string; formattedText?: NonNullable<NonNullable<Project["story"]>[number]["formattedText"]> | null }[];
   opening: GalleryItem;
   gallery: GalleryRow[];
 };
@@ -103,7 +103,9 @@ function toView(p: Project): ProjectView {
     mark: img(p.mark, ""),
     panel: img(p.panel, ""),
     listGallery: (p.listGallery ?? []).map((g) => ({ ...img(g.image, g.alt), plain: Boolean(g.plain) })),
-    story: (p.story ?? []).map((s) => ({ heading: s.heading, text: s.text })),
+    story: (p.story ?? [])
+      .filter((section) => !["inner world", "visual world"].includes(section.heading.trim().toLowerCase()))
+      .map((s) => ({ heading: s.heading, text: s.text ?? "", formattedText: s.formattedText })),
     opening: item(p.opening),
     gallery: (p.gallery ?? []).map((row) =>
       row.blockType === "pair"
@@ -143,6 +145,7 @@ export async function getProject(slug: string) {
 }
 
 export const getSettings = cache(async (): Promise<Setting> => (await cms()).findGlobal({ slug: "settings", depth: 1, draft: preview }));
+export const getBranding = cache(async (): Promise<Branding> => (await cms()).findGlobal({ slug: "branding", depth: 1 }));
 
 export const getHome = cache(async (): Promise<Home> => (await cms()).findGlobal({ slug: "home", depth: 1, draft: preview }));
 

@@ -36,7 +36,7 @@
       padding-inline: var(--ll-tray-inset);
       border: 0;
       border-radius: 0;
-      font-family: "AuxMono-Regular", monospace;
+      font-family: var(--ll-sans, "Gridlite"), sans-serif;
       font-size: var(--ll-text-11);
       font-weight: 800;
       letter-spacing: -0.4px;

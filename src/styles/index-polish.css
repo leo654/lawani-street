@@ -62,7 +62,7 @@ body.home-index .ll-services-columns section {
 
 body.home-index .ll-services-columns h3 {
   margin-bottom: clamp(24px, 2.5vw, 34px);
-  font-family: "Gridlite", sans-serif !important;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
   font-size: clamp(20px, 1.8vw, 26px);
   line-height: 1.2;
 }

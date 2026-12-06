@@ -12,6 +12,7 @@ import { Home } from "./cms/globals/Home";
 import { Privacy } from "./cms/globals/Privacy";
 import { Resume } from "./cms/globals/Resume";
 import { Settings } from "./cms/globals/Settings";
+import { Branding } from "./cms/globals/Branding";
 import { databaseUrl } from "./cms/database";
 import { publishEndpoints } from "./cms/publish/endpoint";
 
@@ -39,7 +40,7 @@ export default buildConfig({
     },
   },
   collections: [Projects, Media, Users],
-  globals: [Home, Resume, Contact, Privacy, Settings],
+  globals: [Home, Resume, Contact, Privacy, Settings, Branding],
   endpoints: publishEndpoints,
   editor: lexicalEditor(),
   // The editor only runs on your computer, so a fixed fallback is fine; set PAYLOAD_SECRET to override.

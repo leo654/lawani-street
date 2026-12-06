@@ -5,7 +5,7 @@ import MobileMenu from "@/components/site/MobileMenu";
 import ProjectFooter from "@/components/site/ProjectFooter";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import SiteHeader from "@/components/site/SiteHeader";
-import { buildMetadata, buildViewport, getProject, getProjects, getSettings } from "@/lib/content";
+import { buildMetadata, buildViewport, getProject, getProjects } from "@/lib/content";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import BodyClass from "@/components/site/BodyClass";
@@ -42,12 +42,12 @@ export function generateViewport() {
 
 export default async function CaseStudyPage({ params }: Params) {
   const { slug } = await params;
-  const [{ project, number, next }, settings] = await Promise.all([getProject(slug), getSettings()]);
+  const { project, number, next } = await getProject(slug);
   return (
     <>
       <BodyClass name={`case-study case-study--${slug}`} />
       <PageStylesheet entry="case-study" />
-      <SiteHeader note={settings.headerNotes.caseStudies} />
+      <SiteHeader note={`${project.title} / Case ${number}`} staticNote />
       <ScrollProgress />
       <MobileMenu />
       <MenuReel />

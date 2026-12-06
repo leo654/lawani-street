@@ -15,7 +15,13 @@ const reencoded = new Set(["image/gif", "image/tiff", "image/webp"]);
  */
 export const Media: CollectionConfig = {
   slug: "media",
-  admin: { group: "Content", defaultColumns: ["filename", "alt", "updatedAt"] },
+  admin: {
+    group: "Content",
+    defaultColumns: ["filename", "alt", "updatedAt"],
+    components: {
+      edit: { editMenuItems: ["/cms/collections/ReplaceMediaMenuItem#ReplaceMediaMenuItem"] },
+    },
+  },
   access: { read: () => true },
   upload: {
     staticDir,

@@ -81,6 +81,7 @@ function initViewportState(scope: Scope) {
   const note = document.querySelector<HTMLElement>("[data-ll-nav-note]");
   const sections = all("[data-ll-section-note]");
   if (!header && (!note || !sections.length)) return;
+  const keepProjectNote = note?.hasAttribute("data-ll-note-static") ?? false;
 
   // Section tops are cached and re-measured only on resize/height changes, so the scroll handler
   // never forces a layout read right after GSAP writes transforms.
@@ -93,7 +94,7 @@ function initViewportState(scope: Scope) {
     });
   };
   const updateNote = () => {
-    if (!note || !sections.length) return;
+    if (!note || keepProjectNote || !sections.length) return;
     let active = sections[0];
     const threshold = scrollY + innerHeight * SCROLL.NAV_NOTE_THRESHOLD;
     sections.forEach((section, index) => {

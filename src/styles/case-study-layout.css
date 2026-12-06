@@ -277,6 +277,11 @@ html body.case-study .cs-acc__text {
   text-transform: none;
 }
 
+html body.case-study .cs-acc__rich > :first-child { margin-top: 0; }
+html body.case-study .cs-acc__rich > :last-child { margin-bottom: 0; }
+html body.case-study .cs-acc__rich :is(ul, ol) { padding-left: 1.25em; }
+html body.case-study .cs-acc__rich a { color: var(--ll-orange); text-decoration: underline; text-underline-offset: 0.2em; }
+
 html body.case-study .cs-acc .cs-story__credits {
   margin: 0;
   max-width: none;

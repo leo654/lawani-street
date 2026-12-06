@@ -1,9 +1,8 @@
 import { mediaUrl } from "@/lib/content";
 import type { Home } from "@/payload-types";
 import { ArrowGlyph } from "@/components/site/Glyph";
-import { CupSlot } from "@/three/lazy";
 
-/** About: pictures and videos on one side (with the 3D cup), the short bio and résumé link on the other. */
+/** About: pictures and videos on one side, the short bio and résumé link on the other. */
 export default function Manifesto({ about }: { about: Home["about"] }) {
   const video = (v: Home["about"]["avatar"], extra: { tabIndex?: number; label?: boolean } = {}) => (
     <video
@@ -27,8 +26,8 @@ export default function Manifesto({ about }: { about: Home["about"] }) {
         {about.label}
       </p>
       <div className="ll-manifesto__grid">
-        <div className="ll-manifesto__visual ll-reveal">
-          <div className="ll-manifesto__studio">
+        <div className="ll-manifesto__visual">
+          <div className="ll-manifesto__studio" data-manifesto-reveal="">
             <div className="ll-manifesto__gallery">
               <figure>
                 <img
@@ -41,22 +40,12 @@ export default function Manifesto({ about }: { about: Home["about"] }) {
                 />
               </figure>
               <figure>{video(about.avatar, { label: true })}</figure>
-              <div
-                className="ll-cup ll-manifesto__cup"
-                data-cup-3d=""
-                data-cup-sleeve={`${about.cup.sleeveTop}|${about.cup.sleeveBottom}`}
-                role="img"
-                aria-label={about.cup.label}
-              >
-                <canvas className="ll-cup__canvas" aria-hidden="true" />
-                <CupSlot />
-              </div>
               <figure className="ll-manifesto__swatch" aria-hidden="true">
                 {video(about.swatch, { tabIndex: -1 })}
               </figure>
             </div>
           </div>
-          <figure className="ll-manifesto__portrait">{video(about.portrait, { label: true })}</figure>
+          <figure className="ll-manifesto__portrait" data-manifesto-reveal="">{video(about.portrait, { label: true })}</figure>
         </div>
         <div className="ll-manifesto__content">
           <h2 id="ll-manifesto-title">{about.heading}</h2>

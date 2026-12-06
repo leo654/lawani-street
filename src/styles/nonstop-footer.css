@@ -51,7 +51,7 @@
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0.9px rgba(226, 230, 239, calc(0.22 + var(--footer-relight) * 0.22));
   content: "LAWANI ST.";
-  font-family: "Gridlite", sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif;
   font-size: clamp(360px, 48vw, 960px);
   font-weight: 700;
   letter-spacing: -0.07em;
@@ -79,7 +79,7 @@
   -webkit-text-stroke: 1.15px rgba(240, 243, 250, 0.78);
   text-stroke: 1.15px rgba(240, 243, 250, 0.78);
   content: "LAWANI ST.";
-  font-family: "Gridlite", sans-serif;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif;
   font-size: clamp(360px, 48vw, 960px);
   font-weight: 700;
   letter-spacing: -0.07em;
