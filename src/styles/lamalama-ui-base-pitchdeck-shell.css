@@ -1,0 +1,344 @@
+/* Immersive pitch-deck page */
+:where(body).ll-pitch-page {
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #0d0e0d;
+  color: var(--ll-white);
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .js :where(body).home-index .ll-home-hero h1 span,:where(body).home-index .ll-home-hero__media {
+    clip-path: none;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .ll-button {
+    transition: none;
+  }
+
+  :where(body).home-index .ll-home-hero__rail-line::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* Global shell controls: navigation and side widget share one scale. */
+:is(
+  .ll-menu-row,
+  .ll-mobile-menu__pitch.ll-button,
+  .ll-mobile-menu__cta.ll-button,
+  .ll-contact-dock .ll-button
+) {
+  height: var(--ll-control-height);
+  min-height: var(--ll-control-height);
+  border-radius: var(--ll-control-radius);
+}
+
+:is(
+  .ll-nav-dock,
+  .ll-mobile-menu,
+  body.ll-menu-open .ll-nav-dock,
+  .ll-contact-dock__studio,
+  .ll-contact-dock__preview
+) {
+  border-radius: var(--ll-control-radius);
+}
+
+/* Reference-aligned navigation panel: the menu remains a dark, unified dock
+   across page themes and lines up precisely with the floating header. */
+@media (min-width: 821px) {
+  .ll-nav-dock {
+    border-radius: var(--ll-control-radius);
+  }
+
+  body.ll-menu-open .ll-nav-dock,
+  html[data-theme="light"] body.ll-menu-open .ll-nav-dock {
+    border-radius: var(--ll-control-radius) var(--ll-control-radius) 0 0;
+    background: rgba(var(--ll-brand-black-rgb), 0.97);
+    color: var(--ll-brand-cream);
+  }
+
+  .ll-mobile-menu,
+  html[data-theme="light"] .ll-mobile-menu {
+    border: 0;
+    border-top: 1px solid rgba(var(--ll-brand-cream-rgb), 0.14);
+    border-radius: 0 0 var(--ll-control-radius) var(--ll-control-radius);
+    background: rgba(var(--ll-brand-black-rgb), 0.97);
+    color: var(--ll-brand-cream);
+  }
+
+  .ll-mobile-menu .ll-menu-row,
+  html[data-theme="light"] .ll-mobile-menu .ll-menu-row {
+    min-height: 50px;
+    padding: 0 32px;
+    border-color: rgba(var(--ll-brand-cream-rgb), 0.14);
+    background: transparent;
+    color: var(--ll-brand-cream);
+  }
+
+  .ll-mobile-menu .ll-menu-row::before {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    width: 11px;
+    height: 11px;
+    background:
+      linear-gradient(currentColor 0 0) 0 0 / 3px 3px no-repeat,
+      linear-gradient(currentColor 0 0) 8px 0 / 3px 3px no-repeat,
+      linear-gradient(currentColor 0 0) 4px 4px / 3px 3px no-repeat,
+      linear-gradient(currentColor 0 0) 0 8px / 3px 3px no-repeat,
+      linear-gradient(currentColor 0 0) 8px 8px / 3px 3px no-repeat;
+    content: "";
+    opacity: 0;
+    transform: translateY(-50%) scale(0.45);
+    transition: opacity var(--ll-dur-fast) ease, transform var(--ll-dur-medium) var(--ll-ease);
+  }
+
+  .ll-mobile-menu .ll-menu-row:is(:hover, :focus-visible),
+  html[data-theme="light"] .ll-mobile-menu .ll-menu-row:is(:hover, :focus-visible) {
+    background: rgba(var(--ll-brand-cream-rgb), 0.1);
+    color: var(--ll-brand-cream);
+  }
+
+  .ll-mobile-menu .ll-menu-row:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .ll-mobile-menu__actions {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .ll-mobile-menu__actions > div {
+    gap: 4px;
+  }
+
+  .ll-mobile-menu .ll-mobile-menu__pitch.ll-button,
+  html[data-theme="light"] .ll-mobile-menu .ll-mobile-menu__pitch.ll-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(var(--ll-brand-cream-rgb), 0.22);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ll-brand-cream);
+    text-align: center;
+  }
+
+  .ll-mobile-menu .ll-mobile-menu__cta.ll-button,
+  html[data-theme="light"] .ll-mobile-menu .ll-mobile-menu__cta.ll-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--ll-brand-cream);
+    color: var(--ll-brand-black);
+    text-align: center;
+  }
+
+  .ll-nav-toggle[aria-expanded="true"]:is(:hover, :focus-visible) {
+    background: rgba(var(--ll-brand-cream-rgb), 0.07);
+    color: var(--ll-brand-cream);
+  }
+}
+
+/* Homepage information rail — quiet editorial spacing with a live-status clock. */
+:where(body).home-index .ll-home-hero__rail {
+  min-height: 62px;
+  row-gap: 0;
+  padding-top: 17px;
+}
+
+:where(body).home-index .ll-home-hero__rail::before,:where(body).home-index .ll-home-hero__rail-line {
+  height: 1px;
+  color: var(--ll-brand-cream);
+}
+
+:where(body).home-index .ll-home-hero__rail::before {
+  opacity: 0.36;
+}
+
+:where(body).home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
+  align-self: start;
+  padding-top: 8px;
+}
+
+:where(body).home-index .ll-home-hero__rail time {
+  position: relative;
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  padding-right: 12px;
+  padding-left: 24px;
+  background: radial-gradient(circle at 14px 50%, #ff2f2f 0 3px, transparent 3.5px);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(body).home-index .ll-home-hero__rail time::before,:where(body).home-index .ll-home-hero__rail time::after {
+  position: absolute;
+  top: 0;
+}
+
+:where(body).home-index .ll-home-hero__rail time::before {
+  left: 0;
+  content: "[";
+}
+
+:where(body).home-index .ll-home-hero__rail time::after {
+  right: 0;
+  content: "]";
+}
+
+@media (max-width: 820px) {
+  :where(body).home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
+    padding-top: 4px;
+  }
+}
+
+/* Canonical responsive typography contract.
+   Kept last so legacy component declarations cannot bypass the system. */
+:where(body).home-index .ll-home-hero h1 {
+  font-size: var(--ll-type-display);
+  line-height: var(--ll-leading-display);
+}
+
+:where(body).home-index :is(
+  .ll-manifesto h2,
+  .ll-footer h2
+) {
+  font-size: var(--ll-type-h2);
+  line-height: var(--ll-leading-h2);
+}
+
+:where(body).home-index .ll-services-columns h3 {
+  font-size: var(--ll-type-h3);
+  line-height: var(--ll-leading-h3);
+}
+
+:where(body).home-index .ll-home-hero__message > p,:where(body).home-index .ll-manifesto__copy {
+  font-size: var(--ll-type-body-large);
+  line-height: var(--ll-leading-body-large);
+}
+
+:where(body).home-index :is(
+  .ll-services-contact > p,
+  .ll-services-columns li,
+  .ll-manifesto__copy p,
+  .ll-pitchdeck-invite__copy p,
+  .ll-footer__copy
+) {
+  font-size: var(--ll-type-body);
+  line-height: var(--ll-leading-body);
+}
+
+:is(
+  .ll-skip-link,
+  .ll-label,
+  .ll-theme-toggle,
+  .ll-nav-dock__note,
+  .ll-contact-dock .ll-button,
+  .ll-contact-dock__preview-meta,
+  .ll-contact-dock__preview-meta > span,
+  .ll-menu-row__meta,
+  .ll-mobile-menu__footer,
+  .ll-menu-reel__label,
+  .ll-case__tags li,
+  .ll-case__state,
+  .ll-home-hero .ll-hero__eyebrow,
+  .ll-home-hero__rail,
+  .ll-home-hero__rail > span,
+  .ll-home-hero__rail time,
+  .ll-home-hero__socials,
+  .ll-home-hero__socials > span,
+  .ll-home-hero__socials a,
+  .ll-pitchdeck-invite__top,
+  .ll-pitchdeck-invite__top p,
+  .ll-pitchdeck-invite__card-meta,
+  .ll-pitchdeck-invite__stamp,
+  .ll-pitchdeck-invite__stamp > span,
+  .ll-footer__bottom,
+  .ll-pd-rail__top p,
+  .ll-pd-nav button > span:not(.ll-pd-nav__thumb),
+  .ll-pd-kicker,
+  .ll-pd-rail__meta,
+  .ll-pd-counter,
+  .ll-pd-slide__aside-copy p:first-child,
+  .ll-pd-studio__copy ul,
+  .ll-pd-service-grid article > p,
+  .ll-pd-process-list span,
+  .ll-pd-work-grid span,
+  .ll-pd-principles-list article > span,
+  .ll-pd-noscript
+) {
+  font-size: var(--ll-type-compact-metadata);
+  line-height: var(--ll-leading-label);
+  font-weight: 800;
+}
+
+:is(
+  .ll-menu-row,
+  .ll-menu-group__items a,
+  .ll-mobile-menu__pitch,
+  .ll-mobile-menu__cta,
+  .ll-action-link,
+  .ll-case__actions a,
+  .ll-work__view-all,
+  .ll-work-dock,
+  .ll-service-links a,
+  .ll-services-contact-card,
+  .ll-pitchdeck-invite__cta,
+  .ll-footer__actions a,
+  .ll-pd-nav button,
+  .ll-pd-contact__footer a
+) {
+  font-size: var(--ll-type-button);
+  line-height: var(--ll-leading-button);
+}
+
+:where(body).home-index .ll-footer__actions a {
+  padding-inline: 12px;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --ll-type-display: clamp(40px, 12vw, 52px);
+    --ll-type-h1: clamp(36px, 10vw, 44px);
+    --ll-type-h2: clamp(28px, 8vw, 36px);
+    --ll-type-h3: clamp(24px, 6.8vw, 28px);
+    --ll-type-h4: clamp(20px, 5.5vw, 22px);
+    --ll-type-body-large: clamp(17px, 4.6vw, 18px);
+    --ll-type-project-title: clamp(24px, 6.8vw, 28px);
+  }
+
+  .ll-mobile-menu__cta.ll-button {
+    padding-inline: 4px;
+  }
+}
+
+/* Full-screen pitch film. The video remains the stage; all interface sits in one
+   stable overlay layer so playback never reflows the viewport. */
+:where(body).ll-pitch-page {
+  width: 100%;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #111310;
+  color: var(--ll-brand-cream);
+}
+
+@media (max-width: 760px) {
+  :where(body).ll-pitch-page {
+    min-height: 600px;
+  }
+}
+

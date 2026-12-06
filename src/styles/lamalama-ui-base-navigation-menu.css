@@ -1,0 +1,457 @@
+/* Floating navigation */
+.ll-floating-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--ll-z-header);
+  height: 0;
+  pointer-events: none;
+}
+
+.ll-nav-dock,
+.ll-contact-dock {
+  pointer-events: auto;
+}
+
+body:not(:where(body).home-index) .ll-contact-dock__studio {
+  display: none;
+}
+
+.ll-nav-dock {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--ll-control-height) 1fr var(--ll-control-height);
+  align-items: center;
+  width: min(610px, calc(100vw - 560px));
+  min-width: 500px;
+  height: var(--ll-control-height);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--ll-control-radius);
+  background: rgba(var(--ll-brand-black-rgb), 0.94);
+  box-shadow: none;
+}
+
+.ll-nav-dock__brand {
+  display: grid;
+  width: var(--ll-control-height);
+  height: var(--ll-control-height);
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ll-nav-dock__brand span {
+  display: block;
+}
+
+.ll-nav-dock__note {
+  justify-self: center;
+  font-family: var(--ll-mono);
+  text-align: center;
+  text-transform: uppercase;
+  transition: opacity var(--ll-dur-base) ease, transform var(--ll-dur-medium) var(--ll-ease);
+}
+
+.ll-nav-toggle {
+  display: grid;
+  width: var(--ll-control-height);
+  height: var(--ll-control-height);
+  padding: 10px;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ll-contact-dock {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: grid;
+  width: 220px;
+  gap: 4px;
+  font-family: var(--ll-mono);
+  text-transform: uppercase;
+}
+
+.ll-contact-dock__primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--ll-control-radius);
+}
+
+.ll-contact-dock__primary {
+  justify-content: flex-start;
+  gap: 20px;
+  height: var(--ll-control-height);
+  padding: 7px 7px;
+  background: var(--ll-paper);
+  color: var(--ll-black);
+}
+
+.ll-contact-dock__portrait {
+  width: 30px;
+  height: 36px;
+  overflow: hidden;
+  background: #9d9b95;
+}
+
+.ll-contact-dock__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ll-contact-dock a {
+  transition: background-color var(--ll-dur-fast) ease, color var(--ll-dur-fast) ease;
+}
+
+.ll-nav-dock button {
+  transition: none;
+}
+
+.ll-nav-dock a {
+  transition: none;
+}
+
+.ll-nav-dock__brand:hover,
+.ll-nav-dock__brand:focus-visible,
+.ll-nav-toggle:hover,
+.ll-nav-toggle:focus-visible {
+  background: var(--ll-orange);
+  color: var(--ll-black);
+}
+
+.ll-contact-dock__primary:hover,
+.ll-contact-dock__primary:focus-visible {
+  background: var(--ll-orange);
+}
+
+/* Dock menu */
+.ll-mobile-menu {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: var(--ll-z-menu);
+  width: min(610px, calc(100vw - 560px));
+  min-width: 500px;
+  max-height: calc(100dvh - 98px);
+  padding: 0 0 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--ll-light-line);
+  background: rgba(var(--ll-brand-black-rgb), 0.96);
+  color: var(--ll-white);
+  opacity: 0;
+  box-shadow: none;
+  transform: translate(-50%, -8px);
+  transform-origin: top center;
+  transition:
+    visibility 0s linear var(--ll-dur-base),
+    opacity var(--ll-dur-fast) ease,
+    transform var(--ll-dur-base) var(--ll-ease);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ll-mobile-menu::-webkit-scrollbar {
+  display: none;
+}
+
+.ll-mobile-menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+.ll-mobile-menu__nav {
+  display: block;
+}
+
+.ll-menu-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  width: 100%;
+  min-height: var(--ll-control-height);
+  padding: 0 14px 0 12px;
+  border-top: 1px solid var(--ll-light-line);
+  background: transparent;
+  color: inherit;
+  font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
+  text-transform: uppercase;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ll-dur-fast) ease, color var(--ll-dur-fast) ease;
+}
+
+.ll-mobile-menu__nav > :first-child {
+  border-top: 0;
+}
+
+.ll-menu-row:hover,
+.ll-menu-row:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ll-white);
+}
+
+.ll-menu-group__toggle {
+  border-top: 1px solid var(--ll-light-line);
+}
+
+.ll-menu-group__plus {
+  position: relative;
+  width: 10px;
+  height: 10px;
+}
+
+.ll-menu-group__plus i {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  transition: transform var(--ll-dur-fast) ease;
+}
+
+.ll-menu-group__plus i:last-child {
+  transform: rotate(90deg) scaleX(1);
+}
+
+.ll-menu-group__toggle[aria-expanded="true"] .ll-menu-group__plus i:last-child {
+  transform: rotate(90deg) scaleX(0);
+}
+
+.ll-menu-group__items {
+  display: grid;
+  grid-template-rows: 0fr;
+  background: rgba(255, 255, 255, 0.04);
+  transition: grid-template-rows var(--ll-dur-base) var(--ll-ease);
+}
+
+.ll-menu-group__items > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ll-menu-group__items.is-open {
+  grid-template-rows: 1fr;
+}
+
+.ll-menu-group__items a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 0 16px 0 42px;
+  border-top: 1px solid var(--ll-light-line);
+  font-family: var(--ll-mono);
+  text-transform: uppercase;
+  transition: background-color var(--ll-dur-fast) ease, color var(--ll-dur-fast) ease;
+}
+
+.ll-menu-group__items a:hover,
+.ll-menu-group__items a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ll-orange);
+}
+
+.ll-mobile-menu__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--ll-control-height);
+  margin: 6px;
+  padding: 0 16px;
+  border-radius: var(--ll-control-radius);
+  background: var(--ll-paper);
+  color: var(--ll-black);
+  font-family: var(--ll-mono);
+  text-transform: uppercase;
+  transition: background-color var(--ll-dur-fast) ease;
+}
+
+.ll-mobile-menu__cta:hover,
+.ll-mobile-menu__cta:focus-visible {
+  background: var(--ll-orange);
+}
+
+.ll-mobile-menu__footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 8px 14px 2px;
+  font-family: var(--ll-mono);
+  text-transform: uppercase;
+}
+
+.ll-mobile-menu__footer > :last-child {
+  text-align: right;
+}
+
+.ll-mobile-menu__footer a:hover,
+.ll-mobile-menu__footer a:focus-visible {
+  color: var(--ll-orange);
+}
+
+body.ll-menu-open .ll-nav-dock {
+  background: rgba(var(--ll-brand-black-rgb), 0.96);
+  box-shadow: none;
+}
+
+body.ll-menu-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.ll-deck-page {
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+}
+
+/* Menu-owned studio reel: isolated from the contact preview and page content. */
+.ll-menu-reel {
+  position: fixed;
+  bottom: clamp(24px, 5vh, 52px);
+  left: 50%;
+  z-index: var(--ll-z-menu);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  visibility: hidden;
+  color: var(--ll-white);
+  opacity: 0;
+  transform: translate3d(-50%, 14px, 0) scale(0.94);
+  transition:
+    visibility 0s linear var(--ll-dur-fast),
+    opacity var(--ll-dur-fast) ease,
+    transform var(--ll-dur-medium) var(--ll-ease);
+  pointer-events: none;
+}
+
+body.ll-menu-open .ll-menu-reel {
+  visibility: visible;
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  transition-delay: 120ms;
+  pointer-events: auto;
+}
+
+.ll-menu-reel__media {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--ll-brand-charcoal);
+  clip-path: circle(50% at 50% 50%);
+  isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
+}
+
+/* The reel is the sole media exception to the global square-corner system. */
+html body .ll-menu-reel__media:not(#global-square-corners) {
+  border-radius: 50% !important;
+}
+
+.ll-menu-reel__media video {
+  position: absolute;
+  inset: -1px;
+  display: block;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.08);
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.ll-menu-reel__label {
+  font-family: var(--ll-sans, "Gridlite"), sans-serif;
+  text-transform: uppercase;
+}
+
+@media (max-width: 820px) {
+  .ll-menu-reel {
+    display: none;
+  }
+}
+
+/* Motion system: restrained, interruptible and shared across the current shell. */
+.ll-text-roll {
+  position: relative;
+  display: grid;
+  height: 1.08em;
+  overflow: hidden;
+  line-height: 1.08;
+  pointer-events: none;
+}
+
+.ll-button:is(:active, .is-pressed) {
+  opacity: 1;
+  transform: scale(0.985);
+  transition-duration: var(--ll-duration-micro);
+}
+
+/* Final cascade guard for the interactive homepage film. */
+body.home-index .ll-home-hero > .ll-home-hero__media {
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+}
+
+body.home-index .ll-home-hero > .ll-home-hero__wash {
+  z-index: 1;
+}
+
+body.home-index .ll-home-hero > .ll-home-hero__content {
+  z-index: 2;
+  pointer-events: none;
+}
+
+body.home-index .ll-home-hero > .ll-home-hero__content :is(a, button) {
+  pointer-events: auto;
+}
+
+/* Final hero stacking contract: the film is the hit surface while copy and
+   controls remain independently interactive above it. */
+:where(body).home-index .ll-home-hero__media {
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+}
+
+:where(body).home-index .ll-home-hero__wash {
+  z-index: 1;
+}
+
+:where(body).home-index .ll-home-hero__content {
+  z-index: 2;
+  pointer-events: none;
+}
+
+:where(body).home-index .ll-home-hero__content :is(a, button) {
+  pointer-events: auto;
+}
+

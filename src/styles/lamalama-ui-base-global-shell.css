@@ -1,0 +1,178 @@
+/* Pitch-deck route stylesheet baseline; design values live in design-tokens.css. */
+/* Global geometry: square corners across every current-page component. */
+html,
+html body,
+html body *:not(#global-square-corners),
+html body *:not(#global-square-corners)::before,
+html body *:not(#global-square-corners)::after {
+  border-radius: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--color-bg-primary);
+  color-scheme: dark;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-loose);
+  text-transform: uppercase;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  font-weight: 700;
+}
+
+h1 { font-size: var(--font-size-3xl); line-height: var(--line-height-snug); }
+h2 { font-size: var(--font-size-2xl); line-height: var(--line-height-normal); }
+h3 { font-size: var(--font-size-xl); line-height: var(--line-height-relaxed); }
+h4 { font-size: var(--font-size-lg); line-height: var(--line-height-relaxed); }
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--color-brand-primary);
+  color: var(--color-neutral-0);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.ll-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.ll-label {
+  font-family: var(--ll-mono);
+  text-transform: uppercase;
+}
+
+.ll-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(100%, 320px);
+  min-height: var(--ll-control-height);
+  padding: 12px 0;
+  border-top: 1px solid currentColor;
+  font-family: var(--ll-mono);
+  text-transform: uppercase;
+  transition: color var(--ll-dur-fast) ease, border-color var(--ll-dur-fast) ease;
+}
+
+.ll-action-link:hover,
+.ll-action-link:focus-visible {
+  color: var(--ll-orange);
+  border-color: var(--ll-orange);
+}
+
+.ll-icon {
+  display: block;
+  width: var(--ll-icon-size);
+  height: var(--ll-icon-size);
+  flex: 0 0 var(--ll-icon-size);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: transform var(--ll-dur-base) var(--ll-ease);
+}
+
+.ll-icon--sm {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+/* Global northeast-arrow contract: one geometry across every page and CTA. */
+.ll-icon--arrow-up-right {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+a:hover > .ll-icon--arrow-up-right,
+a:focus-visible > .ll-icon--arrow-up-right {
+  transform: translate3d(2px, -2px, 0);
+}
+
+a:hover > .ll-icon--arrow-left,
+a:focus-visible > .ll-icon--arrow-left {
+  transform: translate3d(-2px, 0, 0);
+}
+

@@ -1,0 +1,455 @@
+/* Persisted light/dark theme system. Dark remains the default visual identity. */
+html[data-theme="light"] {
+  --ll-ink: #e8e7e1;
+  --ll-black: var(--ll-brand-cream);
+  --ll-paper: #171a18;
+  --ll-white: var(--ll-brand-charcoal);
+  --ll-light-muted: rgba(var(--ll-brand-charcoal-rgb), 0.62);
+  --ll-dark-muted: rgba(var(--ll-brand-cream-rgb), 0.62);
+  --ll-light-line: rgba(var(--ll-brand-charcoal-rgb), 0.2);
+  --ll-dark-line: rgba(var(--ll-brand-cream-rgb), 0.24);
+  color-scheme: light;
+}
+
+.ll-theme-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 32px auto;
+  align-items: center;
+  gap: 8px;
+  width: 88px;
+  min-width: 88px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ll-white);
+  font-family: var(--ll-mono);
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme="light"] .ll-theme-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--ll-brand-charcoal);
+  box-shadow: none;
+}
+
+.ll-theme-toggle:hover,
+.ll-theme-toggle:focus-visible {
+  color: inherit;
+}
+
+html[data-theme="light"] .ll-mobile-menu {
+  border-color: rgba(var(--ll-brand-charcoal-rgb), 0.12);
+  background: rgba(var(--ll-brand-cream-rgb), 0.96);
+  color: var(--ll-brand-charcoal);
+}
+
+html[data-theme="light"] .ll-mobile-menu .ll-menu-row {
+  border-color: rgba(var(--ll-brand-charcoal-rgb), 0.14);
+}
+
+html[data-theme="light"] .ll-mobile-menu .ll-mobile-menu__pitch.ll-button {
+  border-color: rgba(var(--ll-brand-charcoal-rgb), 0.22);
+  color: var(--ll-brand-charcoal);
+}
+
+html[data-theme="light"] .ll-mobile-menu .ll-mobile-menu__cta.ll-button {
+  background: var(--ll-brand-charcoal);
+  color: var(--ll-brand-cream);
+}
+
+html[data-theme="light"] .ll-menu-row:hover,
+html[data-theme="light"] .ll-menu-row:focus-visible,
+html[data-theme="light"] .ll-menu-group__items {
+  background: rgba(var(--ll-brand-charcoal-rgb), 0.055);
+  color: var(--ll-brand-charcoal);
+}
+
+html[data-theme="light"] .ll-menu-group__items a:hover,
+html[data-theme="light"] .ll-menu-group__items a:focus-visible {
+  background: rgba(var(--ll-brand-charcoal-rgb), 0.08);
+}
+
+html[data-theme="light"] .ll-work {
+  box-shadow: none;
+}
+
+html[data-theme="light"] .ll-capabilities {
+  background-color: #deddd6;
+  color: var(--ll-brand-charcoal);
+}
+
+html[data-theme="light"] .ll-capabilities::before {
+  display: none;
+}
+
+html[data-theme="light"] .ll-service-links a {
+  border-color: rgba(var(--ll-brand-charcoal-rgb), 0.24);
+  background: rgba(var(--ll-brand-cream-rgb), 0.34);
+  color: var(--ll-brand-charcoal);
+}
+
+html[data-theme="light"] .ll-service-links a:is(.is-active, :hover, :focus-visible) {
+  border-color: var(--ll-brand-charcoal);
+  background: #3c3c3c;
+  color: var(--ll-brand-cream);
+}
+
+html[data-theme="light"] .ll-services-contact-card,
+html[data-theme="light"] .cs-footer__contact-card {
+  border-color: var(--ll-brand-charcoal);
+  background: #020202;
+  color: var(--ll-brand-cream);
+}
+
+html[data-theme="light"] .ll-services-contact-card:is(:hover, :focus-visible),
+html[data-theme="light"] .cs-footer__contact-card:is(:hover, :focus-visible) {
+  border-color: var(--ll-brand-charcoal);
+  background: var(--ll-brand-cream);
+  color: var(--ll-brand-charcoal);
+}
+
+html[data-theme="light"] body.case-study {
+  --cs-bg: #e8e7e1;
+  --cs-ink: var(--ll-brand-charcoal);
+  --cs-muted: rgba(var(--ll-brand-charcoal-rgb), 0.6);
+  --cs-line: rgba(var(--ll-brand-charcoal-rgb), 0.2);
+}
+
+html[data-theme="light"] .cs-scroll-progress {
+  background: rgba(var(--ll-brand-charcoal-rgb), 0.1);
+}
+
+@media (max-width: 560px) {
+  .ll-theme-toggle {
+    width: 88px;
+    min-width: 88px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+  :where(body).home-index .ll-home-hero__rail button[data-ll-hero-sound] {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+/* Global button system
+   One geometry and interaction contract; component selectors only define color
+   and role-specific width. */
+.ll-button.ll-button {
+  display: inline-flex;
+  height: var(--ll-control-height);
+  min-height: var(--ll-control-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 0 var(--ll-control-padding-x);
+  border-radius: var(--ll-control-radius);
+  isolation: isolate;
+  overflow: hidden;
+  color: inherit;
+  font-family: var(--ll-mono);
+/*   font-size: var(--ll-type-button); */
+  font-size: var(--ll-text-12);
+  font-weight: 800;
+  line-height: var(--ll-leading-button);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transform-style: flat;
+  transition:
+    background-color var(--ll-dur-fast) ease,
+    border-color var(--ll-dur-fast) ease,
+    color var(--ll-dur-fast) ease,
+    opacity var(--ll-dur-fast) ease;
+}
+
+.ll-button.ll-button--square {
+  width: var(--ll-control-height);
+  min-width: var(--ll-control-height);
+  max-width: var(--ll-control-height);
+  padding: 0;
+  justify-content: center;
+}
+
+.ll-button.ll-button--media {
+  padding: 6px var(--ll-control-padding-x) 6px 7px;
+}
+
+.ll-nav-dock__brand.ll-button {
+  display: grid;
+  place-items: center;
+  font-family: var(--ll-sans);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.ll-nav-toggle.ll-button {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+.ll-theme-toggle.ll-button {
+  display: grid;
+}
+
+:where(body).home-index .ll-home-hero__rail .ll-button {
+  color: var(--ll-brand-cream);
+}
+
+.ll-services-contact-card.ll-button {
+  margin-top: 10px;
+}
+
+.ll-manifesto .ll-action-link.ll-button {
+  border-color: rgba(var(--ll-brand-black-rgb), 0.64);
+  color: var(--ll-brand-black);
+}
+
+.ll-manifesto .ll-action-link::before {
+  background: var(--ll-brand-black);
+}
+
+.ll-manifesto .ll-action-link:is(:hover, :focus-visible) {
+  border-color: var(--ll-brand-black);
+  color: var(--ll-orange);
+}
+
+html[data-theme="light"] .ll-manifesto .ll-action-link.ll-button {
+  border-color: rgba(var(--ll-brand-black-rgb), 0.64);
+  color: var(--ll-brand-black);
+}
+
+html[data-theme="light"] .ll-manifesto .ll-action-link::before {
+  background: var(--ll-brand-black);
+}
+
+html[data-theme="light"] .ll-manifesto .ll-action-link:is(:hover, :focus-visible) {
+  border-color: var(--ll-brand-black);
+  background: var(--ll-brand-black);
+  color: var(--ll-orange);
+}
+
+/* Homepage hero height contract. */
+:where(body).home-index .ll-home-hero,:where(body).home-index .ll-home-hero__content {
+  height: 72vh;
+  min-height: 72vh;
+}
+
+:where(body).home-index .ll-home-hero__media,:where(body).home-index .ll-home-hero__wash {
+  height: 80vh;
+}
+
+.ll-button .ll-icon {
+  width: var(--ll-icon-size);
+  height: var(--ll-icon-size);
+  flex: 0 0 var(--ll-icon-size);
+  stroke-width: 1.55;
+}
+
+.ll-button [data-ll-scrambling="true"] {
+  display: inline-block;
+  font-variant-ligatures: none;
+  text-shadow: 0.2px 0 currentColor;
+  will-change: contents;
+}
+
+/* Kinetic motion layer */
+.js :where(body).home-index .ll-home-hero h1 span {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translate3d(0, 42px, 0);
+  transform-origin: left bottom;
+}
+
+.js body.home-index.ll-ui-ready .ll-home-hero h1 span {
+  animation: llHeroKineticLine 900ms var(--ll-ease) 110ms both;
+}
+
+@keyframes llHeroKineticLine {
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+:where(body).home-index .ll-home-hero__media {
+  transform: translate3d(var(--ll-hero-x), var(--ll-hero-y), 0) scale(1.025);
+  transform-origin: center;
+  transition: transform var(--ll-dur-slow) var(--ll-ease);
+  will-change: transform;
+}
+
+.ll-button:is(:hover, :focus-visible) > span:first-child,
+.ll-button > span:first-child {
+  transform: none;
+}
+
+.ll-button:focus-visible {
+  outline: 2px solid var(--ll-orange);
+  outline-offset: 3px;
+}
+
+.ll-button:is(:active, .is-pressed) {
+  opacity: 0.82;
+}
+
+.ll-button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Homepage heading weight stays shared; role-specific sizes are mapped below. */
+:where(body).home-index h3 {
+  font-weight: 700;
+}
+
+/* Homepage composition contract.
+   One 12-column source drives the hero, every work-row state, and the closing sections. */
+:where(body).home-index .ll-home-hero,:where(body).home-index .ll-home-hero__content,:where(body).home-index .ll-home-hero__media,:where(body).home-index .ll-home-hero__wash {
+  height: 72vh;
+  min-height: 72vh;
+}
+
+:where(body).home-index .ll-home-hero__content {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: 24px;
+  padding: clamp(88px, 12vh, 128px) var(--ll-gutter) 20px;
+}
+
+:where(body).home-index .ll-home-hero__message {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+:where(body).home-index .ll-home-hero h1 {
+  grid-column: 1 / span 9;
+}
+
+:where(body).home-index .ll-home-hero__message > p {
+  grid-column: 10 / -1;
+  align-self: end;
+  max-width: 32ch;
+  margin: 0 0 6px;
+}
+
+:where(body).home-index .ll-home-hero__rail {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+}
+
+:where(body).home-index .ll-home-hero__rail > span:nth-child(2) { grid-column: 1 / span 2; }
+:where(body).home-index .ll-home-hero__rail > span:nth-child(3) { grid-column: 3 / span 2; }
+:where(body).home-index .ll-home-hero__rail time { grid-column: 5 / span 2; }
+:where(body).home-index .ll-home-hero__rail button {
+  grid-column: 12;
+  justify-self: end;
+}
+
+:where(body).home-index .ll-contact-dock__primary.ll-button {
+  background: var(--ll-paper);
+  color: var(--ll-black);
+}
+
+:where(body).home-index .ll-contact-dock__primary.ll-button:is(:hover, :focus-visible) {
+  background: var(--ll-orange);
+  color: var(--ll-brand-black);
+}
+
+/* Global side widget: the same control contract as the navigation menu. */
+.ll-contact-dock {
+  --ll-dock-gap: 6px;
+  --ll-dock-row-height: var(--ll-control-height);
+  --ll-dock-radius: var(--ll-control-radius);
+  --ll-dock-padding-x: var(--ll-control-padding-x);
+  gap: var(--ll-dock-gap);
+}
+
+.ll-contact-dock .ll-button {
+  width: 100%;
+  height: var(--ll-dock-row-height);
+  min-height: var(--ll-dock-row-height);
+  padding-inline: var(--ll-dock-padding-x);
+  border-radius: var(--ll-dock-radius);
+  font-size: var(--ll-type-compact-metadata);
+  line-height: var(--ll-leading-label);
+}
+
+:where(body).home-index .ll-contact-dock__primary.ll-button {
+  gap: 18px;
+  padding: 6px var(--ll-dock-padding-x) 6px 7px;
+  background: #d2d0ca;
+  color: var(--ll-brand-black);
+}
+
+:where(body).home-index .ll-contact-dock__portrait {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+}
+
+:where(body).home-index .ll-home-hero__content,:where(body).home-index .ll-home-hero h1,:where(body).home-index .ll-home-hero__message > p,:where(body).home-index .ll-home-hero__rail {
+  color: var(--ll-brand-cream);
+}
+
+:where(body).home-index .ll-work-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  min-height: 50px;
+  column-gap: 24px;
+  padding: clamp(72px, 9vh, 112px) var(--ll-gutter) 40px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ll-light-line);
+  background: #151917;
+  color: var(--ll-white);
+  transition:
+    background-color var(--ll-dur-medium) var(--ll-ease),
+    border-color var(--ll-dur-medium) var(--ll-ease),
+    color var(--ll-dur-medium) var(--ll-ease);
+}
+
+:where(body).home-index .ll-work {
+  --ll-work-row-gutter: var(--ll-gutter);
+  --ll-work-row-column-gap: 24px;
+  --ll-work-row-padding-y: 24px;
+  --ll-work-row-collapsed-height: 168px;
+  --ll-work-row-expanded-head-height: 196px;
+  padding-top: 0;
+}
+
+:where(body).home-index .ll-work-intro .ll-label {
+  position: relative;
+  z-index: 1;
+  grid-column: 10 / -1;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+}
+

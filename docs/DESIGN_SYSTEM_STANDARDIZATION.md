@@ -18,9 +18,9 @@ Each file in `src/styles/entries/` is the import manifest for one route family. 
 
 `src/components/site/PageStylesheet.tsx` switches route styles during in-app navigation. Keep each entry's marker at the top so it can be identified and disabled correctly.
 
-The large `lamalama-ui-site.css` and `lamalama-ui.css` files are compatibility baselines with accumulated cascade behavior. Avoid adding new feature-specific rules there. Put new rules in the existing focused files (`case-study-*`, `work-*`, `index-*`, button/menu systems, or motion files) and import each from the route entry that owns it.
+The `lamalama-ui-site.css` and `lamalama-ui.css` files are ordered import manifests for feature-oriented slices of the original compatibility cascade. Their import order is intentional; do not reorder the slices. Avoid adding new feature-specific rules there. Put new rules in the existing focused files (`case-study-*`, `work-*`, `index-*`, button/menu systems, or motion files) and import each from the route entry that owns it.
 
-When extracting legacy rules from a baseline, keep their original order in the entry and compare the affected routes at desktop and mobile widths. Do not change responsive breakpoints globally as part of an unrelated component edit.
+When moving legacy rules from a slice into a focused component file, keep their original order relative to related overrides and compare the affected routes at desktop and mobile widths. Do not change responsive breakpoints globally as part of an unrelated component edit.
 
 ## Component rules
 
