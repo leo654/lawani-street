@@ -1383,3 +1383,22 @@ html body.ll-deck-page.ll-pitch-page :is(
   text-align: justify !important;
   text-align-last: left !important;
 }
+
+/* Opening résumé slide: warm brand-orange field with light type throughout. */
+html body.ll-deck-page.ll-pitch-page #resume {
+  --deck-paper: var(--ll-brand-orange);
+  --deck-ink: var(--ll-brand-cream);
+  background-color: var(--ll-brand-orange) !important;
+  color: var(--ll-brand-cream);
+}
+
+html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
+  --cv-ink: var(--ll-brand-cream);
+  --cv-muted: rgba(var(--ll-brand-cream-rgb), 0.76);
+  --cv-rule: rgba(var(--ll-brand-cream-rgb), 0.3);
+  color: var(--ll-brand-cream);
+}
+
+html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio {
+  color: var(--ll-brand-cream);
+}

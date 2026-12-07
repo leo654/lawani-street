@@ -29,7 +29,7 @@
   --motion-page: var(--duration-slower);
   --motion-media-opacity: var(--ll-dur-medium);
   --motion-media-scale: var(--ll-dur-slow);
-  --motion-slide-duration: var(--ll-dur-slow);
+  --motion-slide-duration: 580ms;
   --motion-hero-title: 950ms;
   --motion-hero-meta: var(--ll-dur-slow);
 

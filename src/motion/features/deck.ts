@@ -195,6 +195,12 @@ export function setupDeck(scope: Scope): void {
   let slideTween: gsap.core.Tween | null = null;
 
   const clamp = (index: number) => Math.max(0, Math.min(slides.length - 1, index));
+  const slideDurationSeconds = () => {
+    const value = getComputedStyle(document.documentElement).getPropertyValue("--motion-slide-duration").trim();
+    const amount = Number.parseFloat(value);
+    if (!Number.isFinite(amount) || amount <= 0) return 0.58;
+    return value.endsWith("ms") ? amount / 1000 : amount;
+  };
   const positionFor = (slide: HTMLElement) => (horizontalDeck.matches ? slide.offsetLeft : slide.offsetTop);
   const setPosition = (position: number) => (horizontalDeck.matches ? (viewport.scrollLeft = position) : (viewport.scrollTop = position));
   const nearestSlide = (position: number) => {
@@ -291,11 +297,10 @@ export function setupDeck(scope: Scope): void {
     const position = positionFor(slides[index]);
     if (reducedMotion()) setPosition(position);
     else {
-      const duration = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-slide-duration")) / 1000;
       slideTween = gsap.to(viewport, {
         [horizontalDeck.matches ? "scrollLeft" : "scrollTop"]: position,
-        duration: duration || 0.9,
-        ease: "power3.inOut",
+        duration: slideDurationSeconds(),
+        ease: "power2.inOut",
         overwrite: "auto",
         onComplete: () => (slideTween = null),
       });
@@ -375,7 +380,6 @@ export function setupDeck(scope: Scope): void {
    */
   const WHEEL_THRESHOLD = 60;
   const WHEEL_QUIET = 160;
-  const WHEEL_LOCK = 700;
   const wheel = { total: 0, direction: 0, timer: 0, lastAt: 0, lastDirection: 0, recent: [] as number[], locked: false, lockedUntil: 0 };
   scope.add(() => clearTimeout(wheel.timer));
   const wheelDelta = (event: WheelEvent) => (event.deltaMode === 1 ? event.deltaY * 40 : event.deltaMode === 2 ? event.deltaY * viewport.clientHeight : event.deltaY);
@@ -422,13 +426,15 @@ export function setupDeck(scope: Scope): void {
       move(direction);
       if (activeIndex !== before) {
         wheel.locked = true;
-        wheel.lockedUntil = now + (reducedMotion() ? 300 : WHEEL_LOCK);
+        wheel.lockedUntil = now + (reducedMotion() ? 300 : slideDurationSeconds() * 1000 + 140);
       }
     },
     { passive: false },
   );
   scope.on(viewport, "scroll", queueScrollSync, { passive: true });
-  scope.on(viewport, "pointerdown", cancelNavigation, { passive: true });
+  // Let a desktop transition finish if the pointer lands on the slide; cancelling the scroll tween
+  // midway leaves the newly active page stranded between two slides. Touch users can still take over.
+  scope.on(viewport, "pointerdown", () => horizontalDeck.matches && cancelNavigation(), { passive: true });
   scope.on(document, "visibilitychange", syncMedia);
 
   scope.on(document, "keydown", (event) => {
