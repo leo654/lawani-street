@@ -2,7 +2,7 @@ html {
   scroll-padding-top: calc(var(--ll-control-height) + 28px);
 }
 
-body.home-index :is(#work, #services, #how-i-work, #contact, #service-branding, #service-digital, #service-marketing) {
+body.home-index :is(#work, #services, #how-i-work, #contact, #service-branding, #service-digital-design, #service-creative-direction) {
   scroll-margin-top: calc(var(--ll-control-height) + 28px);
 }
 
@@ -135,7 +135,7 @@ body.home-index .ll-mobile-menu.is-open .ll-mobile-menu__actions > * { animation
     scroll-padding-top: calc(var(--ll-control-height) + 18px);
   }
 
-  body.home-index :is(#work, #services, #how-i-work, #contact, #service-branding, #service-digital, #service-marketing) {
+  body.home-index :is(#work, #services, #how-i-work, #contact, #service-branding, #service-digital-design, #service-creative-direction) {
     scroll-margin-top: calc(var(--ll-control-height) + 18px);
   }
 
