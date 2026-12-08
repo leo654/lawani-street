@@ -13,6 +13,25 @@ html body *:not(svg):not(path):not([class*="icon"]):not([aria-hidden="true"]) {
   text-transform: uppercase !important;
 }
 
+/* Gridlite's pixel glyphs need a little more line room than Payload's default
+   system font. Let field help text wrap, and keep input text inside the field. */
+html body :where(.field-label, .field-description, .field-error) {
+  max-width: 100%;
+  line-height: 1.5 !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html body :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea, [contenteditable="true"]) {
+  box-sizing: border-box;
+  min-height: 48px;
+  line-height: 1.5 !important;
+}
+
+html body textarea {
+  min-height: 140px;
+}
+
 html body .list-header__title-and-actions {
   align-items: center;
 }
