@@ -136,8 +136,8 @@ export const getProjects = cache(async () =>
     .map(toView),
 );
 
-/** Projects assigned to the public /work index, in the order chosen in the Home page editor. */
-export const getWorkIndexProjects = cache(async () => {
+/** Projects assigned to the homepage's expanding work list, in the order chosen in the Home editor. */
+export const getHomepageWorkProjects = cache(async () => {
   const [docs, home] = await Promise.all([getProjectDocs(), getHome()]);
   const projects = docs.filter((project) => Boolean(project.title && project.slug && project.summary && project.date));
   const assignments = home.workIndex?.projects ?? [];

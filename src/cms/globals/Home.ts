@@ -38,7 +38,7 @@ const lines = (name: string, label: string, description: string): Field => ({
   admin: { description },
 });
 
-/** The home page's sections (the project list comes from Projects). */
+/** The home page's sections and the projects featured on its index. */
 export const Home: GlobalConfig = {
   slug: "home",
   label: "Home page",
@@ -87,7 +87,7 @@ export const Home: GlobalConfig = {
           ],
         },
         {
-          label: "Work index",
+          label: "Homepage work",
           name: "workIndex",
           fields: [
             {
@@ -98,7 +98,7 @@ export const Home: GlobalConfig = {
               hasMany: true,
               admin: {
                 isSortable: true,
-                description: "Use a custom list only when you want specific projects. Selected projects are the only ones shown, in this order. To apply the maximum to the full index, clear every selection. Drafts appear only in the local preview.",
+                description: "Controls the expanding project list on the homepage (/). Choose projects to show only those projects, in this order. Leave empty to include all projects. Drafts appear only in the local preview.",
               },
             },
             {
@@ -108,7 +108,7 @@ export const Home: GlobalConfig = {
               min: 0,
               max: 200,
               defaultValue: 0,
-              admin: { step: 1, description: "Maximum total projects shown on /work. With no custom selection, this caps the full published project list. With a custom selection, it caps only those projects. Set to 0 for no cap." },
+              admin: { step: 1, description: "Maximum number of projects shown in the homepage list. Applies after your selection; with no selection, it caps the full project list. Set to 0 for no cap." },
             },
           ],
         },

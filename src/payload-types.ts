@@ -756,11 +756,11 @@ export interface Home {
   };
   workIndex?: {
     /**
-     * Use a custom list only when you want specific projects. Selected projects are the only ones shown, in this order. To apply the maximum to the full index, clear every selection. Drafts appear only in the local preview.
+     * Controls the expanding project list on the homepage (/). Choose projects to show only those projects, in this order. Leave empty to include all projects. Drafts appear only in the local preview.
      */
     projects?: (number | Project)[] | null;
     /**
-     * Maximum total projects shown on /work. With no custom selection, this caps the full published project list. With a custom selection, it caps only those projects. Set to 0 for no cap.
+     * Maximum number of projects shown in the homepage list. Applies after your selection; with no selection, it caps the full project list. Set to 0 for no cap.
      */
     limit?: number | null;
   };

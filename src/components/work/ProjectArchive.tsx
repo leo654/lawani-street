@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 import ArrowIcon from "@/components/site/ArrowIcon";
-import { getProjects } from "@/lib/content";
+import { getHomepageWorkProjects } from "@/lib/content";
 
 /** The home page's expanding project list: a row per project that opens to show its pictures. */
 export default async function ProjectArchive() {
-  const projects = await getProjects();
+  const projects = await getHomepageWorkProjects();
   return (
     <div className="lwa-archive" aria-label="Featured work archive">
       {projects.map((project, index) => {

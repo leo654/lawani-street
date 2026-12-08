@@ -1,4 +1,4 @@
-import { getWorkIndexProjects } from "@/lib/content";
+import { getProjects } from "@/lib/content";
 import { ArrowGlyph } from "@/components/site/Glyph";
 
 
@@ -6,7 +6,7 @@ const yearOf = (date: string) => date.slice(0, 4);
 
 /** The work page: every project in a numbered list grouped by year, with a preview that follows the pointer. */
 export default async function WorkIndex() {
-  const projects = await getWorkIndexProjects();
+  const projects = await getProjects();
   const projectNumber = (project: (typeof projects)[number]) => String(projects.indexOf(project) + 1).padStart(2, "0");
   const years = [...new Set(projects.map((p) => yearOf(p.date)))].sort().reverse();
   const span = years.length > 1 ? `${years[years.length - 1]}–${years[0]}` : years[0] ?? "—";
