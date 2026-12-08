@@ -92,21 +92,23 @@ export const Home: GlobalConfig = {
           fields: [
             {
               name: "projects",
+              label: "Projects to show",
               type: "relationship",
               relationTo: "projects",
               hasMany: true,
               admin: {
                 isSortable: true,
-                description: "Choose and order projects for the /work index. Leave empty to use all published projects; unpublished projects appear only in the local preview.",
+                description: "Only projects selected here appear on /work, in this order. Leave empty to show all published projects. Unpublished projects appear only in the local preview.",
               },
             },
             {
               name: "limit",
+              label: "Maximum projects",
               type: "number",
               min: 0,
               max: 200,
               defaultValue: 0,
-              admin: { step: 1, description: "Maximum rows to show after ordering. Set to 0 for no limit." },
+              admin: { step: 1, description: "Caps the selected list; it does not add more projects. With one selected project, the index shows one even if this is set to 4. Set to 0 for no cap." },
             },
           ],
         },
