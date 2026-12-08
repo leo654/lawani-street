@@ -87,6 +87,30 @@ export const Home: GlobalConfig = {
           ],
         },
         {
+          label: "Work index",
+          name: "workIndex",
+          fields: [
+            {
+              name: "projects",
+              type: "relationship",
+              relationTo: "projects",
+              hasMany: true,
+              admin: {
+                isSortable: true,
+                description: "Choose and order projects for the /work index. Leave empty to use all published projects; unpublished projects appear only in the local preview.",
+              },
+            },
+            {
+              name: "limit",
+              type: "number",
+              min: 0,
+              max: 200,
+              defaultValue: 0,
+              admin: { step: 1, description: "Maximum rows to show after ordering. Set to 0 for no limit." },
+            },
+          ],
+        },
+        {
           label: "Expertise",
           name: "services",
           fields: [

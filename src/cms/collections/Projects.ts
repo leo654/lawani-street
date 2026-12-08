@@ -138,11 +138,16 @@ export const Projects: CollectionConfig = {
     group: "Content",
     useAsTitle: "title",
     defaultColumns: ["title", "fields", "date", "_status"],
-    description: "Drag to reorder: the order sets the case numbers (Case 01…) and which project comes next.",
+    description: "Open a project to edit or delete it. Drag to reorder: the order sets case numbers and which project comes next.",
     livePreview: { url: ({ data }) => `/${data?.slug ?? ""}` },
     preview: (doc) => `/${doc?.slug ?? ""}`,
   },
-  access: { read: () => true },
+  access: {
+    read: () => true,
+    create: ({ req }) => Boolean(req.user),
+    update: ({ req }) => Boolean(req.user),
+    delete: ({ req }) => Boolean(req.user),
+  },
   versions: { drafts: { autosave: { interval: 800 } } },
   defaultSort: "_order",
   fields: [

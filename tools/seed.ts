@@ -212,6 +212,7 @@ await payload.updateGlobal({
       showreel: (await media(home.hero.showreel))!,
     },
     services: home.services,
+    workIndex: home.workIndex,
     clients: {
       logos: await Promise.all(
         home.clients.logos.map(async (l: { image: string; name: string; width: number; height: number }) => ({ ...l, image: (await media(l.image, l.name))! })),

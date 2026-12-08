@@ -134,7 +134,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Drag to reorder: the order sets the case numbers (Case 01…) and which project comes next.
+ * Open a project to edit or delete it. Drag to reorder: the order sets case numbers and which project comes next.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
@@ -754,6 +754,16 @@ export interface Home {
      */
     showreel: number | Media;
   };
+  workIndex?: {
+    /**
+     * Choose and order projects for the /work index. Leave empty to use all published projects; unpublished projects appear only in the local preview.
+     */
+    projects?: (number | Project)[] | null;
+    /**
+     * Maximum rows to show after ordering. Set to 0 for no limit.
+     */
+    limit?: number | null;
+  };
   services: {
     /**
      * Shown in the header while this section is on screen.
@@ -1317,6 +1327,12 @@ export interface HomeSelect<T extends boolean = true> {
         video?: T;
         poster?: T;
         showreel?: T;
+      };
+  workIndex?:
+    | T
+    | {
+        projects?: T;
+        limit?: T;
       };
   services?:
     | T

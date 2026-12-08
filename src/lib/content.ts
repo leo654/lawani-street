@@ -136,6 +136,18 @@ export const getProjects = cache(async () =>
     .map(toView),
 );
 
+/** Projects assigned to the public /work index, in the order chosen in the Home page editor. */
+export const getWorkIndexProjects = cache(async () => {
+  const [docs, home] = await Promise.all([getProjectDocs(), getHome()]);
+  const projects = docs.filter((project) => Boolean(project.title && project.slug && project.summary && project.date));
+  const assignments = home.workIndex?.projects ?? [];
+  const assignedIds = assignments.map((project) => String(typeof project === "object" ? project.id : project));
+  const byId = new Map(projects.map((project) => [String(project.id), project]));
+  const selected = assignedIds.length ? assignedIds.map((id) => byId.get(id)).filter((project): project is Project => Boolean(project)) : projects;
+  const limit = Math.max(0, Math.floor(home.workIndex?.limit ?? 0));
+  return (limit > 0 ? selected.slice(0, limit) : selected).map(toView);
+});
+
 /** One project with its case number and the project that follows it. */
 export async function getProject(slug: string) {
   const projects = await getProjects();
