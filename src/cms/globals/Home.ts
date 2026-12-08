@@ -98,7 +98,7 @@ export const Home: GlobalConfig = {
               hasMany: true,
               admin: {
                 isSortable: true,
-                description: "Only projects selected here appear on /work, in this order. Leave empty to show all published projects. Unpublished projects appear only in the local preview.",
+                description: "Use a custom list only when you want specific projects. Selected projects are the only ones shown, in this order. To apply the maximum to the full index, clear every selection. Drafts appear only in the local preview.",
               },
             },
             {
@@ -108,7 +108,7 @@ export const Home: GlobalConfig = {
               min: 0,
               max: 200,
               defaultValue: 0,
-              admin: { step: 1, description: "Caps the selected list; it does not add more projects. With one selected project, the index shows one even if this is set to 4. Set to 0 for no cap." },
+              admin: { step: 1, description: "Maximum total projects shown on /work. With no custom selection, this caps the full published project list. With a custom selection, it caps only those projects. Set to 0 for no cap." },
             },
           ],
         },
