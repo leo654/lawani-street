@@ -20,7 +20,7 @@ export default function CaseStudy({ project, number, next }: Props) {
   return (
     <div className="cs-split">
       <aside className="cs-aside" aria-label="Project information">
-        <div className="cs-aside__inner" data-lenis-prevent="">
+        <div className="cs-aside__inner">
           <section className="cs-hero" aria-labelledby="cs-title" data-ll-section-note={`${project.title} / Case ${number}`}>
             <span className="cs-hero__mark" aria-hidden="true">
               <img src={project.mark.src} alt="" width={project.mark.width} height={project.mark.height} decoding="async" />

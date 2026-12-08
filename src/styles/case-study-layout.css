@@ -45,7 +45,8 @@ html body.case-study .cs-aside__inner {
   flex-direction: column;
   padding: var(--cs-top) 0 var(--cs-gutter);
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* Let wheel input reach the page when this sticky panel has no more content to scroll. */
+  overscroll-behavior-y: auto;
   scrollbar-width: none;
 }
 
