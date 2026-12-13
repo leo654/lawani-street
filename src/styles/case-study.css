@@ -170,7 +170,8 @@ body.case-study {
   font-weight: 600;
   line-height: var(--ll-leading-body);
   letter-spacing: var(--ll-ls-normal);
-  text-align: justify;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
   text-transform: uppercase;
 }
 
@@ -815,7 +816,8 @@ body.case-study :is(.cs-related, .cs-footer) .ll-reveal {
 
 :where(body).case-study .cs-footer__copy {
   font-size: var(--ll-text-14);
-  text-align: justify;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
 }
 
 @media (max-width: 560px) {

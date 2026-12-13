@@ -259,6 +259,8 @@ export function setupDeck(scope: Scope): void {
     if (nextButton) nextButton.disabled = index === slides.length - 1;
     deck.classList.toggle("is-dark-chapter", slides[index].matches(".ll-deck-slide--vibe"));
     deck.classList.toggle("is-contact-chapter", slides[index].matches(".ll-deck-slide--contact"));
+    // The corner buttons take the résumé's orange paper while it is open (deck-finish.css).
+    deck.classList.toggle("is-resume-chapter", slides[index].matches(".ll-deck-slide--resume"));
   };
 
   const cancelNavigation = () => {

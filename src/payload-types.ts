@@ -107,6 +107,7 @@ export interface Config {
   };
   locale: null;
   widgets: {
+    'site-sections': SiteSectionsWidget;
     collections: CollectionsWidget;
   };
   user: User;
@@ -169,7 +170,7 @@ export interface Project {
    */
   panel: number | Media;
   /**
-   * Pictures that open on the home page list. The first is also the work index preview.
+   * Images shown when this project expands in the homepage Featured Work list. The first image is also the row preview.
    */
   listGallery?:
     | {
@@ -756,7 +757,7 @@ export interface Home {
   };
   workIndex?: {
     /**
-     * Controls the expanding project list on the homepage (/). Choose projects to show only those projects, in this order. Leave empty to include all projects. Drafts appear only in the local preview.
+     * Controls the expanding Featured Work list on the homepage (/). Choose projects to show only those projects, in this order. Leave empty to include all projects. To edit row pictures, open a project under Content > Projects and use its Featured Work tab. Drafts appear only in the local preview.
      */
     projects?: (number | Project)[] | null;
     /**
@@ -847,14 +848,6 @@ export interface Home {
       width?: number | null;
       height?: number | null;
       label?: string | null;
-    };
-    cup: {
-      sleeveTop: string;
-      sleeveBottom: string;
-      /**
-       * Description for screen readers.
-       */
-      label: string;
     };
     heading: string;
     /**
@@ -1402,13 +1395,6 @@ export interface HomeSelect<T extends boolean = true> {
               height?: T;
               label?: T;
             };
-        cup?:
-          | T
-          | {
-              sleeveTop?: T;
-              sleeveBottom?: T;
-              label?: T;
-            };
         heading?: T;
         text?: T;
         resumeLabel?: T;
@@ -1724,6 +1710,16 @@ export interface BrandingSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-sections_widget".
+ */
+export interface SiteSectionsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

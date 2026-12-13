@@ -298,9 +298,9 @@ export default function CupLab() {
   };
 
   return (
-    <main className={styles.lab}>
+    <main id="main-content" className={styles.lab}>
       <header className={styles.topbar}>
-        <Link className={styles.back} href="/" aria-label="Back to the website">← <span>BACK TO SITE</span></Link>
+        <Link className={styles.back} href="/" prefetch={false}>← <span>BACK TO SITE</span></Link>
         <span className={styles.topbarMark}>LL—OBJECT STUDY / 01</span>
         <span className={styles.status}><i /> LIVE 3D MODEL</span>
         <button className={styles.exportButton} type="button" onClick={saveImage} disabled={!report} aria-live="polite">{exportStatus} ↗</button>

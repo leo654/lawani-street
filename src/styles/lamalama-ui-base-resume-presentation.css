@@ -144,7 +144,8 @@ body.ll-deck-page .ll-service-product__description {
   font-size: var(--ll-text-12);
   line-height: 1.44;
   text-transform: none;
-  text-align: justify;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
 }
 
 body.ll-deck-page .ll-service-product__visual {

@@ -1,7 +1,7 @@
 .lab {
   --lab-ink: #181a18;
   --lab-paper: #e8e5de;
-  --lab-dim: #77776f;
+  --lab-dim: #64645d; /* 4.7:1 on the lab paper (was #77776f, 3.6:1) */
   display: grid;
   grid-template-rows: 58px minmax(0, 1fr) 30px;
   height: 100svh;
@@ -75,7 +75,7 @@
 .specList div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid rgb(24 26 24 / 10%); font-size: 11px; }
 .specList dt { color: #65655e; }
 .specList dd { margin: 0; font-weight: 700; }
-.sourceNote { margin: 9px 0 0; color: #6e6e67; text-transform: none; letter-spacing: 0; font-size: 10px; line-height: 1.55; }
+.sourceNote { margin: 9px 0 0; color: var(--lab-dim); text-transform: none; letter-spacing: 0; font-size: 10px; line-height: 1.55; }
 
 .qaToggle {
   display: flex;
@@ -97,9 +97,9 @@
 .qaPanel h2 { margin: 0 0 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; }
 .qaPanel p { margin: 0 0 13px; color: #62635d; }
 .qaPanel ul { list-style: none; margin: 0 0 12px; padding: 0; }
-.qaPanel li { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid rgb(24 26 24 / 10%); font-size: 9px; text-transform: uppercase; }
+.qaPanel li { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid rgb(24 26 24 / 10%); font-size: 10px; text-transform: uppercase; }
 .qaPanel li b { color: #315b43; font-weight: 700; }
-.qaPanel a { color: inherit; font-size: 9px; text-underline-offset: 3px; }
+.qaPanel a { color: inherit; font-size: 10px; text-underline-offset: 3px; }
 
 .sidebarFoot { display: flex; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 22px; color: var(--lab-dim); }
 .stageColumn { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
@@ -111,13 +111,13 @@
 .renderBadge i { width: 6px; height: 6px; }
 .hint { position: absolute; right: 17px; bottom: 15px; color: #6b6b64; pointer-events: none; }
 .controls { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; min-height: 52px; border-top: 1px solid rgb(24 26 24 / 22%); border-bottom: 1px solid rgb(24 26 24 / 22%); }
-.viewLabel, .renderInfo { color: #73736c; white-space: nowrap; }
+.viewLabel, .renderInfo { color: var(--lab-dim); white-space: nowrap; }
 .viewNav { display: flex; flex-wrap: wrap; gap: 5px; }
 .viewNav button { min-height: 30px; padding: 0 10px; border: 1px solid transparent; background: transparent; color: #5b5c55; font: inherit; font-size: 10px; letter-spacing: 0.04em; cursor: pointer; }
 .viewNav button:hover { border-color: rgb(24 26 24 / 30%); }
 .viewNav .selected { background: var(--lab-ink); color: var(--lab-paper); }
-.renderInfo { justify-self: end; font-size: 9px; }
-.footer { display: flex; justify-content: space-between; gap: 20px; padding: 0 28px 15px; color: var(--lab-dim); font-size: 9px; }
+.renderInfo { justify-self: end; font-size: 10px; }
+.footer { display: flex; justify-content: space-between; gap: 20px; padding: 0 28px 15px; color: var(--lab-dim); font-size: 10px; }
 
 @media (min-width: 1500px) {
   .workspace { min-height: calc(100svh - 100px); grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); gap: 30px; padding: 26px 34px 20px; }
@@ -148,9 +148,9 @@
   .viewport { min-height: 55svh; }
   .controls { padding: 8px 0; }
   .viewNav { gap: 2px; }
-  .viewNav button { min-height: 32px; padding-inline: 7px; font-size: 9px; }
-  .hint { font-size: 8px; }
-  .footer { padding: 0 14px 12px; font-size: 8px; }
+  .viewNav button { min-height: 32px; padding-inline: 7px; font-size: 10px; }
+  .hint { font-size: 10px; }
+  .footer { padding: 0 14px 12px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

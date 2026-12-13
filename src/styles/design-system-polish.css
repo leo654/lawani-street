@@ -94,7 +94,8 @@ html body.ll-contact-page .contact-form__field label {
 html body.ll-contact-page .contact-form__privacy,
 html body.ll-contact-page .contact-form__actions p {
   font-size: 13px !important;
-  text-align: left !important;
+  text-align: justify !important;
+  text-align-last: start !important;
 }
 
 html body.home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
@@ -120,6 +121,20 @@ html body .ll-footer__utility .ll-arrow-glyph {
   }
 }
 
+/* Public-site copy uses uppercase Gridlite. Keep this rule here, after route styles, so privacy and footer
+   components cannot restore mixed-case labels. CMS field values remain editable in their original case. */
+html body,
+html body *:not(svg):not(path):not(.fa):not(.fas):not(.far):not(.fab) {
+  text-transform: uppercase !important;
+}
+
+/* Every public paragraph is justified, including dynamic copy and narrow layouts. The final line stays flush
+   to the text start to avoid stretched single-line labels and awkward spacing at paragraph endings. */
+html body p {
+  text-align: justify !important;
+  text-align-last: start !important;
+}
+
 /* Consent controls use the same label scale and standard touch height. */
 #cookie-consent .cookie-consent__title,
 #cookie-consent .cookie-consent__text {
@@ -133,5 +148,58 @@ html body .ll-footer__utility .ll-arrow-glyph {
 @media (max-width: 560px) {
   #cookie-consent .cookie-consent__text {
     font-size: 11px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility floor (December 2026 audit)
+   -------------------------------------------------------------------------- */
+
+/* Skip link: the first stop for keyboard users on every page, hidden until focused. */
+html body .ll-skip-link {
+  position: fixed;
+  z-index: var(--ll-z-top);
+  top: var(--ll-header-top, 13px);
+  left: var(--ll-page-gutter, 16px);
+  display: inline-flex;
+  min-height: var(--ll-target-touch);
+  align-items: center;
+  padding: 0 var(--space-4);
+  background: var(--ll-brand-black);
+  color: var(--ll-brand-cream);
+  font-family: var(--ll-sans);
+  font-size: var(--ll-size-label);
+  letter-spacing: var(--ll-ls-wide);
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateY(calc(-100% - var(--ll-header-top, 13px) - 8px));
+}
+
+html body .ll-skip-link:focus-visible {
+  outline: var(--ll-focus-ring-width) solid var(--ll-focus-ring-colour);
+  outline-offset: var(--ll-focus-ring-offset);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body .ll-skip-link {
+    transition: transform var(--ll-dur-fast) var(--ll-ease-out);
+  }
+}
+
+/* Small text links get a taller, invisible tap area on touch screens (44px), the same pattern the footer links use.
+   Their layout does not change. On desktop they already meet the WCAG 2.2 target size through spacing. */
+@media (pointer: coarse) {
+  html body :is(.ll-home-hero__social-link, .cs-next__head > a, .cs-next-panel__head > a) {
+    position: relative;
+  }
+
+  html body :is(.ll-home-hero__social-link, .cs-next__head > a, .cs-next-panel__head > a)::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 22px);
+    right: -4px;
+    bottom: calc(50% - 22px);
+    left: -4px;
   }
 }

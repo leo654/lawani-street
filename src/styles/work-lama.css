@@ -192,7 +192,8 @@ body.work-index .lwa-project__tags > span {
   grid-row: 1;
   max-width: 55ch;
   margin: 0;
-  text-align: justify;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
   font-family: var(--ll-sans);
 /*   font-size: var(--ll-type-body); */
   font-size: var(--ll-text-14);

@@ -102,7 +102,8 @@ export default function SoundToggle() {
     <button
       className="ll-sound-toggle ll-sound-wave"
       type="button"
-      aria-label={on ? "Sound on. Turn sound off." : "Sound off. Turn sound on."}
+      // The name starts with the word on screen ("Mute" / "Sound on"), so voice control can use it (WCAG 2.5.3).
+      aria-label={on ? "Sound on. Turn sound off." : "Mute. Turn sound on."}
       aria-pressed={on}
       data-sound-mode={on ? "on" : "off"}
       data-ll-sound-toggle=""

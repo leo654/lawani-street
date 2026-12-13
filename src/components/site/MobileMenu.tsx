@@ -14,7 +14,7 @@ export default async function MobileMenu({ current }: Props) {
   return (
     <div className="ll-mobile-menu" id="ll-mobile-menu" aria-hidden="true" inert data-ll-mobile-menu="">
       <nav className="ll-mobile-menu__nav" aria-label="Site navigation">
-        <a className="ll-menu-row" href={current === "work" ? "#work-main" : "work"}>
+        <a className="ll-menu-row" href={current === "work" ? "#main-content" : "work"}>
           <span>Work</span>
         </a>
         <div className="ll-menu-group">

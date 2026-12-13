@@ -110,11 +110,30 @@ html body:not(#ll-polish) .ll-footer__utility > p {
   }
 }
 
-/* The résumé chapter tabs were 7.8px; 8.5px is the most that still fits
-   "Let's talk" in its tab. */
+/* The résumé chapter tabs on phones sit on the 10px type floor
+   (--ll-size-micro). On the narrowest phones a long label such as
+   "Let's talk" may break onto a second line rather than shrink. */
 @media (max-width: 760px) {
   html body.ll-deck-page:not(#ll-polish) .ll-deck:not(.is-rail-open) .ll-deck__chapters button > span:not(.ll-deck__thumb) {
-    font-size: 8.5px !important;
+    font-size: var(--ll-size-micro) !important;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  /* The underline marks the open chapter; its number stays ink, since
+     orange on the cream bar is too faint for 10px text (3:1). */
+  html body.ll-deck-page:not(#ll-polish) .ll-deck:not(.is-rail-open) .ll-deck__chapters button.is-active b {
+    color: var(--deck-ink);
+  }
+}
+
+/* On 360px phones "Thoughts" is 2px wider than its tab; trim the side
+   padding instead of cutting the word. */
+@media (max-width: 380px) {
+  html body.ll-deck-page:not(#ll-polish) .ll-deck:not(.is-rail-open) .ll-deck__chapters button {
+    padding-inline: 2px;
   }
 }
 

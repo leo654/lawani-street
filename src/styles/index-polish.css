@@ -507,7 +507,6 @@ html[data-theme] body.home-index .ll-footer__panel {
   font-size: var(--ll-text-12) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
-  text-transform: none !important;
 }
 
 :where(body).home-index .ll-footer__marquee {
@@ -543,7 +542,6 @@ html[data-theme] body.home-index .ll-footer__panel {
   letter-spacing: 0 !important;
   line-height: 1.5;
   text-decoration: none;
-  text-transform: none !important;
 }
 
 :where(body).home-index .ll-footer__utility nav[aria-label="Social media"] {
@@ -993,7 +991,6 @@ html[data-theme] body.home-index .ll-footer__panel {
   font-size: var(--ll-text-12) !important;
   letter-spacing: 0 !important;
   line-height: 1.1;
-  text-transform: none !important;
   transition: color var(--motion-control) var(--motion-ease-out), background-color var(--motion-control) var(--motion-ease-out), border-color var(--motion-control) var(--motion-ease-out);
 }
 

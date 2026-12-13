@@ -77,8 +77,8 @@
   font-weight: 400 !important;
   line-height: 1.5 !important;
   letter-spacing: 0 !important;
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
 }
 
 #cookie-consent .cookie-consent__link {
@@ -263,11 +263,6 @@
   background: var(--ll-brand-cream);
   color: var(--ll-brand-charcoal);
   font-family: var(--ll-sans, "Gridlite", sans-serif);
-}
-
-:where(body).cookie-privacy-page,
-.cookie-privacy-page__content * {
-  text-transform: none !important;
 }
 
 :where(body).cookie-privacy-page {

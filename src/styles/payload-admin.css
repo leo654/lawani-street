@@ -70,9 +70,131 @@ html body .list-header__title-actions .list-create-new-doc__create-new-button {
   }
 }
 
+/* Lawani St palette for the whole editor. Payload builds every surface, border
+   and text colour (light and dark mode) from this grey ramp; these are the
+   same steps tinted toward the site's cream, so contrast stays where Payload
+   set it. */
+html:root {
+  --color-base-0: rgb(249, 248, 244);
+  --color-base-50: rgb(239, 238, 234);
+  --color-base-100: rgb(229, 228, 225);
+  --color-base-150: rgb(216, 215, 211);
+  --color-base-200: rgb(203, 202, 199);
+  --color-base-250: rgb(190, 190, 187);
+  --color-base-300: rgb(177, 176, 173);
+  --color-base-350: rgb(164, 163, 161);
+  --color-base-400: rgb(150, 150, 147);
+  --color-base-450: rgb(138, 137, 135);
+  --color-base-500: rgb(125, 124, 122);
+  --color-base-550: rgb(111, 111, 109);
+  --color-base-600: rgb(99, 98, 97);
+  --color-base-650: rgb(85, 85, 83);
+  --color-base-700: rgb(72, 72, 71);
+  --color-base-750: rgb(59, 58, 57);
+  --color-base-800: rgb(46, 46, 45);
+  --color-base-850: rgb(34, 34, 33);
+  --color-base-900: rgb(22, 23, 21);
+  --color-base-950: rgb(12, 13, 11);
+  --color-base-1000: rgb(8, 9, 7);
+}
+
+/* Everything in the editor is in capitals, including what you type, the rich
+   text and placeholders. This is only how the editor shows it: the text is
+   saved, and appears on the site, with the case you typed. */
+html body:not(#ll-admin) :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    [contenteditable="true"],
+    [contenteditable="true"] *
+  ) {
+  text-transform: uppercase !important;
+}
+
+html body:not(#ll-admin) :is(input, textarea)::placeholder {
+  color: var(--theme-elevation-500);
+  text-transform: uppercase;
+}
+
+/* The Lawani St mark (cms/admin/Brand.tsx). */
+html body .ll-admin-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  vertical-align: middle;
+  color: var(--ll-brand-charcoal, #20221f);
+}
+
+html body .ll-admin-logo__mark {
+  display: block;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+html body .ll-admin-logo__words {
+  display: block;
+  min-width: 0;
+}
+
+html body .ll-admin-logo__role {
+  display: block;
+  color: var(--theme-elevation-600);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  html body .ll-admin-logo {
+    gap: 8px;
+  }
+
+  html body .ll-admin-logo__mark {
+    flex-basis: 29px;
+    width: 29px;
+    height: 29px;
+  }
+
+  html body .ll-admin-logo__role {
+    font-size: clamp(14px, 4.2vw, 18px);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+}
+
+html body .ll-admin-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Dashboard cards with a line about what each holds (cms/admin/DashboardCards.tsx). */
+html body .ll-dash-card__text {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+html body .ll-dash-card__note {
+  margin: 0;
+  color: var(--theme-elevation-600);
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+/* The Projects help line ("Open a project to edit or delete it…") is about the list, so it shows only there,
+   not above every project's form. */
+html body .template-default:has(.collection-edit--projects) .doc-header .custom-view-description {
+  display: none;
+}
+
 /* Give Payload's controls the same crisp, high-contrast treatment as the site. */
-html:has(.login),
-html:has(.login) body {
+html:has(:is(.login, .create-first-user)),
+html:has(:is(.login, .create-first-user)) body {
   background: var(--ll-brand-cream, #f4f2ec);
 }
 
@@ -101,6 +223,10 @@ html body .login input {
   color: var(--ll-brand-charcoal, #20221f);
   font-size: 15px;
   letter-spacing: 0.02em;
+}
+
+html body:not(#ll-admin) .login input[type="email"] {
+  text-transform: uppercase !important;
 }
 
 html body .login input:focus-visible {

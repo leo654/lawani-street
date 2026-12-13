@@ -1,4 +1,6 @@
+import "@/styles/entries/cup-study.css";
 import CupLab from "@/components/cup-study/CupLab";
+import PageStylesheet from "@/components/site/PageStylesheet";
 
 export const metadata = {
   title: "12 oz Cup Study | Lawani",
@@ -6,5 +8,10 @@ export const metadata = {
 };
 
 export default function CupStudyPage() {
-  return <CupLab />;
+  return (
+    <>
+      <PageStylesheet entry="cup-study" />
+      <CupLab />
+    </>
+  );
 }

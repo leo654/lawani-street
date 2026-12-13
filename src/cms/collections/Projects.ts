@@ -177,7 +177,11 @@ export const Projects: CollectionConfig = {
               name: "fields",
               type: "text",
               hasMany: true,
-              admin: { description: "Tags on the home page list and the work index, e.g. Branding, Digital." },
+              admin: {
+                description: "Tags on the home page list and the work index, e.g. Branding, Digital.",
+                // Shown as "Branding · Digital" in the project list (cms/admin/TagsCell).
+                components: { Cell: "/cms/admin/TagsCell#TagsCell" },
+              },
             },
             {
               name: "disciplines",
@@ -192,11 +196,16 @@ export const Projects: CollectionConfig = {
                 { name: "panel", type: "upload", relationTo: "media", required: true, admin: { description: "Large picture on the “next project” panel." } },
               ],
             },
+          ],
+        },
+        {
+          label: "Featured Work",
+          fields: [
             {
               name: "listGallery",
-              label: "Home page pictures",
+              label: "Featured Work images",
               type: "array",
-              admin: { description: "Pictures that open on the home page list. The first is also the work index preview." },
+              admin: { description: "Images shown when this project expands in the homepage Featured Work list. The first image is also the row preview." },
               fields: [
                 { name: "image", type: "upload", relationTo: "media", required: true },
                 { name: "alt", type: "text", admin: { description: "Overrides the picture's own description here." } },

@@ -17,6 +17,8 @@ type Props = {
   head?: ReactNode;
   /** The résumé deck page (native scrolling, no page intro). */
   deck?: boolean;
+  /** A "Skip to content" link to the page's <main id="main-content">. Off for the 404, whose <base> would send it home. */
+  skipLink?: boolean;
   children: ReactNode;
 };
 
@@ -24,7 +26,7 @@ type Props = {
  * The <html> and <body> shell shared by every root layout. Pages identify themselves with
  * data-page on their <main> (e.g. "case-study case-study--vatug"); the stylesheets match that.
  */
-export default async function SiteDocument({ bodyId, lightTheme = true, noJsClass = true, head, deck = false, children }: Props) {
+export default async function SiteDocument({ bodyId, lightTheme = true, noJsClass = true, head, deck = false, skipLink = true, children }: Props) {
   const branding = await getBranding();
   const accent = /^#[\da-fA-F]{6}$/.test(branding.accentColor ?? "") ? branding.accentColor! : "#ff4f12";
   const accentRgb = [1, 3, 5].map((start) => Number.parseInt(accent.slice(start, start + 2), 16)).join(", ");
@@ -47,6 +49,11 @@ export default async function SiteDocument({ bodyId, lightTheme = true, noJsClas
         {head}
       </head>
       <body id={bodyId} suppressHydrationWarning>
+        {skipLink && (
+          <a className="ll-skip-link" href="#main-content">
+            Skip to content
+          </a>
+        )}
         {children}
         <MotionRoot deck={deck} />
         <SiteRuntime />

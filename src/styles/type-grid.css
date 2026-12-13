@@ -92,16 +92,14 @@ html body.cookie-privacy-page:not(#ll-grid) .cookie-privacy-page__content h2 {
   line-height: 1.1;
 }
 
-/* Privacy page: a 680px column (about 61 characters of the 16px text) instead of 600px. The paragraphs are
-   justified, and at 54 characters the long words in this notice left wide gaps between words. */
+/* Privacy page: a 680px column (about 61 characters of the 16px text) instead of 600px: at 54 characters the long
+   words in this notice set unevenly. */
 html body.cookie-privacy-page .cookie-privacy-page__content {
   --ll-text-measure: 680px;
 }
 
-/* Copy is justified: every multi-line paragraph sets as an even block with
-   its last line flush left (centred where the block itself is centred, as
-   under the Work title). text-wrap: pretty stops a paragraph ending on one
-   word. One-line labels and buttons are unaffected. */
+/* Running-copy alignment comes from --ll-copy-align. Paragraphs are justified, while their final line remains
+   flush to the text start (or centered for the Work intro). */
 html body:not(#ll-grid) :is(
   .cs-story__lead,
   .cs-acc__text,
@@ -114,13 +112,13 @@ html body:not(#ll-grid) :is(
   .cookie-privacy-page__content p,
   .cookie-privacy-page__content li
 ) {
-  text-align: justify !important;
+  text-align: var(--ll-copy-align) !important;
   text-align-last: left !important;
   text-wrap: pretty;
 }
 
 html body:not(#ll-grid) .lwa-hero__intro {
-  text-align: justify !important;
+  text-align: var(--ll-copy-align) !important;
   text-align-last: center !important;
   text-wrap: pretty;
 }

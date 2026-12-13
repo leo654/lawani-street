@@ -11,7 +11,7 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
   --cv-ink: var(--deck-ink, #20221f);
   --cv-muted: rgba(32, 34, 31, 0.56);
   --cv-rule: rgba(32, 34, 31, 0.16);
-  --cv-body: clamp(10.8px, 0.75vw, 13px);
+  --cv-body: clamp(12px, 0.8vw, 13px);
   --cv-line: 1.55;
   --cv-head: clamp(13px, 0.9vw, 16px);
   --cv-title: clamp(15px, 1.05vw, 19px);
@@ -86,6 +86,13 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__contact {
   justify-items: end;
   color: var(--cv-muted);
   text-align: right;
+}
+
+/* Each contact line is a 24px-tall target (WCAG 2.2 target size); stacked at text height they overlapped. */
+html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__contact a {
+  display: inline-flex;
+  min-height: var(--ll-target-min);
+  align-items: center;
 }
 
 /* Body: intro and ruled sections ------------------------------------------- */
@@ -267,13 +274,11 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
   }
 }
 
-/* Short laptop screens (under 700px of browser height, or under 760px on
-   narrow 981–1100px windows): tighter spacing and a slightly smaller text
-   size, so the whole CV still fits the frame. */
-@media (min-width: 981px) and (max-height: 700px), (min-width: 981px) and (max-width: 1100px) and (max-height: 760px) {
+/* Short laptop screens (under 820px of browser height): tighter leading and spacing, so the whole CV still fits
+   the frame at the 12px minimum text size. Under 700px the text drops to 11px, never lower (it was 10px). */
+@media (min-width: 981px) and (max-height: 820px) {
   html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
-    --cv-body: 10px;
-    --cv-line: 1.45;
+    --cv-line: 1.38;
     --cv-space: 9px;
   }
 
@@ -283,5 +288,11 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
 
   html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__section h3 + * {
     margin-top: 6px;
+  }
+}
+
+@media (min-width: 981px) and (max-height: 700px) {
+  html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
+    --cv-body: 11px;
   }
 }

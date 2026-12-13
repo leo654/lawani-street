@@ -1,0 +1,4 @@
+/* Marks the cup study's stylesheet, so in-app page changes can tell it apart (see PageStylesheet.tsx). */
+ll-css-cup-study {
+  display: none;
+}

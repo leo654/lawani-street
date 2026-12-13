@@ -327,7 +327,8 @@ body.work-index :is(.cs-related, .cs-footer) .ll-reveal {
 
 :where(body).case-study .cs-footer__copy,:where(body).work-index .cs-footer__copy {
   font-size: var(--ll-text-14);
-  text-align: justify;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
 }
 
 @media (max-width: 560px) {

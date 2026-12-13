@@ -109,6 +109,22 @@ html body.ll-contact-page .contact-card .contact-form__select-trigger:active {
   box-shadow: none !important;
 }
 
+/* The lock above also hid the select's keyboard focus and its error line. These restore both, matching the
+   other fields; they need !important only to get past that lock. */
+html body.ll-contact-page .contact-card .contact-form__select-trigger[data-invalid="true"] {
+  border-bottom-color: var(--ll-state-error-on-dark) !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__select-trigger:focus-visible {
+  border-bottom-color: var(--ll-text-on-dark) !important;
+  box-shadow: 0 1px 0 0 var(--ll-text-on-dark) !important;
+}
+
+html body.ll-contact-page .contact-card .contact-form__select-trigger[data-invalid="true"]:focus-visible {
+  border-bottom-color: var(--ll-state-error-on-dark) !important;
+  box-shadow: 0 1px 0 0 var(--ll-state-error-on-dark) !important;
+}
+
 html body.ll-contact-page .contact-card .contact-form__select-option,
 html body.ll-contact-page .contact-card .contact-form__select-option > span {
   background: transparent !important;

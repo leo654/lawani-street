@@ -74,9 +74,10 @@ html:root:root::before {
   --ll-type-h4: clamp(1.25rem, 1.8vw, 1.5rem);
   --ll-type-body: clamp(1rem, 0.15vw + 0.95rem, 1.125rem);
   --ll-type-body-small: 0.875rem;
-  /* Small-text scale: the fixed sizes used for labels, metadata and UI text. */
-  --ll-text-8: 8px;
-  --ll-text-9: 9px;
+  /* Small-text scale: the fixed sizes used for labels, metadata and UI text. Nothing renders below 10px, so the
+     two smallest steps resolve to 10px (their names are kept so older rules need no edit). */
+  --ll-text-8: 10px;
+  --ll-text-9: 10px;
   --ll-text-10: 10px;
   --ll-text-11: 11px;
   --ll-text-12: 12px;
@@ -89,6 +90,8 @@ html:root:root::before {
   --ll-type-project-title: clamp(1.75rem, 2.125vw, 2.125rem);
   --ll-type-compact-metadata: 0.75rem;
   --ll-text-measure: 600px; /* default maximum width of body copy */
+  /* Running copy uses full justification across the site; last lines stay at the text start. */
+  --ll-copy-align: justify;
   --ll-leading-display: 0.98;
   --ll-leading-h1: 1.04;
   --ll-leading-h2: 1.1;
@@ -102,6 +105,54 @@ html:root:root::before {
   --ll-ls-tight: -0.035em;
   --ll-ls-normal: 0;
   --ll-ls-wide: 0.08em;
+
+  /* Type scale: nine named steps. Every new or touched rule takes its size from these; the older --ll-text-* and
+     --ll-type-* tokens map onto the same values. 10px is the floor, for short labels, counters, tabs and legal
+     links; running text (sentences someone reads) is 12px or more on every screen. */
+  --ll-size-micro: 10px;
+  --ll-size-label: 12px;
+  --ll-size-small: 14px;
+  --ll-size-body: 16px;
+  --ll-size-lead: 20px;
+  --ll-size-title: 30px;
+  --ll-size-heading: var(--ll-type-h2); /* 32–60px */
+  --ll-size-display: var(--ll-type-h1); /* 48–96px */
+  --ll-size-mega: clamp(5.5rem, 10.6vw, 9.6rem); /* 88–153px: footer and 404 call-outs */
+
+  /* Surfaces and the text that sits on them. "Muted" is the lowest opacity that still reads in Gridlite's sparse
+     dot glyphs (0.74 on dark, 0.72 on light); a colour ratio alone overstates how legible dot type is. */
+  --ll-surface-dark: var(--ll-brand-black);
+  --ll-surface-ink: var(--ll-brand-charcoal);
+  --ll-surface-light: var(--ll-brand-cream);
+  --ll-surface-paper: var(--ll-paper);
+  --ll-text-on-dark: var(--ll-brand-cream);
+  --ll-text-on-dark-muted: rgba(var(--ll-brand-cream-rgb), 0.74);
+  --ll-text-on-light: var(--ll-brand-charcoal);
+  --ll-text-on-light-muted: rgba(var(--ll-brand-charcoal-rgb), 0.72);
+  --ll-text-on-orange: var(--ll-brand-black); /* 6.0:1 on the brand orange; cream there is only 3:1 */
+  --ll-line-on-dark: rgba(var(--ll-brand-cream-rgb), 0.2);
+  --ll-line-on-light: rgba(var(--ll-brand-charcoal-rgb), 0.18);
+
+  /* States (form validation, notices). Each has a value for dark and for light surfaces, all at 4.5:1 or more. */
+  --ll-state-error-on-dark: #ff745e;
+  --ll-state-error-on-light: #c5412b;
+  --ll-state-success-on-dark: #7fcf95;
+  --ll-state-success-on-light: #2f7d4a;
+  --ll-state-warning-on-dark: #f2c94c;
+  --ll-state-warning-on-light: #8a5a00;
+  --ll-state-info-on-dark: #9ec5ff;
+  --ll-state-info-on-light: #2a5db0;
+
+  /* Interaction */
+  --ll-focus-ring-width: 2px;
+  --ll-focus-ring-colour: var(--ll-brand-orange);
+  --ll-focus-ring-offset: 3px;
+  --ll-target-min: 24px; /* WCAG 2.2 target size: every link and control */
+  --ll-target-touch: 44px; /* primary actions on touch screens */
+
+  /* Breakpoints (media queries cannot read custom properties, so these are the agreed values to write):
+     phone ≤ 560px, small tablet ≤ 820px, tablet ≤ 1100px, desktop above. Older rules use other values;
+     leave those unless the component is being reworked. */
 
   /* Stacking layers, back to front. Values match what the site already used, so swapping a raw number for its
      token changes nothing. Local stacking inside a component (1, 2, 3 …) stays as plain numbers. */

@@ -19,6 +19,7 @@ export default async function GlobalNotFound() {
     <SiteDocument
       lightTheme={false}
       noJsClass={false}
+      skipLink={false}
       bodyId="top"
       head={<base href={`${BASE_PATH}/`} />}
     >

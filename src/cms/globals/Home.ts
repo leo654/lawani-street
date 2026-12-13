@@ -98,7 +98,7 @@ export const Home: GlobalConfig = {
               hasMany: true,
               admin: {
                 isSortable: true,
-                description: "Controls the expanding project list on the homepage (/). Choose projects to show only those projects, in this order. Leave empty to include all projects. Drafts appear only in the local preview.",
+                description: "Controls the expanding Featured Work list on the homepage (/). Choose projects to show only those projects, in this order. Leave empty to include all projects. To edit row pictures, open a project under Content > Projects and use its Featured Work tab. Drafts appear only in the local preview.",
               },
             },
             {
@@ -182,21 +182,6 @@ export const Home: GlobalConfig = {
             video("avatar", "Avatar video", [{ name: "label", type: "text" }]),
             video("swatch", "Colour swatch video"),
             video("portrait", "Portrait video", [{ name: "label", type: "text" }]),
-            {
-              name: "cup",
-              type: "group",
-              label: "3D cup",
-              fields: [
-                {
-                  type: "row",
-                  fields: [
-                    { name: "sleeveTop", type: "text", required: true },
-                    { name: "sleeveBottom", type: "text", required: true },
-                  ],
-                },
-                { name: "label", type: "text", required: true, admin: { description: "Description for screen readers." } },
-              ],
-            },
             { name: "heading", type: "text", required: true },
             lines("text", "Text", "An empty line starts a new paragraph."),
             { name: "resumeLabel", type: "text", required: true },

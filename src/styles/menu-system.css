@@ -4,7 +4,9 @@ html[data-theme] {
   --ll-menu-width: 438px;
   --ll-menu-height: 50px;
   --ll-menu-gutter: 14px;
-  --ll-menu-surface: rgba(0, 0, 0, 0.6);
+  /* Dense enough to read as the same black object on cream pages and over the home film (at 0.6 it turned a dusty
+     grey on cream). */
+  --ll-menu-surface: rgba(var(--ll-brand-black-rgb), 0.84);
   --ll-menu-ink: var(--ll-brand-cream);
   --ll-menu-line: rgba(var(--ll-brand-cream-rgb), 0.06);
   --ll-menu-hover: rgba(var(--ll-brand-cream-rgb), 0.08);
@@ -36,8 +38,13 @@ html body .ll-floating-header .ll-nav-dock {
   box-shadow: none !important;
   transform: none;
   translate: none;
-  -webkit-backdrop-filter: blur(4px) !important;
-  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* The side docks ("Meet the designer" / "Get in touch") share the nav dock's surface. */
+html body .ll-floating-header .ll-contact-dock__primary.ll-button {
+  --ll-glass-control-surface: var(--ll-menu-surface);
 }
 
 html body .ll-floating-header .ll-nav-dock > :is(.ll-nav-dock__brand, .ll-nav-toggle) {

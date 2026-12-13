@@ -156,8 +156,11 @@ html[data-theme] body.home-index .ll-manifesto {
 }
 
 :where(body).home-index .ll-manifesto__portrait {
+  /* Fill the right column exactly. Without a width, the 0.9 ratio applied to the stretched height made the
+     film wider than its column, so it ran 55px past the page edge at 1440px and lost the right margin. */
+  width: 100%;
   overflow: hidden;
-  aspect-ratio: 0.84;
+  aspect-ratio: 0.9;
   background: var(--ll-theme-surface);
 }
 
@@ -192,14 +195,13 @@ html[data-theme] body.home-index .ll-manifesto {
   color: var(--ll-theme-muted);
 }
 
-/* The about copy runs the full width of the portrait above it (not the 600px reading cap)
-   and is justified; the last line of each paragraph stays left-aligned. */
+/* The about copy runs the full width of the portrait above it (not the 600px reading cap).
+   It is set ragged-right: justified lines open uneven gaps in a monospaced pixel face. */
 body.home-index .ll-manifesto__copy > p {
   max-width: none;
   margin: 0 0 var(--space-4);
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+  text-align: var(--ll-copy-align);
+  text-wrap: pretty;
 }
 
 :where(body).home-index .ll-manifesto__copy .ll-action-link {
@@ -291,7 +293,8 @@ html[data-theme] body.home-index .ll-manifesto .ll-action-link.ll-button:is(:hov
 
   body.home-index .ll-manifesto__copy > p {
     margin-bottom: var(--space-3);
-    text-align: justify;
+    text-align: var(--ll-copy-align);
+    text-wrap: pretty;
   }
 
   .ll-client-strip__logos {

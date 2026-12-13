@@ -20,7 +20,7 @@ export default async function WorkPage() {
       <SiteHeader note={settings.headerNotes.work} contact="booking" />
       <MobileMenu current="work" />
       <MenuReel />
-      <main id="work-main" data-page="work-index">
+      <main id="main-content" data-page="work-index">
         <WorkIndex />
         <ProjectFooter utilityId="work-footer-navigation" />
       </main>

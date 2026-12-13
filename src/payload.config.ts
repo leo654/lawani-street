@@ -27,9 +27,24 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: dirname },
-    meta: { titleSuffix: " · Lawani St editor" },
-    // "Publish site" in the top bar: commits the content and pushes it to GitHub (cms/publish).
-    components: { actions: ["/cms/publish/PublishSite#PublishSite"] },
+    meta: {
+      titleSuffix: " · Lawani St editor",
+      icons: [{ rel: "icon", type: "image/png", url: "/assets/site/shared/images/favicon-32x32-W3W6bYt6.png" }],
+    },
+    // Payload's plain avatar icon instead of Gravatar, so the editor makes no request to an outside service.
+    avatar: "default",
+    components: {
+      // "Publish site" in the top bar: commits the content and pushes it to GitHub (cms/publish).
+      actions: ["/cms/publish/PublishSite#PublishSite"],
+      // The Lawani St mark in place of Payload's (cms/admin/Brand).
+      graphics: { Logo: "/cms/admin/Brand#Logo", Icon: "/cms/admin/Brand#Icon" },
+    },
+    // Dashboard cards with a line saying what each holds (cms/admin/DashboardCards). If you ever rearranged the
+    // dashboard, its "Reset layout" option brings these cards back.
+    dashboard: {
+      widgets: [{ slug: "site-sections", label: "Site sections", Component: "/cms/admin/DashboardCards#DashboardCards", minWidth: "full" }],
+      defaultLayout: [{ widgetSlug: "site-sections", width: "full" }],
+    },
     // Side-by-side preview while editing. The local site shows your latest saved changes.
     livePreview: {
       breakpoints: [

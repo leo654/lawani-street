@@ -22,7 +22,9 @@
    -------------------------------------------------------------------------- */
 html body.ll-deck-page.ll-pitch-page .ll-deck {
   --ds-ink: currentColor;
-  --ds-muted: color-mix(in srgb, currentColor 58%, transparent);
+  /* 72% (was 58%): secondary text on the cream chapters measured 3.9:1; 72% gives about 6:1, the same muted
+     level as the rest of the site. */
+  --ds-muted: color-mix(in srgb, currentColor 72%, transparent);
   --ds-faint: color-mix(in srgb, currentColor 40%, transparent);
   --ds-rule: color-mix(in srgb, currentColor 16%, transparent);
   --ds-tile: color-mix(in srgb, currentColor 5%, transparent);
@@ -343,7 +345,6 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__copy > * {
     max-width: 34ch;
     margin: 0 !important;
-    text-align: left !important;
   }
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__copy .ll-deck-kicker {
@@ -938,7 +939,8 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__format button {
   padding: 0 10px !important;
   border: 0 !important;
   background: transparent !important;
-  color: var(--ds-muted) !important;
+  /* Muted against the ink itself: inheriting the muted wrapper colour made the unselected "12H" 2:1. */
+  color: color-mix(in srgb, var(--deck-ink, #20221f) 72%, transparent) !important;
   font-size: var(--ds-label) !important;
   letter-spacing: var(--ds-label-track) !important;
 }
@@ -1369,8 +1371,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
   }
 }
 
-/* Copy is justified across the deck, as on the rest of the site: each
-   paragraph an even block, last line flush left. */
+/* Deck copy follows the site's copy alignment (--ll-copy-align), last line flush left. */
 html body.ll-deck-page.ll-pitch-page :is(
   #resume .ll-deck-cv__intro p,
   #what-i-do .ll-service-product__description,
@@ -1380,25 +1381,27 @@ html body.ll-deck-page.ll-pitch-page :is(
   #lets-talk .ll-talk__lead,
   #cookie-consent .cookie-consent__text
 ) {
-  text-align: justify !important;
+  text-align: var(--ll-copy-align) !important;
+  text-wrap: pretty;
   text-align-last: left !important;
 }
 
-/* Opening résumé slide: warm brand-orange field with light type throughout. */
+/* Opening résumé slide: warm brand-orange field with black type throughout. Cream on this orange is only 3:1
+   (2.25:1 for the muted lines), too faint for small text; black is 6:1 and muted black 5:1. */
 html body.ll-deck-page.ll-pitch-page #resume {
   --deck-paper: var(--ll-brand-orange);
-  --deck-ink: var(--ll-brand-cream);
+  --deck-ink: var(--ll-text-on-orange);
   background-color: var(--ll-brand-orange) !important;
-  color: var(--ll-brand-cream);
+  color: var(--ll-text-on-orange);
 }
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
-  --cv-ink: var(--ll-brand-cream);
-  --cv-muted: rgba(var(--ll-brand-cream-rgb), 0.76);
-  --cv-rule: rgba(var(--ll-brand-cream-rgb), 0.3);
-  color: var(--ll-brand-cream);
+  --cv-ink: var(--ll-text-on-orange);
+  --cv-muted: rgba(var(--ll-brand-black-rgb), 0.78);
+  --cv-rule: rgba(var(--ll-brand-black-rgb), 0.28);
+  color: var(--ll-text-on-orange);
 }
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio {
-  color: var(--ll-brand-cream);
+  color: var(--ll-text-on-orange);
 }

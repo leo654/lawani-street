@@ -438,12 +438,27 @@ html body.ll-contact-page .contact-form__select-trigger[aria-expanded="true"] {
   border-bottom-color: rgba(var(--ll-brand-cream-rgb), 0.82);
 }
 
+/* Keyboard focus on a field: a solid 2px cream underline (the border plus a 1px shadow below it, so the field does
+   not move). A 1px line brightening was too faint to find. Invalid fields keep their error colour. */
+html body.ll-contact-page .contact-form__field :is(input, select, textarea):focus-visible,
+html body.ll-contact-page .contact-form__select-trigger:focus-visible {
+  border-bottom-color: var(--ll-text-on-dark);
+  outline: 0;
+  box-shadow: 0 1px 0 0 var(--ll-text-on-dark);
+}
+
+html body.ll-contact-page .contact-form__field :is(input, select, textarea)[aria-invalid="true"]:focus-visible,
+html body.ll-contact-page .contact-form__select-trigger[data-invalid="true"]:focus-visible {
+  border-bottom-color: var(--ll-state-error-on-dark);
+  box-shadow: 0 1px 0 0 var(--ll-state-error-on-dark);
+}
+
 html body.ll-contact-page .contact-form__select-trigger [data-empty="true"] {
   color: rgba(var(--ll-brand-cream-rgb), 0.56);
 }
 
 html body.ll-contact-page .contact-form__select-trigger[data-invalid="true"] {
-  border-bottom-color: #c5412b;
+  border-bottom-color: var(--ll-state-error-on-dark); /* matches the other fields on the dark card */
 }
 
 html body.ll-contact-page .contact-form__select-trigger svg {
@@ -528,7 +543,7 @@ html body.ll-contact-page .contact-form__field textarea {
 }
 
 html body.ll-contact-page .contact-form__field :is(input, select, textarea)[aria-invalid="true"] {
-  border-bottom-color: #ff745e;
+  border-bottom-color: var(--ll-state-error-on-dark);
 }
 
 html body.ll-contact-page .contact-form__honeypot {

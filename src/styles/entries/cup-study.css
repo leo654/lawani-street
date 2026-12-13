@@ -1,0 +1,9 @@
+/* Cup study (/cup-study). The page itself is styled by CupLab.module.css; this entry only brings the shared page
+   furniture every route mounts (the résumé overlay, the cookie notice, focus and skip-link styles), which otherwise
+   rendered unstyled under the study. */
+@import "./marks/cup-study.css";
+@import "../design-tokens.css";
+@import "../design-tokens-standard.css";
+@import "../pitchdeck-overlay.css";
+@import "../cookie-consent.css";
+@import "../design-system-polish.css";

@@ -444,7 +444,6 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   font-size: var(--ll-text-12) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
-  text-transform: none !important;
 }
 :where(body).ll-site-footer-page .ll-footer__marquee {
   width: 100%;
@@ -476,7 +475,6 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   letter-spacing: 0 !important;
   line-height: 1.5;
   text-decoration: none;
-  text-transform: none !important;
 }
 :where(body).ll-site-footer-page .ll-footer__utility nav[aria-label="Social media"] {
   gap: 12px;
@@ -944,7 +942,6 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   font-size: var(--ll-text-12) !important;
   letter-spacing: 0 !important;
   line-height: 1.1;
-  text-transform: none !important;
   transition: color var(--motion-control) var(--motion-ease-out), background-color var(--motion-control) var(--motion-ease-out), border-color var(--motion-control) var(--motion-ease-out);
 }
 :where(body).ll-site-footer-page .ll-footer__utility nav.ll-footer__social-links a:is(:hover, :focus-visible) {
