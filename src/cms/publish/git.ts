@@ -28,13 +28,22 @@ async function git(root: string, args: string[]) {
   return stdout.trim();
 }
 
-/** The first useful line of a git error, without the noise. */
+function errorOutput(error: unknown): string {
+  const result = error as { stderr?: string; stdout?: string };
+  return [result.stderr, result.stdout, (error as Error).message]
+    .filter((part): part is string => Boolean(part))
+    .join("\n");
+}
+
+/** Prefer Git's actual rejection over its preceding `To github.com:…` line. */
 function reason(error: unknown): string {
-  const output = String((error as { stderr?: string }).stderr || (error as Error).message || error);
-  const line = output
+  const lines = errorOutput(error)
     .split("\n")
     .map((text) => text.replace(/^(?:fatal|error|hint):\s*/, "").trim())
-    .find(Boolean);
+    .filter(Boolean);
+  const line =
+    lines.find((text) => /\[(?:rejected|remote rejected)\]|non-fast-forward|fetch first|failed to push some refs|permission denied|authentication failed|could not read from remote/i.test(text)) ??
+    lines.find((text) => !/^To\s+\S+$/i.test(text));
   return line || "git did not say why.";
 }
 
@@ -99,6 +108,14 @@ export async function publishContent(root: string, now = new Date()): Promise<Pu
   try {
     await git(root, ["push"]);
   } catch (error) {
+    const output = errorOutput(error);
+    if (/\[(?:rejected|remote rejected)\]|non-fast-forward|fetch first|failed to push some refs/i.test(output)) {
+      return {
+        ok: false,
+        commit,
+        message: `Saved locally${commit ? ` (${commit})` : ""}, but this copy is behind GitHub: ${reason(error)} Sync the branch with GitHub Desktop, then retry Publish site.`,
+      };
+    }
     return {
       ok: false,
       commit,
