@@ -22,7 +22,7 @@ export default async function SiteHeader({ note, contact, sound = false, staticN
   const [settings, branding] = await Promise.all([getSettings(), getBranding()]);
   const dock = contact ? contactLink(contact, settings.bookingUrl) : undefined;
   return (
-    <header className="ll-floating-header" data-ll-header="">
+    <header className={`ll-floating-header${sound && contact === "deck" ? " ll-floating-header--home" : ""}`} data-ll-header="">
       <div className="ll-nav-dock">
         <a className="ll-nav-dock__brand ll-button ll-button--square" href="./" aria-label="Lawani St home">
           {branding.logo ? <img src={mediaUrl(branding.logo)} alt="" width={48} height={48} /> : <span aria-hidden="true">L</span>}
