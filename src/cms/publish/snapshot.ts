@@ -60,3 +60,43 @@ export function writeSnapshot(contentDir: string): boolean {
   renameSync(temporary, published);
   return true;
 }
+
+const columnsOf = (db: DatabaseSync, schema: string, table: string) =>
+  (db.prepare(`PRAGMA ${schema}.table_info(${quote(table)})`).all() as Array<{ name: string }>).map((row) => row.name);
+
+/**
+ * The other way round: copies the snapshot's content into the editor's working database, for when
+ * GitHub had newer content than this editor (published from another copy). Logins, sessions and
+ * editor preferences stay as they are. All or nothing: on any error the editor is left untouched.
+ */
+export function loadSnapshot(contentDir: string): void {
+  const { working, published } = databaseFiles(contentDir);
+  const db = new DatabaseSync(working);
+  try {
+    db.exec("PRAGMA busy_timeout = 10000");
+    db.exec("PRAGMA foreign_keys = OFF");
+    db.exec(`ATTACH DATABASE '${published.replace(/'/g, "''")}' AS snapshot`);
+    const names = (schema: string) =>
+      (db.prepare(`SELECT name FROM ${schema}.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`).all() as Array<{ name: string }>)
+        .map((row) => row.name)
+        .filter((name) => !PRIVATE_TABLES.includes(name) && name !== "payload_migrations");
+    const local = new Set(names("main"));
+    const tables = names("snapshot").filter((name) => local.has(name));
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      for (const table of tables) {
+        const mine = new Set(columnsOf(db, "main", table));
+        const shared = columnsOf(db, "snapshot", table).filter((column) => mine.has(column)).map(quote).join(", ");
+        db.exec(`DELETE FROM main.${quote(table)}`);
+        if (shared) db.exec(`INSERT INTO main.${quote(table)} (${shared}) SELECT ${shared} FROM snapshot.${quote(table)}`);
+      }
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+    db.exec("DETACH DATABASE snapshot");
+  } finally {
+    db.close();
+  }
+}

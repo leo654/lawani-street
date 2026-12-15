@@ -47,13 +47,14 @@ export function PublishSite() {
   };
 
   const waiting = status?.linked ? status.changes + status.ahead : 0;
+  const incoming = status?.linked && status.behind ? ` GitHub has ${status.behind} newer change${status.behind === 1 ? "" : "s"}; publishing brings them in first.` : "";
   const title = !status
     ? "Send your published content to the live site"
     : !status.linked
       ? status.message
       : waiting
-        ? `Unpublished changes on "${status.branch}". Publishing sends them to GitHub, which rebuilds the live site.`
-        : "The live site has your latest content.";
+        ? `Unpublished changes on "${status.branch}". Publishing sends them straight to GitHub, which rebuilds the live site.${incoming}`
+        : `The live site has your latest content.${incoming}`;
 
   return (
     <div style={{ display: "flex", alignItems: "center" }}>
