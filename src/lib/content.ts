@@ -148,6 +148,77 @@ export const getHomepageWorkProjects = cache(async () => {
   return (limit > 0 ? selected.slice(0, limit) : selected).map(toView);
 });
 
+export type ReelSlide = {
+  slug: string;
+  title: string;
+  year: string;
+  fields: string[];
+  tag: string;
+  statement: string;
+  /** The full-screen picture, and the still under a video. */
+  image: Img | null;
+  video: { src: string; type: string } | null;
+  card: Img | null;
+};
+
+export type CaseReelView = {
+  sectionNote: string;
+  label: string;
+  hint: string;
+  buttonLabel: string;
+  cardLabel: string;
+  slides: ReelSlide[];
+};
+
+const filled = (value: string | null | undefined) => (value && value.trim() ? value.trim() : "");
+const picture = (doc: Media | number | null | undefined): Img | null => (doc && typeof doc === "object" && doc.filename ? img(doc) : null);
+
+/**
+ * The "Selected work" reel under About (Home editor, Selected work tab). Its cases are the ones chosen
+ * there, or the Homepage work projects when none are; any field left empty uses the project's own.
+ */
+export const getCaseReel = cache(async (): Promise<CaseReelView> => {
+  const [home, projects, homepage] = await Promise.all([getHome(), getProjects(), getHomepageWorkProjects()]);
+  const reel = home.reel ?? {};
+  const bySlug = new Map(projects.map((project) => [project.slug, project]));
+  const docs = await getProjectDocs();
+  const slugById = new Map(docs.map((doc) => [String(doc.id), doc.slug]));
+
+  const chosen = (reel.slides ?? [])
+    .map((slide) => {
+      const id = typeof slide.project === "object" ? slide.project?.id : slide.project;
+      const project = bySlug.get(slugById.get(String(id)) ?? "");
+      return project ? { project, slide } : null;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+  const entries = chosen.length ? chosen : homepage.map((project) => ({ project, slide: null }));
+
+  const slides = entries.map(({ project, slide }): ReelSlide => {
+    const openingImage = project.opening.kind === "image" && project.opening.image.src ? project.opening.image : null;
+    const video = slide?.video && typeof slide.video === "object" && slide.video.filename ? slide.video : null;
+    return {
+      slug: project.slug,
+      title: project.title,
+      year: project.date.slice(0, 4),
+      fields: project.fields,
+      tag: filled(slide?.tag) || project.fields[0] || project.disciplines[0] || "",
+      statement: filled(slide?.statement) || project.summary,
+      image: picture(slide?.image) ?? (project.panel.src ? project.panel : openingImage),
+      video: video ? { src: mediaUrl(video), type: video.mimeType ?? "video/mp4" } : null,
+      card: picture(slide?.cardImage) ?? (project.mark.src ? project.mark : openingImage ?? (project.panel.src ? project.panel : null)),
+    };
+  });
+
+  return {
+    sectionNote: filled(reel.sectionNote) || "Selected work",
+    label: filled(reel.label) || "[ Selected work ]",
+    hint: filled(reel.hint) || "Scroll to explore",
+    buttonLabel: filled(reel.buttonLabel) || "View case study",
+    cardLabel: filled(reel.cardLabel) || "Case study",
+    slides,
+  };
+});
+
 /** One project with its case number and the project that follows it. */
 export async function getProject(slug: string) {
   const projects = await getProjects();

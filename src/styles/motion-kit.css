@@ -84,7 +84,7 @@ html.mk-preloading body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -104,7 +104,7 @@ html.mk-preloading body {
 }
 
 .mk-preloader__counter {
-  font-size: clamp(88px, 17vw, 260px);
+  font-size: calc(clamp(88px, 17vw, 260px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 0.82;
@@ -505,7 +505,7 @@ html body .mk-cursor.is-loading .mk-cursor__ball:not(#global-square-corners) {
 .mk-cursor__text {
   position: relative;
   font-family: var(--ll-sans, "Gridlite", sans-serif);
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 600;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -524,7 +524,7 @@ html body .mk-cursor.is-loading .mk-cursor__ball:not(#global-square-corners) {
 .mk-cursor.is-drag .mk-cursor__text::after {
   position: absolute;
   top: 50%;
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   translate: 0 -50%;
 }
 
@@ -563,7 +563,7 @@ html.ll-page-leaving .lwa-hover-preview {
   background: var(--mk-ink);
   color: var(--mk-paper);
   font-family: var(--ll-sans, "Gridlite", sans-serif);
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transform: translate(-50%, 160%);

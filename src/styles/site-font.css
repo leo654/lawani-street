@@ -77,7 +77,7 @@ html body :is(
 }
 
 html body {
-  font-size: var(--ll-type-body);
+  font-size: calc(var(--ll-type-body) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-body);
 /*   font-weight: 700; */
 }
@@ -94,37 +94,37 @@ html body :is(h1, h2, h3, h4, h5, h6) {
 }
 
 html body:not(:where(body).ll-deck-page) h1 {
-  font-size: var(--ll-type-h1) !important;
+  font-size: calc(var(--ll-type-h1) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: var(--ll-leading-h1);
   letter-spacing: var(--ll-ls-tight);
 }
 
 html body:not(:where(body).ll-deck-page) h2 {
-  font-size: var(--ll-type-h2) !important;
+  font-size: calc(var(--ll-type-h2) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: var(--ll-leading-h2);
   letter-spacing: var(--ll-ls-tight);
 }
 
 html body:not(:where(body).ll-deck-page) h3 {
-  font-size: var(--ll-type-h3) !important;
+  font-size: calc(var(--ll-type-h3) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: var(--ll-leading-h3);
   letter-spacing: -0.02em;
 }
 
 html body:not(:where(body).ll-deck-page) h4 {
-  font-size: var(--ll-type-h4) !important;
+  font-size: calc(var(--ll-type-h4) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: var(--ll-leading-h4);
   letter-spacing: -0.01em;
 }
 
 html body:not(:where(body).ll-deck-page) :is(h5, h6) {
-  font-size: var(--ll-type-body) !important;
+  font-size: calc(var(--ll-type-body) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: var(--ll-leading-h4);
   letter-spacing: 0;
 }
 
 html body.case-study h1.cs-title {
-  font-size: var(--ll-type-project-title) !important;
+  font-size: calc(var(--ll-type-project-title) + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 html body :is(p, li, dd, dt, blockquote, figcaption) {
@@ -132,13 +132,13 @@ html body :is(p, li, dd, dt, blockquote, figcaption) {
 }
 
 html body :is(.ll-label, [class*="__eyebrow"], [class*="__meta"], [class*="__kicker"]) {
-  font-size: var(--ll-type-compact-metadata);
+  font-size: calc(var(--ll-type-compact-metadata) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-label);
   letter-spacing: var(--ll-ls-wide);
 }
 
 html body :is(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], .ll-button) {
-  font-size: var(--ll-type-button);
+  font-size: calc(var(--ll-type-button) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-button);
 }
 
@@ -147,7 +147,7 @@ html body :is(button, input[type="button"], input[type="submit"], input[type="re
   place-items: center;
   overflow: visible;
   font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0;
   line-height: 1;
   text-align: center;
@@ -177,5 +177,5 @@ html body :is(button, input[type="button"], input[type="submit"], input[type="re
 }
 
 .ll-arrow-glyph--chevron-down .ll-arrow-glyph__character {
-  font-size: 0.85em;
+  font-size: calc(0.85em + var(--ll-global-text-size-adjustment, 0px));
 }

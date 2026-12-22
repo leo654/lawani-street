@@ -17,7 +17,7 @@ export default async function ContactPage() {
       <BodyClass name="ll-contact-page" />
       <PageStylesheet entry="contact" />
       <div className="contact-background" aria-hidden="true" />
-      <SiteHeader note={settings.headerNotes.contact} />
+      <SiteHeader note={settings.headerNotes.contact} contactPage />
       <MobileMenu current="contact" />
       <MenuReel label="Meet Leonard Lawani" />
       <main id="main-content" className="contact-main" data-page="ll-contact-page">

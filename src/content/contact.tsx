@@ -21,6 +21,7 @@ export default async function ContactContent() {
           encType="text/plain"
           data-project-form=""
           data-submit-mode="email"
+          data-recipient={settings.email}
         >
           <noscript
             dangerouslySetInnerHTML={{

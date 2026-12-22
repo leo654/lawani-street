@@ -180,7 +180,7 @@ html[data-theme] body.home-index .ll-manifesto {
   max-width: 12ch;
   margin: 0;
   font-family: var(--ll-sans);
-  font-size: var(--ll-type-h1);
+  font-size: calc(var(--ll-type-h1) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: var(--ll-ls-tight);
   line-height: var(--ll-leading-h1);

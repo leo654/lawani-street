@@ -1,38 +1,24 @@
 /**
- * Interface sounds: a small, opt-in layer. Nothing is preloaded and no AudioContext exists until
- * someone turns sound on and interacts with the page, so it is quiet by default and stays within
- * autoplay rules. The choice is remembered in this browser and shared between open tabs.
+ * Interface sound: one short, quiet click on every click, on desktop screens (992px and wider).
+ * On by default; a visitor who turns it off stays off (remembered in this browser, shared between
+ * open tabs). Nothing is preloaded: the click is synthesised, and no AudioContext exists until the
+ * first click, so it stays within browsers' autoplay rules.
  */
 import { storage } from "./storage";
 
 const STORAGE_KEY = "ll-sound-effects";
 
-type Voice = { frequency: number; offset?: number; duration: number; volume: number; type?: OscillatorType; bend?: number };
-export type SoundName = "activate" | "navigate" | "toggleOn" | "toggleOff";
+/** Sound plays at this width and up, where the header shows the sound control. */
+export const SOUND_MEDIA = "(min-width: 992px)";
 
-const LIBRARY: Record<SoundName, Voice[]> = {
-  activate: [
-    { frequency: 520, duration: 0.045, volume: 0.09, type: "triangle", bend: 0.84 },
-    { frequency: 780, offset: 0.018, duration: 0.05, volume: 0.045, type: "sine", bend: 0.92 },
-  ],
-  navigate: [
-    { frequency: 440, duration: 0.045, volume: 0.075, type: "sine", bend: 1.18 },
-    { frequency: 660, offset: 0.022, duration: 0.055, volume: 0.045, type: "sine", bend: 1.04 },
-  ],
-  toggleOn: [
-    { frequency: 420, duration: 0.06, volume: 0.09, type: "sine", bend: 1.28 },
-    { frequency: 640, offset: 0.035, duration: 0.075, volume: 0.055, type: "triangle", bend: 1.08 },
-  ],
-  toggleOff: [
-    { frequency: 620, duration: 0.055, volume: 0.075, type: "sine", bend: 0.82 },
-    { frequency: 430, offset: 0.03, duration: 0.065, volume: 0.045, type: "triangle", bend: 0.9 },
-  ],
-};
+/** Overall level: quiet, under the page rather than on top of it (peaks near -20 dBFS). */
+const LEVEL = 0.8;
 
-let enabled = false;
+let enabled = true;
 let loaded = false;
 let context: AudioContext | null = null;
 let master: GainNode | null = null;
+let noise: AudioBuffer | null = null;
 const listeners = new Set<() => void>();
 
 function audio(): AudioContext | null {
@@ -40,55 +26,100 @@ function audio(): AudioContext | null {
   const Constructor = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Constructor) return null;
   try {
-    context = new Constructor();
+    context = new Constructor({ latencyHint: "interactive" });
     master = context.createGain();
+    master.gain.value = LEVEL;
     const compressor = context.createDynamicsCompressor();
-    master.gain.value = 0.18;
-    compressor.threshold.value = -18;
-    compressor.knee.value = 10;
-    compressor.ratio.value = 8;
-    compressor.attack.value = 0.003;
-    compressor.release.value = 0.15;
+    compressor.threshold.value = -14;
+    compressor.knee.value = 6;
+    compressor.ratio.value = 6;
+    compressor.attack.value = 0.001;
+    compressor.release.value = 0.08;
     master.connect(compressor);
     compressor.connect(context.destination);
+    // 40ms of white noise, made once: the body of every click
+    noise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.04), context.sampleRate);
+    const data = noise.getChannelData(0);
+    for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
   } catch {
     context = null;
     master = null;
+    noise = null;
   }
   return context;
 }
 
-function voice(ctx: AudioContext, output: GainNode, { frequency, offset = 0, duration, volume, type = "sine", bend = 1 }: Voice) {
-  const start = ctx.currentTime + offset;
-  const end = start + duration;
-  const oscillator = ctx.createOscillator();
+/** A gain that rises in `attack` seconds to `peak` and falls away over `decay`. */
+function envelope(ctx: AudioContext, start: number, peak: number, attack: number, decay: number): GainNode {
   const gain = ctx.createGain();
-  oscillator.type = type;
-  oscillator.frequency.setValueAtTime(frequency, start);
-  oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, frequency * bend), end);
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + Math.min(0.008, duration * 0.25));
-  gain.gain.exponentialRampToValueAtTime(0.0001, end);
-  oscillator.connect(gain);
-  gain.connect(output);
-  oscillator.start(start);
-  oscillator.stop(end + 0.01);
+  gain.gain.exponentialRampToValueAtTime(peak, start + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + attack + decay);
+  return gain;
 }
 
-export function playSound(name: SoundName = "activate"): boolean {
-  if (!enabled || document.hidden) return false;
+/**
+ * The click: a bright, very short snap of band-passed noise (the contact), a small pitched tick
+ * under it that drops as it fades (the body), and a soft low knock for weight. About 40ms in all.
+ */
+function click(ctx: AudioContext, output: GainNode, scale: number) {
+  const now = ctx.currentTime + 0.002;
+
+  if (noise) {
+    const snap = ctx.createBufferSource();
+    snap.buffer = noise;
+    snap.playbackRate.value = 0.94 + Math.random() * 0.12; // never quite the same twice
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 3400;
+    band.Q.value = 0.9;
+    const air = ctx.createBiquadFilter();
+    air.type = "highpass";
+    air.frequency.value = 900;
+    const gain = envelope(ctx, now, 0.9 * scale, 0.0008, 0.018);
+    snap.connect(band).connect(air).connect(gain).connect(output);
+    snap.start(now);
+    snap.stop(now + 0.04);
+  }
+
+  const tick = ctx.createOscillator();
+  tick.type = "triangle";
+  tick.frequency.setValueAtTime(1850, now);
+  tick.frequency.exponentialRampToValueAtTime(1150, now + 0.03);
+  const tickGain = envelope(ctx, now, 0.22 * scale, 0.001, 0.028);
+  tick.connect(tickGain).connect(output);
+  tick.start(now);
+  tick.stop(now + 0.04);
+
+  const knock = ctx.createOscillator();
+  knock.type = "sine";
+  knock.frequency.setValueAtTime(190, now);
+  knock.frequency.exponentialRampToValueAtTime(120, now + 0.025);
+  const knockGain = envelope(ctx, now, 0.18 * scale, 0.002, 0.022);
+  knock.connect(knockGain).connect(output);
+  knock.start(now);
+  knock.stop(now + 0.035);
+}
+
+/** Whether a click would be heard here: sound on, and a desktop-width screen. */
+export function soundAvailable(): boolean {
+  return soundEnabled() && window.matchMedia(SOUND_MEDIA).matches;
+}
+
+export function playSound(): boolean {
+  if (!soundAvailable() || document.hidden) return false;
   const ctx = audio();
   if (!ctx || !master) return false;
   if (ctx.state === "suspended") ctx.resume().catch(() => {});
   const scale = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.72 : 1;
-  LIBRARY[name].forEach((part) => voice(ctx, master!, { ...part, duration: part.duration * scale, volume: part.volume * scale }));
+  click(ctx, master, scale);
   return true;
 }
 
 function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
-  enabled = storage.getItem(STORAGE_KEY) === "on";
+  enabled = storage.getItem(STORAGE_KEY) !== "off";
 }
 
 export function soundEnabled(): boolean {
@@ -111,5 +142,5 @@ export function subscribeSound(listener: () => void): () => void {
 
 /** Another tab changed the setting. */
 export function syncSoundFromStorage(event: StorageEvent): void {
-  if (event.key === STORAGE_KEY) setSoundEnabled(event.newValue === "on", false);
+  if (event.key === STORAGE_KEY) setSoundEnabled(event.newValue !== "off", false);
 }

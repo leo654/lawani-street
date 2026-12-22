@@ -61,7 +61,7 @@ body.ll-showreel-open {
   background: rgba(var(--ll-brand-black-rgb), 0.68);
   color: inherit;
   font-family: var(--ll-mono);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   text-transform: uppercase;
   cursor: pointer;
   -webkit-backdrop-filter: blur(10px);
@@ -82,7 +82,7 @@ body.ll-showreel-open {
   bottom: max(18px, env(safe-area-inset-bottom));
   left: var(--ll-gutter);
   font-family: var(--ll-mono);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   text-transform: uppercase;
 }
 

@@ -6,19 +6,14 @@
    1px ink frame and an ink icon. Before, the menu was a 56% black wash that
    read as a disabled grey on the cream chapters, and on the black "My vibe"
    chapter the close button stayed light grey with a cream cross (about 1.5:1).
-   Hover and keyboard focus still fill the button orange (button-unified.css);
-   on the orange résumé chapter they fill charcoal instead, so the button
-   doesn't vanish into the page.
+   Hover and keyboard focus still fill the button orange (button-unified.css).
+   The résumé chapter is white paper like the other light chapters, so it
+   uses the same cream pair.
    ========================================================================== */
 
 html body.ll-deck-page .ll-deck {
   --deck-chrome-paper: var(--ll-brand-cream, #f4f2ec);
   --deck-chrome-ink: var(--ll-brand-charcoal, #20221f);
-}
-
-html body.ll-deck-page .ll-deck.is-resume-chapter {
-  --deck-chrome-paper: var(--ll-brand-orange, #ff4f12);
-  --deck-chrome-ink: var(--ll-brand-black, #070807);
 }
 
 html body.ll-deck-page .ll-deck.is-dark-chapter {
@@ -34,13 +29,6 @@ html body.ll-deck-page .ll-deck :is(.ll-deck__menu-toggle, .ll-deck__close):not(
 
 html body.ll-deck-page .ll-deck :is(.ll-deck__menu-toggle, .ll-deck__close) :is(.ll-deck__menu-icon, svg) {
   color: inherit !important;
-}
-
-/* The :not(#…) matches the weight of button-unified.css's hover rule, which carries one for the same reason. */
-html body.ll-deck-page:not(#ll-deck-finish) .ll-deck.is-resume-chapter :is(.ll-deck__menu-toggle, .ll-deck__close):is(:hover, :focus-visible) {
-  border-color: var(--ll-brand-charcoal, #20221f) !important;
-  background: var(--ll-brand-charcoal, #20221f) !important;
-  color: var(--ll-brand-cream, #f4f2ec) !important;
 }
 
 /* Chapter counter ("02 / 05"): on the cream chapters the current number is ink, since orange on cream is

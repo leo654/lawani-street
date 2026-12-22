@@ -5,7 +5,7 @@ import SiteRuntime from "./SiteRuntime";
 import MotionRoot from "@/motion/MotionRoot";
 import LivePreviewRefresh from "@/components/cms/LivePreviewRefresh";
 import { CSS_FAILSAFE_SCRIPT, FIRST_PAINT_CSS, INTRO_SCRIPT } from "@/lib/inline-scripts";
-import { getBranding } from "@/lib/content";
+import { getBranding, getSettings } from "@/lib/content";
 
 type Props = {
   bodyId?: string;
@@ -27,14 +27,17 @@ type Props = {
  * data-page on their <main> (e.g. "case-study case-study--vatug"); the stylesheets match that.
  */
 export default async function SiteDocument({ bodyId, lightTheme = true, noJsClass = true, head, deck = false, skipLink = true, children }: Props) {
-  const branding = await getBranding();
+  const [branding, settings] = await Promise.all([getBranding(), getSettings()]);
   const accent = /^#[\da-fA-F]{6}$/.test(branding.accentColor ?? "") ? branding.accentColor! : "#ff4f12";
   const accentRgb = [1, 3, 5].map((start) => Number.parseInt(accent.slice(start, start + 2), 16)).join(", ");
+  const textAdjustment = Number(settings.globalTextSizeAdjustment ?? 0);
+  const allowedTextAdjustments = new Set([-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10]);
   const brandStyle = {
     "--ll-brand-orange": accent,
     "--ll-brand-orange-rgb": accentRgb,
     "--ll-sans": '"Gridlite", sans-serif',
     "--ll-mono": '"Gridlite", sans-serif',
+    "--ll-global-text-size-adjustment": `${allowedTextAdjustments.has(textAdjustment) ? textAdjustment : 0}px`,
   } as CSSProperties;
   const theme = lightTheme ? { "data-theme-mode": "light", "data-theme": "light" } : {};
   return (

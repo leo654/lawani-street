@@ -40,7 +40,7 @@ body:not(:where(body).home-index) .ll-contact-dock__studio {
   width: var(--ll-control-height);
   height: var(--ll-control-height);
   place-items: center;
-  font-size: 28px;
+  font-size: calc(28px + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   line-height: 1;
 }

@@ -166,7 +166,7 @@ body.case-study {
   position: static;
   max-width: 58ch;
   margin: 0;
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 600;
   line-height: var(--ll-leading-body);
   letter-spacing: var(--ll-ls-normal);
@@ -177,14 +177,14 @@ body.case-study {
 
 .cs-story__label,
 .cs-story__credits > p {
-  font-size: 1rem;
+  font-size: calc(1rem + var(--ll-global-text-size-adjustment, 0px));
 }
 
 .cs-story__credits {
   margin-top: clamp(56px, 8vh, 92px);
   padding-top: 0;
   font-family: var(--ll-mono);
-  font-size: var(--ll-type-compact-metadata);
+  font-size: calc(var(--ll-type-compact-metadata) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-label);
   text-transform: uppercase;
 }
@@ -800,22 +800,22 @@ body.case-study :is(.cs-related, .cs-footer) .ll-reveal {
 
 /* Case-study typography mappings consume the global type tokens. */
 :where(body).case-study .cs-title {
-  font-size: var(--ll-type-h1);
+  font-size: calc(var(--ll-type-h1) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-h1);
 }
 
 :where(body).case-study :is(.cs-related-row h2, .cs-footer h2) {
-  font-size: var(--ll-type-h2);
+  font-size: calc(var(--ll-type-h2) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-h2);
 }
 
 :where(body).case-study :is(.cs-story__copy, .cs-footer__copy) {
-  font-size: var(--ll-type-body-large);
+  font-size: calc(var(--ll-type-body-large) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-body-large);
 }
 
 :where(body).case-study .cs-footer__copy {
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   text-align: var(--ll-copy-align);
   text-wrap: pretty;
 }
@@ -835,7 +835,7 @@ body.case-study :is(.cs-related, .cs-footer) .ll-reveal {
   .cs-footer__label,
   .cs-footer__bottom
 ) {
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-label);
 }
 
@@ -966,7 +966,7 @@ html body.case-study #main-content .cs-story__copy :is(
   .cs-story__credits,
   .cs-story__credits *
 ) {
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 html body.case-study #main-content .cs-story__copy :is(

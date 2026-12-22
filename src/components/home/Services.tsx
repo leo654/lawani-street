@@ -14,7 +14,7 @@ export default function Services({ services }: { services: Home["services"] }) {
     >
       <div className="ll-skill-sets__layout">
         <aside className="ll-skill-sets__intro">
-          <h2 id="ll-services-title">
+          <h2 id="ll-services-title" aria-label={services.heading.replace(/\s+/g, " ").trim()}>
             <Breaks text={services.heading} />
           </h2>
           <div className="ll-skill-sets__rule" aria-hidden="true" />

@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: Params) {
     <>
       <BodyClass name={`case-study case-study--${slug}`} />
       <PageStylesheet entry="case-study" />
-      <SiteHeader note={`${project.title} / Case ${number}`} staticNote />
+      <SiteHeader note={`${project.title} / Case ${number}`} inquiriesSide="right" staticNote />
       <ScrollProgress />
       <MobileMenu />
       <MenuReel />

@@ -52,7 +52,7 @@
   -webkit-text-stroke: 0.9px rgba(226, 230, 239, calc(0.22 + var(--footer-relight) * 0.22));
   content: "LAWANI ST.";
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: clamp(360px, 48vw, 960px);
+  font-size: calc(clamp(360px, 48vw, 960px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.72;
@@ -80,7 +80,7 @@
   text-stroke: 1.15px rgba(240, 243, 250, 0.78);
   content: "LAWANI ST.";
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: clamp(360px, 48vw, 960px);
+  font-size: calc(clamp(360px, 48vw, 960px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.72;
@@ -223,7 +223,7 @@ body.home-index .ll-footer__utility {
   background: var(--footer-utility-bg);
   color: var(--footer-utility-ink) !important;
   font-family: var(--ll-mono, monospace);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 400;
   line-height: 1.4;
   text-transform: uppercase;
@@ -336,7 +336,7 @@ body.home-index .ll-footer__utility a:focus-visible {
   background: var(--footer-utility-bg);
   color: var(--footer-utility-ink) !important;
   font-family: var(--ll-mono, monospace);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 400;
   line-height: 1.4;
   text-transform: uppercase;
@@ -363,7 +363,7 @@ body.home-index .ll-footer__utility a:focus-visible {
   border: 1px dashed currentColor;
   background: transparent;
   font: inherit;
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0;
 }
 
@@ -434,7 +434,7 @@ body.home-index .ll-footer__utility a:focus-visible {
     right: -0.18em;
     left: -0.18em;
     bottom: 7%;
-    font-size: clamp(320px, 90vw, 520px);
+    font-size: calc(clamp(320px, 90vw, 520px) + var(--ll-global-text-size-adjustment, 0px));
     clip-path: inset(42% 0 0);
   }
 
@@ -458,7 +458,7 @@ body.home-index .ll-footer__utility a:focus-visible {
     min-height: 36px;
     justify-content: center;
     padding: 5px 6px;
-    font-size: var(--ll-text-9) !important;
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px)) !important;
     white-space: nowrap;
   }
 
@@ -506,7 +506,7 @@ body.home-index .ll-footer__utility a:focus-visible {
     min-height: 36px;
     justify-content: center;
     padding: 5px 6px;
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
     white-space: nowrap;
   }
 }
@@ -518,12 +518,12 @@ body.home-index .ll-footer__utility a:focus-visible {
 
   body.home-index .ll-footer__utility nav.ll-footer__social-links a {
     padding-inline: 4px;
-    font-size: var(--ll-text-8) !important;
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 
   :is(.cs-footer, .lwa-footer) .ll-footer__utility nav.ll-footer__social-links a {
     padding-inline: 4px;
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 

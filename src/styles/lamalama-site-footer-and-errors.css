@@ -91,13 +91,13 @@ body.ll-error-page {
 }
 .ll-error-page__content h1 {
   margin:0 0 20px;
-  font-size:clamp(80px,15vw,200px);
+  font-size:calc(clamp(80px,15vw,200px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight:800;
   line-height:1
 }
 .ll-error-page__content p {
   margin:0 0 40px;
-  font-size:18px
+  font-size:calc(18px + var(--ll-global-text-size-adjustment, 0px))
 }
 .ll-error-page__content a {
   display:inline-flex;

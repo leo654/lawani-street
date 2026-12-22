@@ -688,7 +688,8 @@ export function bootMotionKit(scope: MotionScope): MotionKitApi {
   const initGroupFades = () => {
     const rows: Array<{ top: number; nodes: HTMLElement[] }> = [];
     all(GROUP_SELECTOR)
-      .filter((node) => !node.hasAttribute("data-mk-grouped") && !node.closest("[hidden], [aria-hidden='true'], header, .mk-preloader, .cookie-consent"))
+      // [data-mk-own-motion]: a section that animates its own contents (the home page's Selected work reel).
+      .filter((node) => !node.hasAttribute("data-mk-grouped") && !node.closest("[hidden], [aria-hidden='true'], header, .mk-preloader, .cookie-consent, [data-mk-own-motion]"))
       .forEach((node) => {
         setAttr(scope, node, "data-mk-grouped", "");
         const top = Math.round(node.getBoundingClientRect().top + scrollY);

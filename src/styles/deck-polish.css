@@ -84,7 +84,7 @@
   }
 
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city time {
-    font-size: clamp(26px, 2.7vw, 46px);
+    font-size: calc(clamp(26px, 2.7vw, 46px) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -137,7 +137,7 @@
      13px here), and stops short of the slide number. */
   html body.ll-deck-page.ll-pitch-page #my-vibe .ll-deck-slide__vibe-copy > p:last-child {
     max-width: 46ch;
-    font-size: var(--ll-text-16);
+    font-size: calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.42;
   }
 

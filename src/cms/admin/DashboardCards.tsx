@@ -11,7 +11,7 @@ import { formatAdminURL } from "payload/shared";
 const NOTES: Record<string, string> = {
   projects: "Case studies: story, pictures, tags and their order.",
   media: "Every picture and video the site uses.",
-  home: "Opening, homepage work, expertise, clients and about.",
+  home: "Opening, homepage work, expertise, clients, about and selected work.",
   resume: "The deck: résumé, what I do, my vibe, thoughts, let’s talk.",
   contact: "Heading, the form’s choices and the email line.",
   privacy: "The privacy page text.",

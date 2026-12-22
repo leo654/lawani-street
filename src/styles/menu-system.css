@@ -67,7 +67,7 @@ html body .ll-floating-header .ll-nav-dock > :is(.ll-nav-dock__brand, .ll-nav-to
 html body .ll-floating-header .ll-nav-dock__brand {
   place-items: center;
   font-family: var(--ll-sans);
-  font-size: 28px;
+  font-size: calc(28px + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   line-height: 1;
 }
@@ -80,7 +80,7 @@ html body .ll-floating-header .ll-nav-dock__note {
   overflow: hidden;
   color: inherit !important;
   font-family: var(--ll-mono);
-  font-size: clamp(9px, 1.15vw, 12px) !important;
+  font-size: calc(clamp(9px, 1.15vw, 12px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: 1 !important;
   letter-spacing: 0.04em;
   opacity: 1 !important;
@@ -230,7 +230,7 @@ html body .ll-mobile-menu :is(.ll-mobile-menu__pitch.ll-button, .ll-mobile-menu_
   color: var(--ll-brand-black) !important;
   box-shadow: none !important;
   font-family: var(--ll-sans);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.2;
@@ -264,7 +264,7 @@ html body .ll-mobile-menu :is(.ll-menu-row, .ll-mobile-menu__pitch, .ll-mobile-m
   html body .ll-mobile-menu .ll-menu-row {
     height: 50px;
     padding-inline: 16px;
-    font-size: var(--ll-text-14);
+    font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   html body .ll-mobile-menu .ll-mobile-menu__cta.ll-button {
@@ -300,6 +300,6 @@ html body:not(#global-square-corners) .ll-floating-header .ll-contact-dock {
 html body:not(#global-square-corners) .ll-floating-header .ll-contact-dock__primary.ll-button {
   width: max-content;
   padding-inline: 8px;
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 12px;
 }

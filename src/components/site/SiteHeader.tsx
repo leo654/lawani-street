@@ -1,28 +1,29 @@
-import { getBranding, getSettings, mediaUrl } from "@/lib/content";
+import { getBranding, mediaUrl } from "@/lib/content";
+import InquiriesLink from "./InquiriesLink";
 import SoundToggle from "./SoundToggle";
 
 type Props = {
   /** Short line beside the logo, e.g. "Cases with teeth". */
   note: string;
-  /** Button on the right of the header: the résumé deck (home) or a booking link (work). */
-  contact?: "deck" | "booking";
-  /** Sound toggle (home only). */
+  /**
+   * Where the Inquiries link sits: top left, or (case studies, whose project panel fills the left
+   * column) beside the sound control on the right.
+   */
+  inquiriesSide?: "left" | "right";
+  /** The contact page: the Inquiries link marks itself as the current page. */
+  contactPage?: boolean;
+  /** Sound toggle: on every page by default, since the click sound plays everywhere. */
   sound?: boolean;
   /** Keep a project title in the header instead of swapping it for section labels while scrolling. */
   staticNote?: boolean;
 };
 
-const contactLink = (contact: "deck" | "booking", bookingUrl: string) =>
-  contact === "deck"
-    ? { label: "Meet the designer", link: { href: "pitchdeck", "data-ll-pitchdeck-open": "" } }
-    : { label: "Get in touch", link: { href: bookingUrl, target: "_blank", rel: "noopener noreferrer" } };
-
-/** The floating header: logo, page note and menu button, plus the optional contact and sound docks. */
-export default async function SiteHeader({ note, contact, sound = false, staticNote = false }: Props) {
-  const [settings, branding] = await Promise.all([getSettings(), getBranding()]);
-  const dock = contact ? contactLink(contact, settings.bookingUrl) : undefined;
+/** The floating header: logo, page note and menu button, the Inquiries link and the sound control. */
+export default async function SiteHeader({ note, inquiriesSide = "left", contactPage = false, sound = true, staticNote = false }: Props) {
+  const branding = await getBranding();
+  const portrait = mediaUrl(branding.contactPortrait) || "assets/site/shared/images/me-BaibXmoJ.webp";
   return (
-    <header className="ll-floating-header" data-ll-header="">
+    <header className="ll-floating-header" data-ll-header="" data-ll-inquiries-side={inquiriesSide}>
       <div className="ll-nav-dock">
         <a className="ll-nav-dock__brand ll-button ll-button--square" href="./" aria-label="Lawani St home">
           {branding.logo ? <img src={mediaUrl(branding.logo)} alt="" width={48} height={48} /> : <span aria-hidden="true">L</span>}
@@ -48,16 +49,7 @@ export default async function SiteHeader({ note, contact, sound = false, staticN
           </span>
         </button>
       </div>
-      {dock && (
-        <div className="ll-contact-dock">
-          <a className="ll-contact-dock__primary ll-button ll-button--media" {...dock.link}>
-            <span className="ll-contact-dock__portrait">
-              <img src={mediaUrl(branding.contactPortrait) || "assets/site/shared/images/me-BaibXmoJ.webp"} alt="" width="500" height="594" />
-            </span>
-            <span>{dock.label}</span>
-          </a>
-        </div>
-      )}
+      <InquiriesLink portrait={portrait} current={contactPage} />
       {sound && <SoundToggle />}
     </header>
   );

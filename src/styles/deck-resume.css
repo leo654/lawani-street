@@ -1,30 +1,38 @@
 /* ==========================================================================
    Résumé deck, chapter 01: CV layout
-   Portrait on the left, set on its own in open space with the name above it
-   and the contact lines under it; the CV on the right as a ruled list of
-   sections (intro, education, skills, experience, impact), each a two-column
-   table of label and detail. Layout only: the deck's font, colours and
-   chapter transitions are unchanged. Loaded after deck-polish.css.
+   On the deck's 12-column grid (24px gaps), like the other chapters: the
+   profile (name, portrait, contact) in columns 1-4 from the frame's top-left
+   corner, the CV in columns 5-12 as a ruled list of sections, each a table of
+   label and detail. The name and the headline share the top row; the details
+   start on the half line, level with the "My vibe" copy; column 5 is the
+   line of the second Thoughts card and the Expertise picture. Loaded after
+   deck-polish.css.
    ========================================================================== */
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
   --cv-ink: var(--deck-ink, #20221f);
   --cv-muted: rgba(32, 34, 31, 0.56);
   --cv-rule: rgba(32, 34, 31, 0.16);
-  --cv-body: clamp(12px, 0.8vw, 13px);
+  /* Each size is 2px under the previous scale (12-13px body, 13-16px headings, 15-19px headline). */
+  --cv-body: clamp(10px, calc(0.8vw - 2px), 11px);
   --cv-line: 1.55;
-  --cv-head: clamp(13px, 0.9vw, 16px);
-  --cv-title: clamp(15px, 1.05vw, 19px);
-  --cv-label: clamp(150px, 10.5vw, 210px);
+  --cv-head: clamp(11px, calc(0.9vw - 2px), 14px);
+  --cv-title: clamp(13px, calc(1.05vw - 2px), 17px);
+  --cv-gap: var(--ds-gap, 24px);
+  /* Two grid columns and their gaps: the details start on the half line. */
+  --cv-label: calc((100cqw + var(--cv-gap)) / 6);
   --cv-space: clamp(10px, 2.2vh, 24px);
   --cv-portrait: clamp(170px, 15vw, 260px);
 
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  /* Columns 1-4 and 5-12 of the deck grid. */
+  grid-template-columns: calc((100% - 2 * var(--cv-gap)) / 3) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: var(--cv-gap);
   color: var(--cv-ink);
   font-family: var(--ll-sans);
-  font-size: var(--cv-body);
+  font-size: calc(var(--cv-body) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--cv-line);
 }
 
@@ -54,19 +62,22 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv a:is(:hover, :focus-vis
 }
 
 /* Profile: name, portrait, contact ------------------------------------------ */
+/* From the frame's top-left corner, so the name sits on the top row beside the headline. */
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__profile {
   display: grid;
   grid-column: 1;
   grid-row: 1 / -1;
-  align-self: center;
-  justify-self: center;
-  width: var(--cv-portrait);
-  gap: 10px;
+  align-content: start;
+  align-self: start;
+  justify-self: start;
+  width: min(var(--cv-portrait), 100%);
+  gap: 12px;
 }
 
-html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__name {
-  font-size: var(--cv-head);
-  line-height: 1.2;
+/* Same size and leading as the headline beside it, so the two share a baseline. (h2 outweighs the reset above.) */
+html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv h2.ll-deck-cv__name {
+  font-size: calc(var(--cv-title) + var(--ll-global-text-size-adjustment, 0px));
+  line-height: 1.3;
 }
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__portrait {
@@ -81,11 +92,12 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__portrait img {
   object-fit: cover;
 }
 
+/* Contact lines flush left, on the portrait's edge. */
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__contact {
   display: grid;
-  justify-items: end;
+  justify-items: start;
   color: var(--cv-muted);
-  text-align: right;
+  text-align: left;
 }
 
 /* Each contact line is a 24px-tall target (WCAG 2.2 target size); stacked at text height they overlapped. */
@@ -125,7 +137,7 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__section:last-child {
 }
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__intro h3 {
-  font-size: var(--cv-title);
+  font-size: calc(var(--cv-title) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.3;
 }
 
@@ -153,7 +165,7 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__section > * {
 }
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__section h3 {
-  font-size: var(--cv-head);
+  font-size: calc(var(--cv-head) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.3;
 }
 
@@ -190,15 +202,16 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__section dd strong {
   font-weight: 400;
 }
 
-/* Folio: chapter number in the corner, like a page number. */
-html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio {
+/* Folio: chapter number in the corner, like a page number. It has the other chapters' nav line box (16px,
+   ending on the bottom row), so its text lines up with their "Prev / 02 / 05 / Next", and the CV ends one
+   step (32px) above it, as their content does. (p.… outweighs the margin reset above.) */
+html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv p.ll-deck-cv__folio {
   grid-column: 2;
   grid-row: 2;
   justify-self: end;
-  margin-top: var(--cv-space);
-  color: var(--ll-brand-orange, #e8532a);
-  font-size: var(--cv-body);
-  line-height: 1;
+  margin-top: var(--ds-s2, 32px);
+  font-size: calc(var(--cv-body) + var(--ll-global-text-size-adjustment, 0px));
+  line-height: 16px;
 }
 
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
@@ -212,27 +225,26 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
   html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
     position: absolute;
     top: var(--deck-row);
-    right: var(--deck-page-x);
-    bottom: calc(var(--deck-row-bottom) - 7px);
-    left: var(--deck-page-x);
+    /* The deck's whole-pixel margins (deck-slides.css), so the columns land on the other chapters' lines. */
+    right: var(--ds-xr, var(--deck-page-x));
+    bottom: var(--deck-row-bottom);
+    left: var(--ds-x, var(--deck-page-x));
   }
 }
 
 /* --------------------------------------------------------------------------
-   Tablets: the same two columns inside the tablet frame (78px sides, top
-   row on the centre line of the menu buttons, bottom row 37px up).
+   Tablets: the same grid inside the tablet frame (78px sides, top row on the
+   centre line of the menu buttons, bottom row 37px up).
    -------------------------------------------------------------------------- */
 @media (min-width: 761px) and (max-width: 980px) and (min-height: 601px) {
   html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
-    --cv-label: 112px;
     --cv-portrait: clamp(150px, 22vw, 200px);
 
     position: absolute;
     top: calc(var(--deck-row) + 1px);
-    right: 78px;
-    bottom: calc(var(--deck-row-bottom) - 7px);
-    left: 78px;
-    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    right: var(--ds-xr, 78px);
+    bottom: var(--deck-row-bottom);
+    left: var(--ds-x, 78px);
   }
 }
 
@@ -246,6 +258,7 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
     --cv-space: 22px;
     --cv-portrait: min(64%, 240px);
 
+    container-type: normal;
     position: static;
     display: block;
     padding-bottom: 16px;
@@ -268,14 +281,14 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
     grid-template-columns: var(--cv-label) minmax(0, 1fr);
   }
 
-  html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio {
+  html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv p.ll-deck-cv__folio {
     margin-top: 32px;
     text-align: right;
   }
 }
 
 /* Short laptop screens (under 820px of browser height): tighter leading and spacing, so the whole CV still fits
-   the frame at the 12px minimum text size. Under 700px the text drops to 11px, never lower (it was 10px). */
+   the frame. */
 @media (min-width: 981px) and (max-height: 820px) {
   html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
     --cv-line: 1.38;
@@ -288,11 +301,5 @@ html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio span {
 
   html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__section h3 + * {
     margin-top: 6px;
-  }
-}
-
-@media (min-width: 981px) and (max-height: 700px) {
-  html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
-    --cv-body: 11px;
   }
 }

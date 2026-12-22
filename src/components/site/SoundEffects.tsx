@@ -3,20 +3,20 @@
 import { useEffect } from "react";
 import { playSound, syncSoundFromStorage } from "@/lib/sound";
 
-const CONTROL = "a[href], button:not(:disabled), input[type='button']:not(:disabled), input[type='submit']:not(:disabled), input[type='reset']:not(:disabled), [role='button'], [role='link'], summary";
-
-/** When sound is on, links and buttons give a soft click (the toggle plays its own). */
+/**
+ * When sound is on, every click on the page gives a short click, wherever it lands, on desktop
+ * screens (sound.ts). The sound control itself is the exception: it plays its own.
+ */
 export default function SoundEffects() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      const control = event.target instanceof Element ? event.target.closest(CONTROL) : null;
-      if (!control || control.matches("[data-ll-sound-toggle]") || control.getAttribute("aria-disabled") === "true") return;
-      playSound(control.matches("a[href]") ? "navigate" : "activate");
+      if (event.target instanceof Element && event.target.closest("[data-ll-sound-toggle]")) return;
+      playSound();
     };
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, { capture: true, passive: true });
     window.addEventListener("storage", syncSoundFromStorage);
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, { capture: true });
       window.removeEventListener("storage", syncSoundFromStorage);
     };
   }, []);

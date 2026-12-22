@@ -5,11 +5,13 @@
 import { all } from "../dom";
 import type { Scope } from "../scope";
 
-const RECIPIENT = "talktolawanistreet@gmail.com";
+/** Fallback only: the form carries the editor's address in data-recipient. */
+const FALLBACK_RECIPIENT = "leonardlawani@gmail.com";
 
 export function setupContactForm(scope: Scope): void {
   const form = document.querySelector<HTMLFormElement>("[data-project-form]");
   if (!form) return;
+  const recipient = form.dataset.recipient?.trim() || FALLBACK_RECIPIENT;
   const status = form.querySelector("[data-form-status]");
   const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
   const reasonSelect = form.querySelector<HTMLSelectElement>('select[name="reason"]');
@@ -108,6 +110,6 @@ export function setupContactForm(scope: Scope): void {
       `MESSAGE:\n${data.get("message") || ""}`,
     ].join("\n\n");
     if (status) status.textContent = "Opening a new email draft…";
-    location.assign(`mailto:${RECIPIENT}?subject=${encodeURIComponent(`Project inquiry — ${chosen}`)}&body=${encodeURIComponent(body)}`);
+    location.assign(`mailto:${recipient}?subject=${encodeURIComponent(`Project inquiry — ${chosen}`)}&body=${encodeURIComponent(body)}`);
   });
 }

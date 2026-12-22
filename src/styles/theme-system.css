@@ -413,7 +413,7 @@ body.work-index :is(.cs-hero, .cs-story, .cs-gallery, .cs-related, .cs-footer) {
     background: var(--ll-theme-control);
     color: inherit;
     font-family: var(--ll-mono);
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1;
     margin: -4px;
     letter-spacing: 0.06em;
@@ -515,7 +515,7 @@ body.work-index :is(.cs-hero, .cs-story, .cs-gallery, .cs-related, .cs-footer) {
 @media (max-width: 380px) {
   body.home-index .ll-home-hero__rail {
     column-gap: 8px;
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 

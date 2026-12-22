@@ -73,7 +73,7 @@ html body:not(#global-square-corners) :is(
   color: var(--ll-button-ink);
   box-shadow: none;
   font-family: var(--font-family-body, sans-serif);
-  font-size: var(--ll-button-font-size);
+  font-size: calc(var(--ll-button-font-size) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: var(--ll-button-font-weight);
   line-height: 1;
   letter-spacing: var(--ll-button-letter-spacing);
@@ -151,7 +151,7 @@ html body:not(#global-square-corners) :is(
   .project-form__button,
   .ll-footer__project-cta > a
 ) :is(.ll-arrow-glyph--up-right, .ll-arrow-glyph--left, .ll-arrow-glyph--down, .ll-arrow-glyph--up) {
-  font-size: var(--ll-button-arrow-glyph-size);
+  font-size: calc(var(--ll-button-arrow-glyph-size) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 html body:not(#global-square-corners) :is(
@@ -222,7 +222,7 @@ html body:not(#global-square-corners) .ll-button.ll-button--media:not(.ll-button
 
 html body:not(#global-square-corners) .lwa-filter button {
   font-family: var(--font-family-body, sans-serif);
-  font-size: var(--ll-button-font-size);
+  font-size: calc(var(--ll-button-font-size) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: var(--ll-button-font-weight);
   letter-spacing: var(--ll-button-letter-spacing);
   border-radius: var(--ll-button-radius);

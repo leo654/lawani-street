@@ -38,7 +38,7 @@
 
 .ll-floating-header .ll-nav-dock__brand {
   font-family: var(--ll-sans);
-  font-size: 28px;
+  font-size: calc(28px + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   line-height: 1;
 }
@@ -50,7 +50,7 @@
   overflow: hidden;
   color: inherit;
   font-family: var(--ll-mono);
-  font-size: var(--ll-type-compact-metadata);
+  font-size: calc(var(--ll-type-compact-metadata) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1;
   letter-spacing: 0.04em;
   text-align: center;
@@ -176,7 +176,7 @@ body.home-index .ll-footer .ll-theme-toggle {
   background: transparent;
   color: inherit;
   font-family: var(--ll-mono, monospace);
-  font-size: var(--ll-text-9);
+  font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1;
   letter-spacing: 0.04em;
   text-align: center;
@@ -191,13 +191,13 @@ body.home-index .ll-footer .ll-theme-toggle {
   min-width: 96px !important;
   min-height: 24px !important;
   height: 24px !important;
-  font-size: var(--ll-text-8);
+  font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 @media (max-width: 560px) {
   .ll-home-hero__rail .ll-sound-toggle {
     min-width: 92px !important;
-    font-size: 7px;
+    font-size: calc(7px + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 

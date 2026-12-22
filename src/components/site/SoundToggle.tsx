@@ -41,9 +41,10 @@ function strandPath(strand: (typeof STRANDS)[number], k: number, time: number) {
   return d;
 }
 
-/** The header's sound switch (home page). */
+/** The header's sound switch, on every page (desktop screens only, like the sound). */
 export default function SoundToggle() {
-  const on = useSyncExternalStore(subscribeSound, soundEnabled, () => false);
+  // On unless this visitor turned it off, so the page is served showing "Sound on".
+  const on = useSyncExternalStore(subscribeSound, soundEnabled, () => true);
   const paths = useRef<Array<SVGPathElement | null>>([]);
   const state = useRef({ amount: -1, velocity: 0, time: 0, last: 0, frame: 0 });
 
@@ -102,16 +103,17 @@ export default function SoundToggle() {
     <button
       className="ll-sound-toggle ll-sound-wave"
       type="button"
-      // The name starts with the word on screen ("Mute" / "Sound on"), so voice control can use it (WCAG 2.5.3).
-      aria-label={on ? "Sound on. Turn sound off." : "Mute. Turn sound on."}
+      // Icon only: "Sound" is the name to say for voice control, and aria-pressed carries on / off.
+      aria-label="Sound"
+      title={on ? "Sound on" : "Sound off"}
       aria-pressed={on}
       data-sound-mode={on ? "on" : "off"}
       data-ll-sound-toggle=""
       data-ll-sound-wave=""
       onClick={() => {
-        if (on) playSound("toggleOff");
         setSoundEnabled(!on);
-        if (!on) playSound("toggleOn");
+        // turning it on answers with the click you'll hear from now on; turning it off is silent
+        if (!on) playSound();
       }}
     >
       <svg className="ll-sound-wave__svg" viewBox="8 4 60 28" aria-hidden="true" focusable="false">
@@ -129,10 +131,6 @@ export default function SoundToggle() {
           ))}
         </g>
       </svg>
-      <span className="ll-sound-wave__label" aria-hidden="true">
-        <span className="ll-sound-wave__word ll-sound-wave__word--off">Mute</span>
-        <span className="ll-sound-wave__word ll-sound-wave__word--on">Sound on</span>
-      </span>
     </button>
   );
 }

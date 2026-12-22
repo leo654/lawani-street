@@ -162,11 +162,11 @@ export interface Project {
    */
   disciplines?: string[] | null;
   /**
-   * Logo or mark at the top of the case study; also the “next project” thumbnail.
+   * Logo or mark at the top of the case study; also the “next project” thumbnail and the card in the home page’s Selected work section.
    */
   mark: number | Media;
   /**
-   * Large picture on the “next project” panel.
+   * Large picture on the “next project” panel; also the full-screen picture in the home page’s Selected work section, unless one is set there.
    */
   panel: number | Media;
   /**
@@ -856,6 +856,60 @@ export interface Home {
     text: string;
     resumeLabel: string;
   };
+  reel?: {
+    /**
+     * Shown in the header while this section is on screen.
+     */
+    sectionNote?: string | null;
+    /**
+     * Small label under the line, left.
+     */
+    label?: string | null;
+    /**
+     * Small line at the foot of the screen.
+     */
+    hint?: string | null;
+    /**
+     * The button on every case.
+     */
+    buttonLabel?: string | null;
+    /**
+     * The link line on the card.
+     */
+    cardLabel?: string | null;
+    /**
+     * The cases, in this order. Leave empty to show the Homepage work projects. For each case, an empty field uses the project's own: Summary for the statement, first Field for the tag, Panel for the picture, Mark for the card.
+     */
+    slides?:
+      | {
+          /**
+           * Title, year and the case study link come from here.
+           */
+          project: number | Project;
+          /**
+           * The big text. Empty: the project's Summary.
+           */
+          statement?: string | null;
+          /**
+           * The orange tag. Empty: the project's first Field.
+           */
+          tag?: string | null;
+          /**
+           * Full-screen picture, landscape. Also the still before a video plays. Empty: the project's Panel.
+           */
+          image?: (number | null) | Media;
+          /**
+           * Optional. Plays full-screen instead of the picture, muted and looping. Landscape MP4, about 1920 px wide and ideally under 10 MB.
+           */
+          video?: (number | null) | Media;
+          /**
+           * The small picture on the card. Empty: the project's Mark.
+           */
+          cardImage?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1151,6 +1205,10 @@ export interface Setting {
   email: string;
   instagramUrl: string;
   linkedinUrl: string;
+  /**
+   * Shift every text size across the public site by 2 px steps.
+   */
+  globalTextSizeAdjustment?: ('-10' | '-8' | '-6' | '-4' | '-2' | '0' | '2' | '4' | '6' | '8' | '10') | null;
   footer: {
     tagline: string;
     /**
@@ -1399,6 +1457,26 @@ export interface HomeSelect<T extends boolean = true> {
         text?: T;
         resumeLabel?: T;
       };
+  reel?:
+    | T
+    | {
+        sectionNote?: T;
+        label?: T;
+        hint?: T;
+        buttonLabel?: T;
+        cardLabel?: T;
+        slides?:
+          | T
+          | {
+              project?: T;
+              statement?: T;
+              tag?: T;
+              image?: T;
+              video?: T;
+              cardImage?: T;
+              id?: T;
+            };
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1615,6 +1693,7 @@ export interface SettingsSelect<T extends boolean = true> {
   email?: T;
   instagramUrl?: T;
   linkedinUrl?: T;
+  globalTextSizeAdjustment?: T;
   footer?:
     | T
     | {

@@ -165,7 +165,7 @@ html[data-theme="light"] .cs-scroll-progress {
   color: inherit;
   font-family: var(--ll-mono);
 /*   font-size: var(--ll-type-button); */
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 800;
   line-height: var(--ll-leading-button);
   letter-spacing: 0.035em;
@@ -197,7 +197,7 @@ html[data-theme="light"] .cs-scroll-progress {
   display: grid;
   place-items: center;
   font-family: var(--ll-sans);
-  font-size: 28px;
+  font-size: calc(28px + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -395,7 +395,7 @@ html[data-theme="light"] .ll-manifesto .ll-action-link:is(:hover, :focus-visible
   min-height: var(--ll-dock-row-height);
   padding-inline: var(--ll-dock-padding-x);
   border-radius: var(--ll-dock-radius);
-  font-size: var(--ll-type-compact-metadata);
+  font-size: calc(var(--ll-type-compact-metadata) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-label);
 }
 

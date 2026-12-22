@@ -73,7 +73,7 @@ html body:not(#ll-buttons) .ll-button:not(.ll-button--square, .ll-sound-toggle, 
   border-width: 1px !important;
   border-style: solid !important;
   border-radius: 0;
-  font-size: var(--btn-fs) !important;
+  font-size: calc(var(--btn-fs) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: var(--btn-weight) !important;
   letter-spacing: var(--btn-tracking) !important;
   line-height: 1 !important;
@@ -206,7 +206,7 @@ html body:not(#ll-buttons) .ll-button:not(.ll-button--square, .ll-button--media)
   border: 0 !important;
   background: var(--btn-tile-surface) !important;
   color: var(--btn-tile-ink) !important;
-  font-size: calc(var(--btn-fs) + 8px) !important;
+  font-size: calc(calc(var(--btn-fs) + 8px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: 1 !important;
   translate: none !important;
   transform: scale(0);
@@ -362,7 +362,7 @@ html body:not(#ll-buttons) .ll-service-product__cta > :is(.ll-arrow-glyph, svg.l
   border: 0 !important;
   background: var(--btn-tile-surface) !important;
   color: var(--btn-tile-ink) !important;
-  font-size: calc(var(--btn-fs-md) + 8px) !important;
+  font-size: calc(calc(var(--btn-fs-md) + 8px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: 1 !important;
   translate: none !important;
   transform: scale(0) !important;

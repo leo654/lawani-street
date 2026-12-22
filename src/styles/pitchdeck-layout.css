@@ -200,7 +200,7 @@
     border-radius: 6px;
     background: #202220;
     color: var(--ll-brand-cream);
-    font-size: var(--ll-text-11);
+    font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
     transform: none;
   }
 
@@ -272,7 +272,7 @@
     overflow: visible;
     color: rgba(var(--ll-brand-cream-rgb), 0.62);
     font-family: var(--ll-mono);
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
@@ -295,7 +295,7 @@
     left: 20px;
     z-index: 2;
     font-family: var(--ll-sans) !important;
-    font-size: clamp(28px, 8vw, 42px);
+    font-size: calc(clamp(28px, 8vw, 42px) + var(--ll-global-text-size-adjustment, 0px));
     font-weight: 800;
     letter-spacing: -0.055em;
     line-height: 0.92;
@@ -307,34 +307,34 @@
 
   /* General slide content mobile fixes */
   body.ll-deck-page .ll-deck-slide h1 {
-    font-size: clamp(24px, 7vw, 36px);
+    font-size: calc(clamp(24px, 7vw, 36px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 0.95;
   }
 
   body.ll-deck-page .ll-deck-slide h2 {
-    font-size: clamp(20px, 6vw, 28px);
+    font-size: calc(clamp(20px, 6vw, 28px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.1;
   }
 
   body.ll-deck-page .ll-deck-slide p {
-    font-size: clamp(14px, 4vw, 16px);
+    font-size: calc(clamp(14px, 4vw, 16px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.5;
   }
 
   body.ll-deck-page .ll-deck-kicker {
-    font-size: clamp(10px, 3vw, 12px);
+    font-size: calc(clamp(10px, 3vw, 12px) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
 @media (max-width: 380px), (max-height: 680px) {
   body.ll-deck-page .ll-deck-slide--services > h2 {
     top: 10%;
-    font-size: clamp(24px, 7vw, 32px);
+    font-size: calc(clamp(24px, 7vw, 32px) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-deck__chapters button {
     min-width: min(78vw, 300px);
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -355,7 +355,7 @@
 
   body.ll-deck-page .ll-deck-slide--services > h2 {
     top: 8%;
-    font-size: clamp(20px, 4vw, 28px);
+    font-size: calc(clamp(20px, 4vw, 28px) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -394,35 +394,35 @@
   body.ll-deck-page input,
   body.ll-deck-page textarea,
   body.ll-deck-page select {
-    font-size: var(--ll-text-16);
+    font-size: calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   /* Typography improvements for mobile */
   body.ll-deck-page .ll-deck-slide h1 {
-    font-size: clamp(28px, 8vw, 48px);
+    font-size: calc(clamp(28px, 8vw, 48px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 0.95;
     letter-spacing: -0.04em;
   }
 
   body.ll-deck-page .ll-deck-slide h2 {
-    font-size: clamp(22px, 6vw, 36px);
+    font-size: calc(clamp(22px, 6vw, 36px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.05;
     letter-spacing: -0.03em;
   }
 
   body.ll-deck-page .ll-deck-slide h3 {
-    font-size: clamp(16px, 4.5vw, 24px);
+    font-size: calc(clamp(16px, 4.5vw, 24px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.2;
   }
 
   body.ll-deck-page .ll-deck-slide p,
   body.ll-deck-page .ll-deck-slide li {
-    font-size: clamp(14px, 4vw, 17px);
+    font-size: calc(clamp(14px, 4vw, 17px) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.5;
   }
 
   body.ll-deck-page .ll-deck-kicker {
-    font-size: clamp(10px, 3vw, 13px);
+    font-size: calc(clamp(10px, 3vw, 13px) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: 0.08em;
   }
 
@@ -441,7 +441,7 @@
   body.ll-deck-page .ll-button {
     min-height: 44px;
     padding: 12px 20px;
-    font-size: var(--ll-text-14);
+    font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-deck__slides {
@@ -645,7 +645,7 @@ body.ll-deck-page .ll-world-clock__time {
   display: block;
   color: var(--ll-brand-black);
   font-family: var(--ll-sans);
-  font-size: clamp(104px, 16vw, 288px);
+  font-size: calc(clamp(104px, 16vw, 288px) + var(--ll-global-text-size-adjustment, 0px));
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 700;
   letter-spacing: -0.085em;
@@ -660,7 +660,7 @@ body.ll-deck-page .ll-world-clock__meta {
   gap: 20px;
   padding-bottom: clamp(18px, 2.6vh, 30px);
   color: #777;
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 body.ll-deck-page .ll-world-clock__format {
@@ -679,7 +679,7 @@ body.ll-deck-page .ll-world-clock__format button {
   background: transparent;
   color: var(--ll-brand-charcoal);
   font-family: var(--ll-sans);
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   cursor: pointer;
 }
 
@@ -719,20 +719,20 @@ body.ll-deck-page .ll-world-clock__city h3 {
   margin: 0;
   color: inherit;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(12px, 1.1vw, 16px);
+  font-size: calc(clamp(12px, 1.1vw, 16px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 400;
 }
 
 body.ll-deck-page .ll-world-clock__city [data-clock-offset] {
   color: #8a8a8a;
-  font-size: clamp(9px, 0.8vw, 12px);
+  font-size: calc(clamp(9px, 0.8vw, 12px) + var(--ll-global-text-size-adjustment, 0px));
   white-space: nowrap;
 }
 
 body.ll-deck-page .ll-world-clock__city time {
   color: inherit;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(28px, 3.4vw, 46px);
+  font-size: calc(clamp(28px, 3.4vw, 46px) + var(--ll-global-text-size-adjustment, 0px));
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 400;
   letter-spacing: -0.055em;
@@ -745,14 +745,14 @@ body.ll-deck-page .ll-world-clock__daypart {
   align-items: center;
   gap: 5px;
   color: #858585;
-  font-size: clamp(9px, 0.8vw, 12px);
+  font-size: calc(clamp(9px, 0.8vw, 12px) + var(--ll-global-text-size-adjustment, 0px));
   white-space: nowrap;
 }
 
 body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
   color: #e4b728;
   font-family: var(--ll-sans);
-  font-size: var(--ll-text-15);
+  font-size: calc(var(--ll-text-15) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 @media (max-width: 980px) and (min-width: 761px) {
@@ -761,7 +761,7 @@ body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
   }
 
   body.ll-deck-page .ll-world-clock__time {
-    font-size: clamp(88px, 12vw, 120px);
+    font-size: calc(clamp(88px, 12vw, 120px) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-world-clock__city {
@@ -794,7 +794,7 @@ body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
   }
 
   body.ll-deck-page .ll-world-clock__time {
-    font-size: clamp(42px, 13vw, 88px);
+    font-size: calc(clamp(42px, 13vw, 88px) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: -0.08em;
   }
 
@@ -803,7 +803,7 @@ body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
     grid-template-areas: "current format" "date format";
     gap: 8px 12px;
     padding-bottom: 20px;
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-world-clock__meta > span {
@@ -818,7 +818,7 @@ body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
     min-width: 36px;
     min-height: 30px;
     padding-inline: 8px;
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-world-clock__cities {
@@ -834,17 +834,17 @@ body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
   }
 
   body.ll-deck-page .ll-world-clock__city h3 {
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     white-space: nowrap;
   }
 
   body.ll-deck-page .ll-world-clock__city [data-clock-offset],
   body.ll-deck-page .ll-world-clock__daypart {
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-world-clock__city time {
-    font-size: clamp(16px, 5vw, 22px);
+    font-size: calc(clamp(16px, 5vw, 22px) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -856,7 +856,7 @@ body.ll-deck-page .ll-world-clock__daypart [data-clock-icon] {
   }
 
   html body.ll-deck-page #lets-talk .ll-world-clock__city h3 {
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     white-space: normal;
   }
 }
@@ -1070,7 +1070,7 @@ body.ll-deck-page .ll-culture-board__heading h2 {
   margin: 0;
   color: var(--ll-brand-charcoal);
   font-family: var(--ll-sans) !important;
-  font-size: clamp(24px, 2vw, 34px);
+  font-size: calc(clamp(24px, 2vw, 34px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 500;
   line-height: .95;
   letter-spacing: -.055em;
@@ -1081,7 +1081,7 @@ body.ll-deck-page .ll-culture-board__heading nav {
   gap: clamp(18px, 2.8vw, 42px);
   color: #686b66;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(8px, .62vw, 10px);
+  font-size: calc(clamp(8px, .62vw, 10px) + var(--ll-global-text-size-adjustment, 0px));
   white-space: nowrap;
 }
 
@@ -1130,7 +1130,7 @@ body.ll-deck-page .ll-culture-card h3 {
   margin: 0 0 clamp(10px, 1.4vh, 16px);
   color: var(--ll-brand-charcoal);
   font-family: var(--ll-sans) !important;
-  font-size: clamp(13px, 1vw, 18px);
+  font-size: calc(clamp(13px, 1vw, 18px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.025em;
@@ -1141,7 +1141,7 @@ body.ll-deck-page .ll-culture-card__copy {
   margin: 0;
   color: #62665f;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(10px, .76vw, 13px);
+  font-size: calc(clamp(10px, .76vw, 13px) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.65;
 }
 
@@ -1162,7 +1162,7 @@ body.ll-deck-page .ll-culture-card__read {
   gap: 8px;
   color: #262825;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(10px, .72vw, 12px);
+  font-size: calc(clamp(10px, .72vw, 12px) + var(--ll-global-text-size-adjustment, 0px));
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1281,13 +1281,13 @@ body.ll-deck-page .ll-culture-card__read:is(:hover, :focus-visible) {
   }
 
   body.ll-deck-page .ll-culture-board__heading h2 {
-    font-size: 30px;
+    font-size: calc(30px + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-culture-board__heading nav {
     justify-content: flex-start;
     gap: 9px;
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-culture-board__projects {
@@ -1302,11 +1302,11 @@ body.ll-deck-page .ll-culture-card__read:is(:hover, :focus-visible) {
 
   body.ll-deck-page .ll-culture-card h3 {
     margin-bottom: 8px;
-    font-size: var(--ll-text-15);
+    font-size: calc(var(--ll-text-15) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-culture-card__copy {
-    font-size: var(--ll-text-12);
+    font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -1385,7 +1385,7 @@ body.ll-deck-page .ll-culture-card__read:is(:hover, :focus-visible) {
   }
 
   body.ll-deck-page .ll-service-product__copy h3 {
-    font-size: clamp(36px, 5vw, 52px);
+    font-size: calc(clamp(36px, 5vw, 52px) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__description {
@@ -1546,7 +1546,7 @@ body.ll-deck-page .ll-service-product {
   }
 
   body.ll-deck-page .ll-service-shop__brand h2 {
-    font-size: clamp(20px, 6vw, 25px);
+    font-size: calc(clamp(20px, 6vw, 25px) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-shop__panels {
@@ -1555,11 +1555,11 @@ body.ll-deck-page .ll-service-product {
 
   body.ll-deck-page .ll-service-product__copy > .ll-deck-kicker {
     margin-bottom: 12px;
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__copy h3 {
-    font-size: clamp(36px, 10vw, 46px);
+    font-size: calc(clamp(36px, 10vw, 46px) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__line {
@@ -1567,13 +1567,13 @@ body.ll-deck-page .ll-service-product {
   }
 
   body.ll-deck-page .ll-service-product__line {
-    font-size: var(--ll-text-13);
+    font-size: calc(var(--ll-text-13) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__description {
     max-width: 48ch;
     margin-top: 16px;
-    font-size: var(--ll-text-13);
+    font-size: calc(var(--ll-text-13) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.5;
     text-align: left;
   }
@@ -1602,12 +1602,12 @@ body.ll-deck-page .ll-service-product {
   body.ll-deck-page .ll-service-product__select {
     min-width: 0;
     gap: 5px;
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__select select {
     height: 38px;
-    font-size: var(--ll-text-12);
+    font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__cta,
@@ -1626,11 +1626,11 @@ body.ll-deck-page .ll-service-product {
 
   body.ll-deck-page .ll-service-product__details summary {
     padding-block: 12px;
-    font-size: var(--ll-text-12);
+    font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__details details p {
-    font-size: var(--ll-text-12);
+    font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -1645,7 +1645,7 @@ body.ll-deck-page .ll-service-product {
 
   body.ll-deck-page .ll-service-shop__tabs button {
     padding-inline: 8px;
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__buy {
@@ -1740,18 +1740,18 @@ body.ll-deck-page .ll-service-product__details {
   }
 
   body.ll-deck-page .ll-service-product__copy h3 {
-    font-size: clamp(32px, 8vw, 42px);
+    font-size: calc(clamp(32px, 8vw, 42px) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__line {
     margin-top: 6px;
-    font-size: var(--ll-text-13);
+    font-size: calc(var(--ll-text-13) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__description {
     max-width: 52ch;
     margin-top: 10px;
-    font-size: var(--ll-text-12);
+    font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 1.5;
     text-align: left;
   }
@@ -1769,12 +1769,12 @@ body.ll-deck-page .ll-service-product__details {
   body.ll-deck-page .ll-service-product__select {
     min-width: 0;
     gap: 5px;
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__select select {
     height: 38px;
-    font-size: var(--ll-text-11);
+    font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.ll-deck-page .ll-service-product__cta,
@@ -1811,13 +1811,13 @@ html body.ll-deck-page #what-i-do .ll-service-shop__brand h2,
 html body.ll-deck-page #the-work .ll-culture-board__heading h2,
 html body.ll-deck-page #what-i-do .ll-service-product__copy h3,
 html body.ll-deck-page #my-vibe .ll-deck-slide__vibe-copy h2 {
-  font-size: var(--deck-type-primary);
+  font-size: calc(var(--deck-type-primary) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1;
 }
 
 html body.ll-deck-page #the-work .ll-culture-card h3,
 html body.ll-deck-page #lets-talk .ll-world-clock__city h3 {
-  font-size: var(--deck-type-heading);
+  font-size: calc(var(--deck-type-heading) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.2;
 }
 
@@ -1826,7 +1826,7 @@ html body.ll-deck-page #what-i-do .ll-service-product__description,
 html body.ll-deck-page #what-i-do .ll-service-product__details details p,
 html body.ll-deck-page #my-vibe .ll-deck-slide__vibe-copy > p,
 html body.ll-deck-page #the-work .ll-culture-card__copy {
-  font-size: var(--deck-type-body);
+  font-size: calc(var(--deck-type-body) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.5;
 }
 
@@ -1843,11 +1843,11 @@ html body.ll-deck-page #lets-talk .ll-world-clock__meta,
 html body.ll-deck-page #lets-talk .ll-world-clock__city [data-clock-offset],
 html body.ll-deck-page #lets-talk .ll-world-clock__daypart,
 html body.ll-deck-page #lets-talk .ll-world-clock__format button {
-  font-size: var(--deck-type-label);
+  font-size: calc(var(--deck-type-label) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 html body:not(#global-square-corners).ll-deck-page #what-i-do .ll-service-product__cta {
-  font-size: calc(var(--deck-type-label) - 2px);
+  font-size: calc(calc(var(--deck-type-label) - 2px) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 @media (max-width: 980px), (hover: none) and (pointer: coarse) and (max-height: 600px) {

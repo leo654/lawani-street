@@ -8,7 +8,7 @@
   background:var(--ll-brand-black);
   color:var(--ll-brand-cream);
   font-family:var(--ll-mono);
-  font-size:var(--ll-text-12)
+  font-size:calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px))
 }
 .ll-deck-contact a:is(:hover,
 :focus-visible) {
@@ -101,18 +101,18 @@
   }
   .ll-deck-slide__vibe-copy h2 {
     margin-top:34px;
-    font-size:44px
+    font-size:calc(44px + var(--ll-global-text-size-adjustment, 0px))
   }
   .ll-deck-slide__vibe-copy > p:last-child {
     margin-top:32px;
-    font-size:var(--ll-text-16)
+    font-size:calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px))
   }
   .ll-deck-slide--services {
     display:block;
     padding:78px 18px 84px
   }
   .ll-deck-slide--services > h2 {
-    font-size:48px
+    font-size:calc(48px + var(--ll-global-text-size-adjustment, 0px))
   }
   .ll-deck-slide--services > figure {
     height:34vh;
@@ -139,7 +139,7 @@
   }
   .ll-deck-slide--work h2,
 .ll-deck-slide--contact h2 {
-    font-size:46px
+    font-size:calc(46px + var(--ll-global-text-size-adjustment, 0px))
   }
   .ll-deck-slide--work > div {
     position:static;
@@ -171,7 +171,7 @@
     gap:4px;
     color:inherit;
     font-family:var(--ll-mono);
-    font-size:var(--ll-text-11)
+    font-size:calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px))
   }
   .ll-deck__mobile-controls button {
     height:42px;
@@ -230,7 +230,7 @@
     grid-column:11
   }
   :where(body).home-index .ll-home-hero__rail {
-    font-size:var(--ll-text-10);
+    font-size:calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height:18px;
     letter-spacing:-0.02em
   }
@@ -279,7 +279,7 @@
 }
 @media(min-width:821px) {
   :where(body).home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
-    font-size:var(--ll-text-10);
+    font-size:calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height:18px;
     letter-spacing:-0.02em
   }
@@ -367,7 +367,7 @@ html[data-theme="light"] :where(body).home-index #ll-hero-title {
     padding-top:14px;
     padding-bottom:0;
     align-items:start;
-    font-size:var(--ll-text-10);
+    font-size:calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height:18px;
     letter-spacing:-0.02em
   }
@@ -464,7 +464,7 @@ body.ll-deck-page .ll-deck__chapters button b {
   min-width:2ch;
   color:currentColor;
   font-family:var(--ll-mono);
-  font-size:var(--ll-text-10);
+  font-size:calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight:400;
   font-variant-numeric:tabular-nums;
   opacity:0.5;
@@ -498,7 +498,7 @@ body.ll-deck-page :is(.ll-deck__menu-toggle,
   background:var(--ll-brand-cream);
   color:var(--ll-brand-black);
   font-family:var(--ll-mono);
-  font-size:var(--ll-text-12);
+  font-size:calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   text-align:center;
   text-transform:uppercase;
   transform:translate(-50%,-50%)

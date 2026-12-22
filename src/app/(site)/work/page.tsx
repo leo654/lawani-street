@@ -17,7 +17,7 @@ export default async function WorkPage() {
     <>
       <BodyClass name="work-index" />
       <PageStylesheet entry="work" />
-      <SiteHeader note={settings.headerNotes.work} contact="booking" />
+      <SiteHeader note={settings.headerNotes.work} />
       <MobileMenu current="work" />
       <MenuReel />
       <main id="main-content" data-page="work-index">

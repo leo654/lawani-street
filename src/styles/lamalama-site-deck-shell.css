@@ -189,7 +189,7 @@
   background:rgba(var(--ll-brand-cream-rgb),0.08);
   color:var(--ll-brand-cream);
   font-family:var(--ll-mono);
-  font-size:clamp(10px,0.56vw,11px);
+  font-size:calc(clamp(10px,0.56vw,11px) + var(--ll-global-text-size-adjustment, 0px));
   line-height:1;
   text-align:left;
   text-transform:uppercase;
@@ -364,7 +364,7 @@ a) {
 }
 .ll-deck-kicker {
   font-family:var(--ll-mono);
-  font-size:var(--ll-text-12);
+  font-size:calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing:0.02em;
   line-height:1.4
 }
@@ -495,7 +495,7 @@ body.ll-deck-page .ll-deck-slide.ll-deck-slide--resume {
   grid-column:1 / -1;
   max-width:38ch;
   margin-bottom:30px;
-  font-size:20px;
+  font-size:calc(20px + var(--ll-global-text-size-adjustment, 0px));
   line-height:1.3;
   text-transform:none
 }

@@ -37,14 +37,14 @@ html body.work-index .lwx :is(h1, h2, p, ol, li) {
    title, count and big number share one size and the year label is small. */
 html body.work-index:not(#lwx) .lwx :is(.lwx-title, .lwx-count, .lwx-preview__number) {
   max-width: none;
-  font-size: var(--lwx-big) !important;
+  font-size: calc(var(--lwx-big) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: 1 !important;
   letter-spacing: -0.02em !important;
 }
 
 html body.work-index:not(#lwx) .lwx .lwx-year__label {
   max-width: none;
-  font-size: var(--lwx-small) !important;
+  font-size: calc(var(--lwx-small) + var(--ll-global-text-size-adjustment, 0px)) !important;
   line-height: 15px !important;
   letter-spacing: 0.04em !important;
 }
@@ -69,7 +69,7 @@ html body.work-index .lwx-head {
 
 html body.work-index .lwx-title,
 html body.work-index .lwx-count {
-  font-size: var(--lwx-big);
+  font-size: calc(var(--lwx-big) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -93,7 +93,7 @@ html body.work-index .lwx-labels {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--lwx-rule);
   color: var(--lwx-muted);
-  font-size: var(--lwx-label);
+  font-size: calc(var(--lwx-label) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1;
   letter-spacing: 0.06em;
 }
@@ -135,7 +135,7 @@ html body.work-index .lwx-preview {
 
 html body.work-index .lwx-preview__number {
   margin-bottom: 16px;
-  font-size: var(--lwx-big);
+  font-size: calc(var(--lwx-big) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -188,7 +188,7 @@ html body.work-index .lwx-year__label {
   grid-column: 1;
   padding-top: 10px;
   color: var(--lwx-muted);
-  font-size: var(--lwx-small);
+  font-size: calc(var(--lwx-small) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 15px;
   letter-spacing: 0.04em;
 }
@@ -223,7 +223,7 @@ html body.work-index .lwx-row__thumb {
 html body.work-index .lwx-row__no,
 html body.work-index .lwx-row__field {
   color: var(--lwx-muted);
-  font-size: var(--lwx-small);
+  font-size: calc(var(--lwx-small) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 15px;
   letter-spacing: 0.04em;
   transition: color 160ms var(--motion-ease-out, ease);
@@ -236,7 +236,7 @@ html body.work-index .lwx-row__no {
 
 html body.work-index .lwx-row__title {
   grid-column: 2 / 4;
-  font-size: var(--lwx-title);
+  font-size: calc(var(--lwx-title) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 15px;
   letter-spacing: 0.02em;
 }

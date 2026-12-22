@@ -192,8 +192,8 @@ export const Projects: CollectionConfig = {
             {
               type: "row",
               fields: [
-                { name: "mark", type: "upload", relationTo: "media", required: true, admin: { description: "Logo or mark at the top of the case study; also the “next project” thumbnail." } },
-                { name: "panel", type: "upload", relationTo: "media", required: true, admin: { description: "Large picture on the “next project” panel." } },
+                { name: "mark", type: "upload", relationTo: "media", required: true, admin: { description: "Logo or mark at the top of the case study; also the “next project” thumbnail and the card in the home page’s Selected work section." } },
+                { name: "panel", type: "upload", relationTo: "media", required: true, admin: { description: "Large picture on the “next project” panel; also the full-screen picture in the home page’s Selected work section, unless one is set there." } },
               ],
             },
           ],

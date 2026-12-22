@@ -80,7 +80,7 @@ html[data-theme="light"] .contact-background::after {
   margin: 0;
   color: var(--contact-muted);
   font-family: var(--ll-mono);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -91,7 +91,7 @@ html[data-theme="light"] .contact-background::after {
   margin: clamp(36px, 6vh, 72px) 0 24px;
   color: var(--contact-paper);
   font-family: var(--ll-sans);
-  font-size: clamp(50px, 3.8vw, 58px);
+  font-size: calc(clamp(50px, 3.8vw, 58px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: -0.075em;
@@ -99,7 +99,7 @@ html[data-theme="light"] .contact-background::after {
 }
 
 html body.ll-contact-page .contact-intro h1 {
-  font-size: clamp(42px, 3.2vw, 48px) !important;
+  font-size: calc(clamp(42px, 3.2vw, 48px) + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 .contact-intro h1::after {
@@ -129,8 +129,8 @@ html body.ll-contact-page .contact-intro h1 {
   .contact-main { padding-top: 92px; }
   .contact-layout { gap: var(--space-6); }
   .contact-intro { display: block; }
-  .contact-intro h1 { max-width: 100%; margin-block: 34px 22px; font-size: clamp(42px, 11vw, 50px); }
-  html body.ll-contact-page .contact-intro h1 { font-size: clamp(40px, 10vw, 46px) !important; }
+  .contact-intro h1 { max-width: 100%; margin-block: 34px 22px; font-size: calc(clamp(42px, 11vw, 50px) + var(--ll-global-text-size-adjustment, 0px)); }
+  html body.ll-contact-page .contact-intro h1 { font-size: calc(clamp(40px, 10vw, 46px) + var(--ll-global-text-size-adjustment, 0px)) !important; }
 }
 
 /* Light, editorial contact layout: clear intro on the left, guided form on the right. */
@@ -179,7 +179,7 @@ html body.ll-contact-page .contact-intro h1 {
   max-width: 6ch;
   margin: clamp(112px, 11vh, 168px) 0 28px;
   color: var(--ll-orange);
-  font-size: clamp(72px, 5.8vw, 140px) !important;
+  font-size: calc(clamp(72px, 5.8vw, 140px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 0.96;
@@ -207,13 +207,13 @@ html body.ll-contact-page .contact-intro h1::after {
 
   html body.ll-contact-page .contact-intro h1 {
     margin-top: clamp(38px, 8vh, 90px);
-    font-size: clamp(64px, 10vw, 104px) !important;
+    font-size: calc(clamp(64px, 10vw, 104px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 
 @media (max-width: 680px) {
   html body.ll-contact-page .contact-main { padding-top: 92px; }
-  html body.ll-contact-page .contact-intro h1 { margin-block: 34px 22px; font-size: clamp(56px, 16vw, 82px) !important; }
+  html body.ll-contact-page .contact-intro h1 { margin-block: 34px 22px; font-size: calc(clamp(56px, 16vw, 82px) + var(--ll-global-text-size-adjustment, 0px)) !important; }
 }
 
 /* Warm, native-feeling contact panel using the site's established Gridlite type. */
@@ -287,7 +287,7 @@ html body.ll-contact-page .contact-kicker {
   margin: 0 0 20px;
   color: var(--contact-muted);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase !important;
@@ -298,7 +298,7 @@ html body.ll-contact-page .contact-card h1 {
   margin: 0;
   color: var(--contact-paper);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: clamp(42px, 4.4vw, 64px) !important;
+  font-size: calc(clamp(42px, 4.4vw, 64px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 700 !important;
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -315,7 +315,7 @@ html body.ll-contact-page .contact-email-alternative {
   margin: 20px 0 0;
   color: var(--contact-muted);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: var(--ll-text-16);
+  font-size: calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.5;
 }
 
@@ -347,7 +347,7 @@ html body.ll-contact-page .contact-form__field label {
   margin: 0 0 9px;
   color: var(--contact-muted);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase !important;
@@ -365,7 +365,7 @@ html body.ll-contact-page .contact-form__field :is(input, select, textarea) {
   background: transparent;
   color: var(--contact-paper);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: var(--ll-text-16);
+  font-size: calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.4;
   box-shadow: none;
   transition: border-color var(--ll-dur-fast) ease;
@@ -426,7 +426,7 @@ html body.ll-contact-page .contact-form__select-trigger {
   background: transparent;
   color: var(--contact-paper);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: var(--ll-text-16);
+  font-size: calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
@@ -507,7 +507,7 @@ html body.ll-contact-page .contact-form__select-option {
   background: transparent;
   color: var(--ll-brand-cream);
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 600;
   letter-spacing: 0.025em;
   text-align: left;
@@ -518,7 +518,7 @@ html body.ll-contact-page .contact-form__select-option {
 
 html body.ll-contact-page .contact-form__select-option > span:last-child {
   color: rgba(var(--ll-brand-cream-rgb), 0.48);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0.08em;
 }
 
@@ -580,7 +580,7 @@ html body.ll-contact-page .contact-form__submit {
   border-radius: 0;
   background: var(--ll-brand-cream);
   color: var(--ll-brand-charcoal);
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0.08em;
   font-weight: 600 !important;
   cursor: pointer;
@@ -601,7 +601,7 @@ html body.ll-contact-page .contact-form__actions p,
 html body.ll-contact-page .contact-form__privacy {
   margin: 0;
   color: var(--contact-muted);
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.5;
 }
 
@@ -617,7 +617,7 @@ html body.ll-contact-page .contact-form__privacy a {
 html body.ll-contact-page .contact-form__status {
   margin: 10px 0 0;
   color: var(--contact-muted);
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
 }
 
 html body.ll-contact-page .contact-form__status:empty { display: none; }
@@ -630,12 +630,12 @@ html body.ll-contact-page .contact-form__status:empty { display: none; }
 
   html body.ll-contact-page .contact-card { padding: 28px 22px; }
   html body.ll-contact-page .contact-kicker { margin-bottom: 14px; }
-  html body.ll-contact-page .contact-card h1 { font-size: clamp(24px, 8vw, 40px) !important; }
-  html body.ll-contact-page .contact-email-alternative { margin: 16px 0 0; font-size: var(--ll-text-14); }
+  html body.ll-contact-page .contact-card h1 { font-size: calc(clamp(24px, 8vw, 40px) + var(--ll-global-text-size-adjustment, 0px)) !important; }
+  html body.ll-contact-page .contact-email-alternative { margin: 16px 0 0; font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px)); }
   html body.ll-contact-page .contact-form { padding-top: 26px; }
   html body.ll-contact-page .contact-form__grid { grid-template-columns: 1fr; gap: 22px; }
   html body.ll-contact-page .contact-form__field--wide { grid-column: 1; }
-  html body.ll-contact-page .contact-form__field :is(input, select, textarea) { font-size: var(--ll-text-16); }
+  html body.ll-contact-page .contact-form__field :is(input, select, textarea) { font-size: calc(var(--ll-text-16) + var(--ll-global-text-size-adjustment, 0px)); }
   html body.ll-contact-page .contact-form__footer { gap: 14px; margin-top: 26px; padding-top: 18px; }
   html body.ll-contact-page .contact-form__actions { align-items: flex-start; flex-direction: column; gap: 14px; }
 }

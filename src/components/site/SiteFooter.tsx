@@ -7,7 +7,7 @@ export default async function SiteFooter() {
   const settings = await getSettings();
   const year = new Date().getFullYear();
   return (
-    <footer className="ll-footer" id="contact">
+    <footer className="ll-footer" id="contact" data-ll-section-note="Start a conversation">
       <div className="ll-footer__panel">
         <div className="ll-footer__endcap">
           <div className="ll-footer__studio">

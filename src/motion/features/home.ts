@@ -4,6 +4,7 @@ import { all, pageIs } from "../dom";
 import { gsap, ScrollTrigger } from "../gsap";
 import { reducedMotion, scheduleFrame } from "../runtime";
 import type { Scope } from "../scope";
+import { setupCaseReel } from "./caseReel";
 
 /** Runs `retry` once, on the first real user gesture (used when autoplay is refused). */
 function retryOnFirstGesture(scope: Scope, retry: () => void) {
@@ -206,4 +207,5 @@ export function setupHome(scope: Scope): void {
   initHomeHero(scope);
   initAboutVideos(scope);
   initManifestoReveal(scope);
+  setupCaseReel(scope);
 }

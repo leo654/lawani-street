@@ -17,7 +17,7 @@
 }
 :where(body).ll-site-footer-page :is(.ll-manifesto h2,
 .ll-footer h2 ) {
-  font-size:var(--ll-type-h2);
+  font-size:calc(var(--ll-type-h2) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-h2)
 }
 :where(body).ll-site-footer-page :is(.ll-services-contact > p,
@@ -25,7 +25,7 @@
 .ll-manifesto__copy p,
 .ll-pitchdeck-invite__copy p,
 .ll-footer__copy ) {
-  font-size:var(--ll-text-14);
+  font-size:calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-body)
 }
 :where(body).ll-site-footer-page .ll-footer__actions a {
@@ -403,7 +403,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   margin: 0 0 8px;
   color: #858585 !important;
   font-family: var(--ll-sans) !important;
-  font-size: var(--ll-text-12) !important;
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   line-height: 1.35;
@@ -413,7 +413,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   margin: 0;
   color: var(--ll-brand-charcoal) !important;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(30px, 3.2vw, 46px) !important;
+  font-size: calc(clamp(30px, 3.2vw, 46px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 500 !important;
   letter-spacing: -0.06em !important;
   line-height: 0.94 !important;
@@ -441,7 +441,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   margin: 0 0 2px;
   color: #555 !important;
   font-family: var(--ll-sans) !important;
-  font-size: var(--ll-text-12) !important;
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
 }
@@ -470,7 +470,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   margin: 0;
   color: var(--ll-brand-charcoal) !important;
   font-family: var(--ll-sans) !important;
-  font-size: var(--ll-text-11) !important;
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
   line-height: 1.5;
@@ -610,11 +610,11 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
 :where(body).ll-site-footer-page .ll-footer__studio > p {
   margin-bottom: 18px;
   color: #60605d !important;
-  font-size: var(--ll-text-10) !important;
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: 0.14em !important;
 }
 :where(body).ll-site-footer-page .ll-footer__studio h2 {
-  font-size: clamp(4.75rem, 10.5vw, 10rem) !important;
+  font-size: calc(clamp(4.75rem, 10.5vw, 10rem) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -0.085em !important;
   line-height: 0.78 !important;
 }
@@ -625,7 +625,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   white-space: nowrap;
 }
 :where(body).ll-site-footer-page .ll-footer__year {
-  font-size: var(--ll-text-10) !important;
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px)) !important;
   padding-bottom: 14px;
 }
 :where(body).ll-site-footer-page .ll-footer__marquee {
@@ -654,7 +654,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   color: rgba(255, 255, 255, 0.9);
   content: "LAGOS, NIGERIA  /  INDEPENDENT BY NATURE";
   font-family: var(--ll-sans);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0.12em;
   text-align: right;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
@@ -682,7 +682,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   gap: clamp(28px, 6vw, 104px);
 }
 :where(body).ll-site-footer-page .ll-footer__studio h2 {
-  font-size: clamp(4.75rem, 10.5vw, 10rem) !important;
+  font-size: calc(clamp(4.75rem, 10.5vw, 10rem) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -0.095em !important;
   line-height: 0.72 !important;
 }
@@ -704,7 +704,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   padding-bottom: 18px;
 }
 :where(body).ll-site-footer-page .ll-footer__utility :where(a, p) {
-  font-size: var(--ll-text-10) !important;
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: 0.055em !important;
 }
 @media (max-width: 720px) {
@@ -723,7 +723,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
 @media (max-width: 720px) {
 
   :where(body).ll-site-footer-page .ll-footer__studio h2 {
-    font-size: clamp(3rem, 13vw, 4.5rem) !important;
+    font-size: calc(clamp(3rem, 13vw, 4.5rem) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 @media (max-width: 720px) {
@@ -755,7 +755,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
 @media (max-width: 720px) {
 
   :where(body).ll-site-footer-page .ll-footer__marquee::after {
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: 0.08em;
   }
 }
@@ -939,7 +939,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   border: 1px dashed rgba(32, 34, 31, 0.34);
   color: var(--ll-brand-charcoal) !important;
   font-family: var(--ll-mono) !important;
-  font-size: var(--ll-text-12) !important;
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: 0 !important;
   line-height: 1.1;
   transition: color var(--motion-control) var(--motion-ease-out), background-color var(--motion-control) var(--motion-ease-out), border-color var(--motion-control) var(--motion-ease-out);
@@ -997,7 +997,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
     min-height: 40px;
     gap: 8px;
     padding: 6px 9px;
-    font-size: var(--ll-text-11) !important;
+    font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 @media (max-width: 560px) {
@@ -1018,7 +1018,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   border-top: 1px solid currentColor;
   color: inherit;
   font-family: var(--ll-mono, monospace);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -1149,7 +1149,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
     min-height: 40px;
     gap: 8px;
     padding: 6px 9px;
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 @media (max-width: 560px) {
@@ -1189,7 +1189,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   -webkit-text-stroke: 0.9px rgba(226, 230, 239, calc(0.22 + var(--footer-relight) * 0.22));
   content: "LAWANI ST.";
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: clamp(360px, 48vw, 960px);
+  font-size: calc(clamp(360px, 48vw, 960px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.72;
@@ -1215,7 +1215,7 @@ html:is([data-theme], :not([data-theme])) body.ll-site-footer-page .ll-footer__p
   text-stroke: 1.15px rgba(240, 243, 250, 0.78);
   content: "LAWANI ST.";
   font-family: var(--ll-sans, "Gridlite"), sans-serif;
-  font-size: clamp(360px, 48vw, 960px);
+  font-size: calc(clamp(360px, 48vw, 960px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.72;
@@ -1336,7 +1336,7 @@ body.ll-site-footer-page .ll-footer__utility {
   background: var(--footer-utility-bg);
   color: var(--footer-utility-ink) !important;
   font-family: var(--ll-mono, monospace);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 400;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1431,7 +1431,7 @@ body.ll-site-footer-page .ll-footer__utility a:focus-visible {
   background: var(--footer-utility-bg);
   color: var(--footer-utility-ink) !important;
   font-family: var(--ll-mono, monospace);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 400;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1454,7 +1454,7 @@ body.ll-site-footer-page .ll-footer__utility a:focus-visible {
   border: 1px dashed currentColor;
   background: transparent;
   font: inherit;
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0;
 }
 :is(.cs-footer, .lwa-footer) .ll-footer__utility nav.ll-footer__social-links svg {
@@ -1511,7 +1511,7 @@ body.ll-site-footer-page .ll-footer__utility a:focus-visible {
     right: -0.18em;
     left: -0.18em;
     bottom: 7%;
-    font-size: clamp(320px, 90vw, 520px);
+    font-size: calc(clamp(320px, 90vw, 520px) + var(--ll-global-text-size-adjustment, 0px));
     clip-path: inset(42% 0 0);
   }
 }
@@ -1541,7 +1541,7 @@ body.ll-site-footer-page .ll-footer__utility a:focus-visible {
     min-height: 36px;
     justify-content: center;
     padding: 5px 6px;
-    font-size: var(--ll-text-9) !important;
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px)) !important;
     white-space: nowrap;
   }
 }
@@ -1603,7 +1603,7 @@ body.ll-site-footer-page .ll-footer__utility a:focus-visible {
     min-height: 36px;
     justify-content: center;
     padding: 5px 6px;
-    font-size: var(--ll-text-9);
+    font-size: calc(var(--ll-text-9) + var(--ll-global-text-size-adjustment, 0px));
     white-space: nowrap;
   }
 }
@@ -1616,14 +1616,14 @@ body.ll-site-footer-page .ll-footer__utility a:focus-visible {
 
   body.ll-site-footer-page .ll-footer__utility nav.ll-footer__social-links a {
     padding-inline: 4px;
-    font-size: var(--ll-text-8) !important;
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 @media (max-width: 360px) {
 
   :is(.cs-footer, .lwa-footer) .ll-footer__utility nav.ll-footer__social-links a {
     padding-inline: 4px;
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 @media (max-width: 720px) {
@@ -1787,7 +1787,7 @@ body.work-index .lwa-footer .ll-footer__utility {
 
 /* Home's body sets the footer's base type; other pages inherit their own, so pin it here. */
 :where(body).ll-site-footer-page .ll-footer {
-  font-size: 14px;
+  font-size: calc(14px + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.55;
 }
 

@@ -105,7 +105,7 @@ body.ll-deck-page .ll-culture-card__share:is(:hover, :focus-visible) {
     background: transparent;
     color: var(--deck-ink);
     font-family: var(--ll-sans, "Gridlite", sans-serif);
-    font-size: clamp(8px, 2.4vw, 10px);
+    font-size: calc(clamp(8px, 2.4vw, 10px) + var(--ll-global-text-size-adjustment, 0px));
     font-weight: 600;
     letter-spacing: 0.02em;
     line-height: 1;
@@ -127,7 +127,7 @@ body.ll-deck-page .ll-culture-card__share:is(:hover, :focus-visible) {
     grid-row: 1;
     color: rgba(32, 34, 31, 0.8);
     font-family: var(--ll-mono);
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
     font-weight: 400;
     line-height: 1;
     opacity: 1;
@@ -137,7 +137,7 @@ body.ll-deck-page .ll-culture-card__share:is(:hover, :focus-visible) {
     grid-row: 2;
     overflow: hidden;
     font-family: var(--ll-sans, "Gridlite", sans-serif) !important;
-    font-size: clamp(7px, 2vw, 9px) !important;
+    font-size: calc(clamp(7px, 2vw, 9px) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: 0 !important;
     text-overflow: ellipsis;
     white-space: nowrap;

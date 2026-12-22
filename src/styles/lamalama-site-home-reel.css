@@ -111,7 +111,7 @@ body.ll-showreel-open {
   background:rgba(var(--ll-brand-black-rgb),0.68);
   color:inherit;
   font-family:var(--ll-mono);
-  font-size:var(--ll-text-10);
+  font-size:calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   text-transform:uppercase;
   cursor:pointer;
   -webkit-backdrop-filter:blur(10px);
@@ -130,7 +130,7 @@ body.ll-showreel-open {
   bottom:max(18px,env(safe-area-inset-bottom));
   left:var(--ll-gutter);
   font-family:var(--ll-mono);
-  font-size:var(--ll-text-10);
+  font-size:calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   text-transform:uppercase
 }
 .ll-hero-showreel__seek {
@@ -208,7 +208,7 @@ body.ll-showreel-open {
 .ll-hero h1 {
   max-width:100%;
   margin:0 0 clamp(32px,4vh,56px);
-  font-size:clamp(56px,7vw,120px);
+  font-size:calc(clamp(56px,7vw,120px) + var(--ll-global-text-size-adjustment, 0px));
   font-weight:600;
   line-height:0.92;
   letter-spacing:-0.04em;
@@ -217,7 +217,7 @@ body.ll-showreel-open {
 .ll-hero p {
   max-width:var(--ll-text-measure);
   margin:0 auto;
-  font-size:clamp(18px,1.5vw,26px);
+  font-size:calc(clamp(18px,1.5vw,26px) + var(--ll-global-text-size-adjustment, 0px));
   line-height:1.4;
   color:var(--ll-white)
 }

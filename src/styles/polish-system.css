@@ -1,0 +1,97 @@
+/*
+ * Polish system (design polish plan, phase 2): the shared rules that the pages had drifted from.
+ * Imported last on every site page (not the pitch deck), so it settles the earlier layers.
+ *
+ * Type steps in use across the site: 11 (meta), 13 (labels and UI), 14 (body), 30 (subheads),
+ * 60 (section and page titles) and 90px (display). Display sizes keep the type grid's 10px rounding.
+ * Spacing steps: 24, 48, 96 and 144px.
+ */
+
+:root {
+  --ll-step-meta: 11px;
+  --ll-step-ui: 13px;
+  --ll-step-body: 14px;
+  --ll-step-subhead: 30px;
+  --ll-step-title: clamp(40px, 4.17vw, 60px);
+  --ll-step-display: clamp(48px, 6.25vw, 90px);
+
+  --ll-space-1: 24px;
+  --ll-space-2: 48px;
+  --ll-space-3: 96px;
+  --ll-space-4: 144px;
+  /* One section padding per screen size. */
+  --ll-section-space: var(--ll-space-4);
+}
+
+@media (max-width: 991px) {
+  :root {
+    --ll-section-space: var(--ll-space-3);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ll-section-space: 72px;
+  }
+}
+
+/* ---------------------------------------------------------------- smallest text: 11px floor */
+
+/* Every size set from the 10px token (footer line, credits, small labels) now lands at 11px. */
+html body:not(.ll-pitch-page) {
+  --ll-text-10: var(--ll-step-meta);
+}
+
+html body:not(#ll-polish) .lwa-hover-preview :is(span, p) {
+  font-size: calc(var(--ll-step-meta) + var(--ll-global-text-size-adjustment, 0px)) !important;
+}
+
+/* ---------------------------------------------------------------- titles on one size */
+
+/* Section titles: Expertise was 50px beside the 60px About and "Let's talk" titles. */
+html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-sets__intro h2#ll-services-title {
+  font-size: calc(round(var(--ll-step-title), 10px) + var(--ll-global-text-size-adjustment, 0px)) !important;
+}
+
+/* Page titles: Privacy's 90px title matches Contact's 60px, and its body uses the 14px body size
+   used everywhere else (its 30px subheads already sit on the subhead step). */
+html body:not(#ll-polish) .cookie-privacy-page__content h1 {
+  font-size: calc(round(var(--ll-step-title), 10px) + var(--ll-global-text-size-adjustment, 0px)) !important;
+}
+
+html body:not(#ll-polish) .cookie-privacy-page__content :is(p, li) {
+  font-size: calc(var(--ll-step-body) + var(--ll-global-text-size-adjustment, 0px)) !important;
+}
+
+/* ---------------------------------------------------------------- buttons: solid and outline only */
+
+/* Footer links (Instagram, LinkedIn, Book a call): standard outlines. Dashed stays the deck's. */
+html body:not(#ll-polish) :is(.ll-footer, .cs-footer, .lwa-footer) .ll-footer__social-links a:not(:hover, :focus-visible) {
+  border-style: solid !important;
+}
+
+/* Back to top: charcoal with a cream arrow, orange on hover like every other button. */
+html body:not(#ll-polish) .ll-footer__back-to-top:not(:hover, :focus-visible) {
+  border-color: var(--ll-brand-charcoal, #20221f) !important;
+  background: var(--ll-brand-charcoal, #20221f) !important;
+  color: var(--ll-brand-cream, #f4f2ec) !important;
+}
+
+html body:not(#ll-polish) .ll-footer__back-to-top:not(:hover, :focus-visible) > :is(span, svg, .ll-icon) {
+  color: inherit !important;
+}
+
+/* ---------------------------------------------------------------- labels on the left gutter */
+
+/* "[ Featured work ]" sat at the right; bracket labels start at the left gutter everywhere. */
+html body.home-index:not(#ll-polish) .ll-work-intro .ll-label {
+  grid-column: 1 / span 4 !important;
+  justify-self: start !important;
+}
+
+/* ---------------------------------------------------------------- two darks */
+
+/* Charcoal for content sections; one near-black (the footer's) for the reel and the footer. */
+html body.home-index .ll-reel {
+  --reel-night: var(--ll-brand-black, #070807);
+}

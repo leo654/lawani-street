@@ -36,8 +36,8 @@ html body.ll-deck-page.ll-pitch-page .ll-deck {
   --ds-gap: 24px;
 }
 
-/* One paper colour for the light chapters (Thoughts was white, Let's talk grey). */
-html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #the-work, #lets-talk),
+/* One paper colour for the light chapters (Thoughts was white, Let's talk grey; the résumé was orange). */
+html body.ll-deck-page.ll-pitch-page :is(#resume, #what-i-do, #the-work, #lets-talk),
 html body.ll-deck-page.ll-pitch-page #the-work .ll-culture-board,
 html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock {
   background-color: var(--deck-paper, #f4f2ec) !important;
@@ -53,7 +53,7 @@ html body.ll-deck-page.ll-pitch-page .ll-deck-frame__foot {
   align-items: center;
   justify-content: space-between;
   margin: 0;
-  font-size: var(--ds-label);
+  font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: var(--ds-label-track);
   line-height: 16px;
   text-transform: uppercase;
@@ -102,7 +102,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
    three different letter spacings). */
 html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-talk) h2 {
   margin: 0;
-  font-size: var(--ds-title) !important;
+  font-size: calc(var(--ds-title) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -2px !important;
   line-height: 1 !important;
   text-align: left;
@@ -190,7 +190,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     border: 0 !important;
     background: none !important;
     color: var(--ds-muted) !important;
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
     line-height: 16px !important;
     text-decoration: none !important;
@@ -242,7 +242,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     padding: 0 !important;
     border: 1px solid var(--ds-rule) !important;
     background: transparent !important;
-    font-size: 16px !important;
+    font-size: calc(16px + var(--ll-global-text-size-adjustment, 0px)) !important;
     transform: none !important;
   }
 
@@ -265,14 +265,14 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     height: 20px !important;
     place-items: center !important;
     margin: 0 !important;
-    font-size: 20px !important;
+    font-size: calc(20px + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 20px !important;
     transform: none !important;
   }
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-shop__arrow .ll-arrow-glyph__character {
     display: block !important;
-    font-size: 20px !important;
+    font-size: calc(20px + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 20px !important;
   }
 
@@ -349,21 +349,21 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__copy .ll-deck-kicker {
     color: var(--ds-muted);
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
     line-height: 16px !important;
   }
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__copy h3 {
     margin-top: 20px !important;
-    font-size: 40px !important;
+    font-size: calc(40px + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: -1px !important;
     line-height: 1 !important;
   }
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__line {
     margin-top: 16px !important;
-    font-size: var(--ds-body) !important;
+    font-size: calc(var(--ds-body) + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 22px !important;
   }
 
@@ -373,7 +373,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     margin-top: auto !important;
     padding-top: 24px;
     color: var(--ds-muted);
-    font-size: var(--ds-body) !important;
+    font-size: calc(var(--ds-body) + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 22px !important;
     hyphens: manual;
   }
@@ -405,7 +405,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     bottom: 14px;
     left: 16px;
     color: var(--ds-muted);
-    font-size: var(--ds-label);
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: var(--ds-label-track);
     line-height: 16px;
   }
@@ -428,7 +428,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__select > span:first-child {
     color: var(--ds-muted) !important;
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
     line-height: 16px !important;
   }
@@ -447,7 +447,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     border-radius: 0 !important;
     background: transparent !important;
     color: inherit !important;
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
     text-overflow: ellipsis;
   }
@@ -462,7 +462,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     margin: 0 !important;
     background: var(--deck-ink, #20221f) !important;
     color: var(--deck-paper, #f4f2ec) !important;
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
   }
 
@@ -482,7 +482,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__details summary::after {
     top: calc(50% - 2px) !important;
     bottom: auto !important;
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 16px !important;
   }
 
@@ -493,7 +493,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__details summary {
     min-height: 44px !important;
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
     line-height: 16px !important;
   }
@@ -502,7 +502,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     margin: 0 !important;
     padding: 0 0 16px !important;
     color: var(--ds-muted);
-    font-size: 13px !important;
+    font-size: calc(13px + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 20px !important;
   }
 
@@ -535,7 +535,7 @@ html body.ll-deck-page.ll-pitch-page :is(#what-i-do, #my-vibe, #the-work, #lets-
     max-width: 62ch !important;
     margin: 0 !important;
     color: var(--ds-muted) !important;
-    font-size: var(--ds-body) !important;
+    font-size: calc(var(--ds-body) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: 0 !important;
     line-height: 22px !important;
   }
@@ -646,7 +646,7 @@ html body.ll-deck-page.ll-pitch-page #my-vibe .ll-deck-vibe-grid figcaption {
   padding: 0 5px;
   background: rgba(10, 11, 10, 0.72);
   color: #f4f2ec !important;
-  font-size: var(--ds-label) !important;
+  font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: var(--ds-label-track) !important;
   line-height: 16px !important;
 }
@@ -685,7 +685,7 @@ html body.ll-deck-page.ll-pitch-page #my-vibe .ll-deck-vibe-grid figcaption {
     padding: 0 0 14px;
     border-bottom: 1px solid var(--ds-rule);
     color: var(--ds-muted);
-    font-size: var(--ds-label);
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: var(--ds-label-track);
     line-height: 16px;
   }
@@ -747,7 +747,7 @@ html body.ll-deck-page.ll-pitch-page #my-vibe .ll-deck-vibe-grid figcaption {
 
   html body.ll-deck-page.ll-pitch-page #the-work .ll-culture-card h3 {
     margin: 20px 0 0 !important;
-    font-size: 20px !important;
+    font-size: calc(20px + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: -0.5px !important;
     line-height: 1.2 !important;
   }
@@ -756,7 +756,7 @@ html body.ll-deck-page.ll-pitch-page #my-vibe .ll-deck-vibe-grid figcaption {
     max-width: 40ch;
     margin: 12px 0 0 !important;
     color: var(--ds-muted) !important;
-    font-size: var(--ds-body) !important;
+    font-size: calc(var(--ds-body) + var(--ll-global-text-size-adjustment, 0px)) !important;
     line-height: 22px !important;
   }
 
@@ -771,7 +771,7 @@ html body.ll-deck-page.ll-pitch-page #my-vibe .ll-deck-vibe-grid figcaption {
   }
 
   html body.ll-deck-page.ll-pitch-page #the-work .ll-culture-card__read {
-    font-size: var(--ds-label) !important;
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: var(--ds-label-track) !important;
     line-height: 16px !important;
   }
@@ -841,7 +841,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__lead {
   max-width: 44ch;
   margin: 24px 0 0;
   color: var(--ds-muted);
-  font-size: var(--ds-body);
+  font-size: calc(var(--ds-body) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 22px;
 }
 
@@ -849,7 +849,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__email {
   display: inline-block;
   margin-top: 0;
   color: inherit;
-  font-size: 30px;
+  font-size: calc(30px + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: -1px;
   line-height: 1;
   text-decoration: none;
@@ -864,7 +864,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__email {
 
 @media (min-width: 981px) and (min-height: 641px) {
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__email {
-    font-size: 40px;
+    font-size: calc(40px + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
@@ -896,7 +896,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__primary:not(:hover, :f
 html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__time {
   display: block;
   margin: 0 !important;
-  font-size: var(--ds-title) !important;
+  font-size: calc(var(--ds-title) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -2px !important;
   line-height: 1 !important;
   white-space: nowrap;
@@ -905,7 +905,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__time {
 html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__label {
   margin: 16px 0 0;
   color: var(--deck-ink, #20221f);
-  font-size: var(--ds-label);
+  font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: var(--ds-label-track);
   line-height: 16px;
 }
@@ -918,7 +918,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__meta {
   margin: 0 !important;
   padding: 0 !important;
   color: var(--ds-muted);
-  font-size: var(--ds-label);
+  font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: var(--ds-label-track);
   line-height: 16px;
 }
@@ -941,7 +941,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__format button {
   background: transparent !important;
   /* Muted against the ink itself: inheriting the muted wrapper colour made the unselected "12H" 2:1. */
   color: color-mix(in srgb, var(--deck-ink, #20221f) 72%, transparent) !important;
-  font-size: var(--ds-label) !important;
+  font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: var(--ds-label-track) !important;
 }
 
@@ -984,21 +984,21 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city > div {
 
 html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city h3 {
   margin: 0 !important;
-  font-size: 20px !important;
+  font-size: calc(20px + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -0.5px !important;
   line-height: 1.2 !important;
   white-space: nowrap;
 }
 
 html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city time {
-  font-size: 40px !important;
+  font-size: calc(40px + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -1px !important;
   line-height: 1 !important;
 }
 
 html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-clock-offset], .ll-world-clock__daypart) {
   color: var(--ds-muted) !important;
-  font-size: var(--ds-label) !important;
+  font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: var(--ds-label-track) !important;
   line-height: 16px !important;
   white-space: nowrap;
@@ -1021,7 +1021,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__copy h3 {
     margin-top: 12px !important;
-    font-size: 30px !important;
+    font-size: calc(30px + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__buy {
@@ -1063,7 +1063,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
   }
 
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__email {
-    font-size: 30px;
+    font-size: calc(30px + var(--ll-global-text-size-adjustment, 0px));
   }
 
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__actions {
@@ -1076,7 +1076,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
   }
 
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city time {
-    font-size: 30px !important;
+    font-size: calc(30px + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__label {
@@ -1216,7 +1216,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
 
 
   html body.ll-deck-page.ll-pitch-page #what-i-do .ll-service-product__copy h3 {
-    font-size: 40px !important;
+    font-size: calc(40px + var(--ll-global-text-size-adjustment, 0px)) !important;
     letter-spacing: -1px !important;
   }
 
@@ -1303,7 +1303,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
     gap: 6px 16px;
     margin: 16px 0 0;
     color: var(--ds-muted);
-    font-size: var(--ds-label);
+    font-size: calc(var(--ds-label) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: var(--ds-label-track);
     line-height: 16px;
   }
@@ -1318,7 +1318,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
   /* -1px tracking keeps the address on one line on a 390px phone (294px of text in a 302px column); at -0.5px it
      broke after the @. Narrower phones still break there. */
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-talk__email {
-    font-size: 20px;
+    font-size: calc(20px + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: -1px;
   }
 
@@ -1361,7 +1361,7 @@ html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city :is([data-
   }
 
   html body.ll-deck-page.ll-pitch-page #lets-talk .ll-world-clock__city time {
-    font-size: 30px !important;
+    font-size: calc(30px + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 
@@ -1386,22 +1386,11 @@ html body.ll-deck-page.ll-pitch-page :is(
   text-align-last: left !important;
 }
 
-/* Opening résumé slide: warm brand-orange field with black type throughout. Cream on this orange is only 3:1
-   (2.25:1 for the muted lines), too faint for small text; black is 6:1 and muted black 5:1. */
-html body.ll-deck-page.ll-pitch-page #resume {
-  --deck-paper: var(--ll-brand-orange);
-  --deck-ink: var(--ll-text-on-orange);
-  background-color: var(--ll-brand-orange) !important;
-  color: var(--ll-text-on-orange);
-}
-
+/* Opening résumé slide: the same white paper and ink as the other light chapters, with the deck's muted text
+   and rule colours (it was a brand-orange field). */
 html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv {
-  --cv-ink: var(--ll-text-on-orange);
-  --cv-muted: rgba(var(--ll-brand-black-rgb), 0.78);
-  --cv-rule: rgba(var(--ll-brand-black-rgb), 0.28);
-  color: var(--ll-text-on-orange);
-}
-
-html body.ll-deck-page.ll-pitch-page #resume .ll-deck-cv__folio {
-  color: var(--ll-text-on-orange);
+  --cv-ink: var(--deck-ink, #20221f);
+  --cv-muted: var(--ds-muted);
+  --cv-rule: var(--ds-rule);
+  color: var(--cv-ink);
 }

@@ -208,7 +208,7 @@
 /* Canonical responsive typography contract.
    Kept last so legacy component declarations cannot bypass the system. */
 :where(body).home-index .ll-home-hero h1 {
-  font-size: var(--ll-type-display);
+  font-size: calc(var(--ll-type-display) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-display);
 }
 
@@ -216,17 +216,17 @@
   .ll-manifesto h2,
   .ll-footer h2
 ) {
-  font-size: var(--ll-type-h2);
+  font-size: calc(var(--ll-type-h2) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-h2);
 }
 
 :where(body).home-index .ll-services-columns h3 {
-  font-size: var(--ll-type-h3);
+  font-size: calc(var(--ll-type-h3) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-h3);
 }
 
 :where(body).home-index .ll-home-hero__message > p,:where(body).home-index .ll-manifesto__copy {
-  font-size: var(--ll-type-body-large);
+  font-size: calc(var(--ll-type-body-large) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-body-large);
 }
 
@@ -237,7 +237,7 @@
   .ll-pitchdeck-invite__copy p,
   .ll-footer__copy
 ) {
-  font-size: var(--ll-type-body);
+  font-size: calc(var(--ll-type-body) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-body);
 }
 
@@ -280,7 +280,7 @@
   .ll-pd-principles-list article > span,
   .ll-pd-noscript
 ) {
-  font-size: var(--ll-type-compact-metadata);
+  font-size: calc(var(--ll-type-compact-metadata) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-label);
   font-weight: 800;
 }
@@ -301,7 +301,7 @@
   .ll-pd-nav button,
   .ll-pd-contact__footer a
 ) {
-  font-size: var(--ll-type-button);
+  font-size: calc(var(--ll-type-button) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-button);
 }
 

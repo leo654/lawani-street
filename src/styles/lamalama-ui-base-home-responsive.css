@@ -27,7 +27,7 @@
   :where(body).home-index .ll-home-hero__social-link--linkedin { grid-column: 11; }
 
   :where(body).home-index .ll-home-hero__rail {
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 18px;
     letter-spacing: -0.02em;
   }
@@ -86,7 +86,7 @@
 
 @media (min-width: 821px) {
   :where(body).home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 18px;
     letter-spacing: -0.02em;
   }
@@ -192,7 +192,7 @@ html[data-theme="light"] :where(body).home-index #ll-hero-title {
     padding-top: 14px;
     padding-bottom: 0;
     align-items: start;
-    font-size: var(--ll-text-10);
+    font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
     line-height: 18px;
     letter-spacing: -0.02em;
   }
@@ -307,7 +307,7 @@ body.ll-deck-page .ll-deck__chapters button b {
   min-width: 2ch;
   color: currentColor;
   font-family: var(--ll-mono);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   opacity: 0.5;
@@ -340,7 +340,7 @@ body.ll-deck-page :is(.ll-deck__menu-toggle, .ll-deck__close, .ll-deck__chapters
   background: var(--ll-brand-cream);
   color: var(--ll-brand-black);
   font-family: var(--ll-mono);
-  font-size: var(--ll-text-12);
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px));
   text-align: center;
   text-transform: uppercase;
   transform: translate(-50%, -50%);

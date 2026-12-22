@@ -44,7 +44,7 @@ html body.work-index .lwx-row__title {
 }
 
 html body.work-index .lwx-row__arrow {
-  font-size: 13px;
+  font-size: calc(13px + var(--ll-global-text-size-adjustment, 0px));
 }
 
 @media (max-width: 600px) {
@@ -59,14 +59,14 @@ html body.work-index .lwx-row__arrow {
   }
 
   html body.work-index .lwx-row__arrow {
-    font-size: 12px;
+    font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px));
   }
 }
 
 /* Case-study identity row: scale the project name, disciplines and year together. */
 html body.case-study h1.cs-title,
 html body.case-study .cs-hero .cs-tags li {
-  font-size: 13px !important;
+  font-size: calc(13px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 html body.case-study .cs-hero .cs-tags li {
@@ -78,46 +78,46 @@ html body.case-study:not(#ll-cs) .cs-next__arrow .ll-arrow-glyph {
   width: 14px;
   height: 14px;
   flex-basis: 14px;
-  font-size: 12px;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px));
 }
 
 html body.case-study .cs-next-panel__foot .ll-arrow-glyph {
-  font-size: 1em;
+  font-size: calc(1em + var(--ll-global-text-size-adjustment, 0px));
 }
 
 /* Contact form field names and privacy copy remain secondary, but are readable. */
 html body.ll-contact-page .contact-kicker,
 html body.ll-contact-page .contact-form__field label {
-  font-size: 12px !important;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 html body.ll-contact-page .contact-form__privacy,
 html body.ll-contact-page .contact-form__actions p {
-  font-size: 13px !important;
+  font-size: calc(13px + var(--ll-global-text-size-adjustment, 0px)) !important;
   text-align: justify !important;
   text-align-last: start !important;
 }
 
 html body.home-index .ll-home-hero__rail > :not(.ll-home-hero__rail-line) {
-  font-size: 12px !important;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 /* Footer utility copy used to fall back to 10px despite the body scale. */
 html body .cs-footer__label {
-  font-size: 12px !important;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 html body .ll-footer__utility :is(a, p, span) {
-  font-size: 12px !important;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 html body .ll-footer__utility .ll-arrow-glyph {
-  font-size: 12px !important;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 @media (max-width: 560px) {
   html body .ll-footer__utility :is(a, p, span) {
-    font-size: 11px !important;
+    font-size: calc(11px + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 
@@ -138,7 +138,7 @@ html body p {
 /* Consent controls use the same label scale and standard touch height. */
 #cookie-consent .cookie-consent__title,
 #cookie-consent .cookie-consent__text {
-  font-size: 12px !important;
+  font-size: calc(12px + var(--ll-global-text-size-adjustment, 0px)) !important;
 }
 
 #cookie-consent .cookie-consent__button {
@@ -147,7 +147,7 @@ html body p {
 
 @media (max-width: 560px) {
   #cookie-consent .cookie-consent__text {
-    font-size: 11px !important;
+    font-size: calc(11px + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 }
 
@@ -168,7 +168,7 @@ html body .ll-skip-link {
   background: var(--ll-brand-black);
   color: var(--ll-brand-cream);
   font-family: var(--ll-sans);
-  font-size: var(--ll-size-label);
+  font-size: calc(var(--ll-size-label) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: var(--ll-ls-wide);
   text-decoration: none;
   text-transform: uppercase;
@@ -202,4 +202,11 @@ html body .ll-skip-link:focus-visible {
     bottom: calc(50% - 22px);
     left: -4px;
   }
+}
+
+/* Bracketed section labels ("[ Selected work ]", "[ Featured work ]", deck kickers) start flush with
+   the text beside and above them: Gridlite's "[" carries about 0.18em more space on its left than
+   letters and figures do, so the label is pulled back by that much. */
+html body :is(.ll-label, .ll-reel__label, .cs-footer__label, .ll-deck-kicker) {
+  text-indent: -0.18em;
 }

@@ -1,5 +1,6 @@
 import "@/styles/entries/home.css";
 import "@/styles/home-balance.css";
+import CaseReel from "@/components/home/CaseReel";
 import ClientStrip from "@/components/home/ClientStrip";
 import FeaturedWork from "@/components/home/FeaturedWork";
 import HomeHero from "@/components/home/HomeHero";
@@ -23,7 +24,7 @@ export default async function HomePage() {
     <>
       <BodyClass name="ll-site-footer-page home-index" />
       <PageStylesheet entry="home" />
-      <SiteHeader note={settings.headerNotes.home} contact="deck" sound />
+      <SiteHeader note={settings.headerNotes.home} />
       <MobileMenu current="home" />
       <MenuReel />
       <main id="main-content" data-page="ll-site-footer-page home-index">
@@ -33,6 +34,7 @@ export default async function HomePage() {
         <Services services={home.services} />
         <ClientStrip clients={home.clients} />
         <Manifesto about={home.about} />
+        <CaseReel />
       </main>
       <SiteFooter />
     </>

@@ -316,17 +316,17 @@ body.work-index :is(.cs-related, .cs-footer) .ll-reveal {
 }
 
 :where(body).case-study :is(.cs-related-row h2, .cs-footer h2),:where(body).work-index :is(.cs-related-row h2, .cs-footer h2) {
-  font-size: var(--ll-type-h2);
+  font-size: calc(var(--ll-type-h2) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-h2);
 }
 
 :where(body).case-study :is(.cs-story__copy, .cs-footer__copy),:where(body).work-index :is(.cs-story__copy, .cs-footer__copy) {
-  font-size: var(--ll-type-body-large);
+  font-size: calc(var(--ll-type-body-large) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-body-large);
 }
 
 :where(body).case-study .cs-footer__copy,:where(body).work-index .cs-footer__copy {
-  font-size: var(--ll-text-14);
+  font-size: calc(var(--ll-text-14) + var(--ll-global-text-size-adjustment, 0px));
   text-align: var(--ll-copy-align);
   text-wrap: pretty;
 }
@@ -355,7 +355,7 @@ body.work-index :is(.cs-related, .cs-footer) .ll-reveal {
   .cs-footer__label,
   .cs-footer__bottom
 ) {
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   line-height: var(--ll-leading-label);
 }
 

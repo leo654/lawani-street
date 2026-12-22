@@ -12,7 +12,7 @@ html body *:not(#global-square-corners)::after {
   box-sizing:border-box
 }
 html {
-  font-size:100%;
+  font-size:calc(100% + var(--ll-global-text-size-adjustment, 0px));
   min-width:320px;
   overflow-x:hidden;
   background:var(--ll-ink);
@@ -34,7 +34,7 @@ body {
   background:var(--ll-ink);
   color:var(--ll-white);
   font-family:var(--ll-sans);
-  font-size:var(--ll-type-body);
+  font-size:calc(var(--ll-type-body) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-body);
   text-transform:uppercase;
   text-rendering:optimizeLegibility;
@@ -65,19 +65,19 @@ ul {
   font-weight:700
 }
 h1 {
-  font-size:var(--ll-type-h1);
+  font-size:calc(var(--ll-type-h1) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-h1)
 }
 h2 {
-  font-size:var(--ll-type-h2);
+  font-size:calc(var(--ll-type-h2) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-h2)
 }
 h3 {
-  font-size:var(--ll-type-h3);
+  font-size:calc(var(--ll-type-h3) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-h3)
 }
 h4 {
-  font-size:var(--ll-type-h4);
+  font-size:calc(var(--ll-type-h4) + var(--ll-global-text-size-adjustment, 0px));
   line-height:var(--ll-leading-h4)
 }
 ul {
@@ -203,7 +203,7 @@ body:not(:where(body).home-index) .ll-contact-dock__studio {
   width:var(--ll-control-height);
   height:var(--ll-control-height);
   place-items:center;
-  font-size:28px;
+  font-size:calc(28px + var(--ll-global-text-size-adjustment, 0px));
   font-weight:700;
   line-height:1
 }

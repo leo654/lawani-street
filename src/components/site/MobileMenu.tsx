@@ -48,7 +48,7 @@ export default async function MobileMenu({ current }: Props) {
       </nav>
       <div className="ll-mobile-menu__actions">
         <a className="ll-mobile-menu__pitch ll-button" href="pitchdeck">
-          Resume
+          Résumé
         </a>
         <div>
           <a

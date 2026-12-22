@@ -28,6 +28,47 @@ html body :where(input:not([type="checkbox"]):not([type="radio"]), select, texta
   line-height: 1.5 !important;
 }
 
+html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select, [contenteditable="true"]) {
+  box-sizing: border-box;
+  height: 48px !important;
+  min-height: 48px !important;
+}
+
+/* Keep uploaded-image fields flush with the text and number controls beside them. */
+html body .upload-field-card--size-medium {
+  --ll-upload-card-radius: 4px;
+  --ll-upload-card-padding: 8px;
+  --ll-upload-card-border-width: 1px;
+  --ll-upload-inner-radius: max(
+    0px,
+    calc(var(--ll-upload-card-radius) - var(--ll-upload-card-padding) - var(--ll-upload-card-border-width))
+  );
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  padding: var(--ll-upload-card-padding) var(--ll-upload-card-padding) 0;
+  align-items: center;
+  border-radius: var(--ll-upload-card-radius);
+}
+
+html body .upload-field-card--size-medium .thumbnail,
+html body .upload-field-card--size-medium .upload-relationship-details__thumbnail {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ll-upload-inner-radius);
+}
+
+html body .upload-field-card--size-medium .upload-relationship-details,
+html body .upload-field-card--size-medium .upload-relationship-details__imageAndDetails,
+html body .upload-field-card--size-medium .upload-relationship-details__actions {
+  align-items: center;
+}
+
+html body .upload-field-card--size-medium .upload-relationship-details__details {
+  min-height: 32px;
+  justify-content: center;
+}
+
 html body textarea {
   min-height: 140px;
 }

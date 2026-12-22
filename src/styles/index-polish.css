@@ -21,7 +21,7 @@ html body:not(#global-square-corners).home-index .ll-contact-dock {
 html body:not(#global-square-corners).home-index .ll-contact-dock__primary.ll-button {
   width: max-content;
   padding-inline: 8px;
-  font-size: var(--ll-text-11);
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 12px;
 }
 
@@ -63,7 +63,7 @@ body.home-index .ll-services-columns section {
 body.home-index .ll-services-columns h3 {
   margin-bottom: clamp(24px, 2.5vw, 34px);
   font-family: var(--ll-sans, "Gridlite"), sans-serif !important;
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: calc(clamp(20px, 1.8vw, 26px) + var(--ll-global-text-size-adjustment, 0px));
   line-height: 1.2;
 }
 
@@ -230,7 +230,7 @@ body.home-index .ll-mobile-menu.is-open .ll-mobile-menu__actions > * { animation
     height: 55px;
     min-height: 55px;
     padding-inline: 19px;
-    font-size: var(--ll-text-15);
+    font-size: calc(var(--ll-text-15) + var(--ll-global-text-size-adjustment, 0px));
   }
 
   body.home-index #services .ll-service-links > .ll-button:first-child {
@@ -461,7 +461,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   margin: 0 0 8px;
   color: #858585 !important;
   font-family: var(--ll-sans) !important;
-  font-size: var(--ll-text-12) !important;
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   line-height: 1.35;
@@ -472,7 +472,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   margin: 0;
   color: var(--ll-brand-charcoal) !important;
   font-family: var(--ll-sans) !important;
-  font-size: clamp(30px, 3.2vw, 46px) !important;
+  font-size: calc(clamp(30px, 3.2vw, 46px) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 500 !important;
   letter-spacing: -0.06em !important;
   line-height: 0.94 !important;
@@ -504,7 +504,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   margin: 0 0 2px;
   color: #555 !important;
   font-family: var(--ll-sans) !important;
-  font-size: var(--ll-text-12) !important;
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
 }
@@ -537,7 +537,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   margin: 0;
   color: var(--ll-brand-charcoal) !important;
   font-family: var(--ll-sans) !important;
-  font-size: var(--ll-text-11) !important;
+  font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px)) !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
   line-height: 1.5;
@@ -663,12 +663,12 @@ html[data-theme] body.home-index .ll-footer__panel {
 :where(body).home-index .ll-footer__studio > p {
   margin-bottom: 18px;
   color: #60605d !important;
-  font-size: var(--ll-text-10) !important;
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: 0.14em !important;
 }
 
 :where(body).home-index .ll-footer__studio h2 {
-  font-size: clamp(4.75rem, 10.5vw, 10rem) !important;
+  font-size: calc(clamp(4.75rem, 10.5vw, 10rem) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -0.085em !important;
   line-height: 0.78 !important;
 }
@@ -682,7 +682,7 @@ html[data-theme] body.home-index .ll-footer__panel {
 }
 
 :where(body).home-index .ll-footer__year {
-  font-size: var(--ll-text-10) !important;
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px)) !important;
   padding-bottom: 14px;
 }
 
@@ -714,7 +714,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   color: rgba(255, 255, 255, 0.9);
   content: "LAGOS, NIGERIA  /  INDEPENDENT BY NATURE";
   font-family: var(--ll-sans);
-  font-size: var(--ll-text-10);
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px));
   letter-spacing: 0.12em;
   text-align: right;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
@@ -748,7 +748,7 @@ html[data-theme] body.home-index .ll-footer__panel {
 }
 
 :where(body).home-index .ll-footer__studio h2 {
-  font-size: clamp(4.75rem, 10.5vw, 10rem) !important;
+  font-size: calc(clamp(4.75rem, 10.5vw, 10rem) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: -0.095em !important;
   line-height: 0.72 !important;
 }
@@ -774,7 +774,7 @@ html[data-theme] body.home-index .ll-footer__panel {
 }
 
 :where(body).home-index .ll-footer__utility :where(a, p) {
-  font-size: var(--ll-text-10) !important;
+  font-size: calc(var(--ll-text-10) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: 0.055em !important;
 }
 
@@ -790,7 +790,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   }
 
   :where(body).home-index .ll-footer__studio h2 {
-    font-size: clamp(3rem, 13vw, 4.5rem) !important;
+    font-size: calc(clamp(3rem, 13vw, 4.5rem) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 
   :where(body).home-index .ll-footer__project-cta {
@@ -812,7 +812,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   }
 
   :where(body).home-index .ll-footer__marquee::after {
-    font-size: var(--ll-text-8);
+    font-size: calc(var(--ll-text-8) + var(--ll-global-text-size-adjustment, 0px));
     letter-spacing: 0.08em;
   }
 }
@@ -988,7 +988,7 @@ html[data-theme] body.home-index .ll-footer__panel {
   border: 1px dashed rgba(32, 34, 31, 0.34);
   color: var(--ll-brand-charcoal) !important;
   font-family: var(--ll-mono) !important;
-  font-size: var(--ll-text-12) !important;
+  font-size: calc(var(--ll-text-12) + var(--ll-global-text-size-adjustment, 0px)) !important;
   letter-spacing: 0 !important;
   line-height: 1.1;
   transition: color var(--motion-control) var(--motion-ease-out), background-color var(--motion-control) var(--motion-ease-out), border-color var(--motion-control) var(--motion-ease-out);
@@ -1053,7 +1053,7 @@ html[data-theme] body.home-index .ll-footer__panel {
     min-height: 40px;
     gap: 8px;
     padding: 6px 9px;
-    font-size: var(--ll-text-11) !important;
+    font-size: calc(var(--ll-text-11) + var(--ll-global-text-size-adjustment, 0px)) !important;
   }
 
   :where(body).home-index .ll-footer__utility nav.ll-footer__social-links svg {

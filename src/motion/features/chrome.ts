@@ -93,14 +93,17 @@ function initViewportState(scope: Scope) {
       return rect.width || rect.height ? rect.top + scrollY : Infinity;
     });
   };
+  // Before any section reaches the threshold, the header keeps the page's own note (on Privacy the
+  // footer is the only section with a note, and it should not take over from the top).
+  const pageNote = note ? getNoteText(note) : "";
   const updateNote = () => {
     if (!note || keepProjectNote || !sections.length) return;
-    let active = sections[0];
+    let active: Element | null = null;
     const threshold = scrollY + innerHeight * SCROLL.NAV_NOTE_THRESHOLD;
     sections.forEach((section, index) => {
       if (tops[index] <= threshold) active = section;
     });
-    const next = active.getAttribute("data-ll-section-note");
+    const next = active ? (active as Element).getAttribute("data-ll-section-note") : pageNote;
     if (!next || getNoteText(note) === next) return;
     setNoteText(note, next);
     if (!reducedMotion() && typeof note.animate === "function") {
@@ -154,7 +157,7 @@ function initMenu(scope: Scope) {
   const menuReelVideo = document.querySelector<HTMLVideoElement>("[data-ll-menu-reel-video]");
   const note = document.querySelector("[data-ll-nav-note]");
   const main = document.querySelector("main");
-  const contactDock = document.querySelector<HTMLElement>(".ll-contact-dock");
+  const contactDock = document.querySelector<HTMLElement>(".ll-contact-dock, [data-ll-inquiries]");
   let lastFocused: Element | null = null;
   let previousNote = "";
 

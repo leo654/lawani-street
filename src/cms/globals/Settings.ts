@@ -34,6 +34,30 @@ export const Settings: GlobalConfig = {
           ],
         },
         {
+          label: "Typography",
+          fields: [
+            {
+              name: "globalTextSizeAdjustment",
+              type: "select",
+              defaultValue: "0",
+              options: [
+                { label: "−10 px", value: "-10" },
+                { label: "−8 px", value: "-8" },
+                { label: "−6 px", value: "-6" },
+                { label: "−4 px", value: "-4" },
+                { label: "−2 px", value: "-2" },
+                { label: "0 px", value: "0" },
+                { label: "+2 px", value: "2" },
+                { label: "+4 px", value: "4" },
+                { label: "+6 px", value: "6" },
+                { label: "+8 px", value: "8" },
+                { label: "+10 px", value: "10" },
+              ],
+              admin: { description: "Shift every text size across the public site by 2 px steps." },
+            },
+          ],
+        },
+        {
           label: "Footer",
           name: "footer",
           fields: [
