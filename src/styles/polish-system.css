@@ -95,3 +95,157 @@ html body.home-index:not(#ll-polish) .ll-work-intro .ll-label {
 html body.home-index .ll-reel {
   --reel-night: var(--ll-brand-black, #070807);
 }
+
+/* ==========================================================================
+   Senior polish (23 Dec): one grid edge, a visible title on every case study,
+   an index that reads like one, and quieter chrome.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- home: featured work as an index */
+
+/* Each row is numbered like the work page and the reel (01-05). The number follows the name as a small raised
+   label, so the names start on the same edge as "[ Featured work ]". "( + )" sits against the pictures it
+   opens instead of floating mid-row. */
+html body.home-index:not(#ll-polish) .ll-work .lwa-archive {
+  counter-reset: ll-case;
+}
+
+html body.home-index:not(#ll-polish) .ll-work .lwa-project {
+  counter-increment: ll-case;
+}
+
+html body.home-index:not(#ll-polish) .ll-work .lwa-project__title::after {
+  content: counter(ll-case, decimal-leading-zero);
+  flex: none;
+  align-self: flex-start;
+  margin-left: 10px;
+  color: rgba(var(--ll-brand-charcoal-rgb, 32, 34, 31), 0.62);
+  font-family: var(--ll-mono, var(--ll-sans));
+  font-size: calc(var(--ll-step-meta) + var(--ll-global-text-size-adjustment, 0px));
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 821px) {
+  html body.home-index:not(#ll-polish) .ll-work .lwa-project__title {
+    grid-column: 1 / span 3;
+  }
+
+  html body.home-index:not(#ll-polish) .ll-work .lwa-project__tags {
+    grid-column: 4 / span 3;
+  }
+
+  html body.home-index:not(#ll-polish) .ll-work .lwa-project__state {
+    grid-column: 7 / span 1;
+    justify-self: end;
+  }
+}
+
+/* ---------------------------------------------------------------- home: expertise as an index */
+
+/* Desktop: each category name sits in its own left column beside its list, with the count under it, so the
+   three lists read as one index; the gaps between categories come down to 96px. Two-digit item numbers
+   match the counts. Phones keep the stacked layout. */
+@media (min-width: 992px) {
+  html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-sets__categories {
+    gap: 96px;
+  }
+
+  html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-category {
+    display: grid;
+    grid-template-columns: clamp(150px, 15vw, 240px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(18px, 2.3vw, 42px);
+    align-items: start;
+  }
+
+  html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-category__content {
+    display: contents;
+  }
+
+  html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-category h3 {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 !important;
+    padding-top: var(--ll-skill-head-offset, 10px);
+  }
+
+  html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-category__count {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: 12px;
+  }
+
+  html body.home-index:not(#ll-polish) #services.ll-skill-sets .ll-skill-category ol {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---------------------------------------------------------------- case studies: one edge, a real title */
+
+/* Desktop edges on the same 36px gutter as every other page, so the gallery's right edge lines up with the
+   header controls. Pictures keep their tight 12px gaps, and the panel and gallery still start on the 12px
+   line the header sits on. */
+@media (min-width: 961px) {
+  html body.case-study:not(#ll-polish):not(#ll-cs) {
+    --cs-gutter: var(--ll-page-gutter, 36px);
+    --cs-media-gap: 12px;
+    --cs-top: 12px;
+    --ll-menu-header-top: max(12px, env(safe-area-inset-top));
+  }
+}
+
+/* The project name was hidden from view; it now heads the panel on the 30px subhead step, under the
+   disciplines and year. */
+html body.case-study:not(#ll-polish):not(#ll-cs) .cs-hero {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "mark tags date"
+    "title title title";
+  row-gap: 0;
+}
+
+html body.case-study:not(#ll-polish):not(#ll-cs) .cs-hero .cs-tags:not(.cs-project-date) {
+  padding-left: 0;
+}
+
+html body.case-study:not(#ll-polish):not(#ll-cs) .cs-hero h1.cs-title {
+  grid-area: title;
+  margin: 28px 0 0;
+  overflow-wrap: anywhere;
+  color: var(--ll-brand-charcoal, #20221f);
+  font-size: calc(var(--ll-step-subhead) + var(--ll-global-text-size-adjustment, 0px)) !important;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 960px) {
+  html body.case-study:not(#ll-polish):not(#ll-cs) .cs-hero h1.cs-title {
+    margin-top: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------- contact: flat card */
+
+/* The site's surfaces are flat and square; the contact card was the one thing with a drop shadow. */
+html body.ll-contact-page:not(#ll-polish) .contact-card {
+  box-shadow: none;
+}
+
+@media (min-width: 961px) {
+  html body.case-study:not(#ll-polish):not(#ll-cs) .cs-hero {
+    padding-bottom: 28px;
+  }
+}
+
+/* ---------------------------------------------------------------- work: years on the row line */
+
+/* Each year now shares its line with the first project under it ("[2025]" sat 11px above "[02] Ademi"). */
+@media (min-width: 1024px) {
+  html body.work-index:not(#ll-polish) .lwx .lwx-year__label {
+    padding-top: 11px;
+  }
+}

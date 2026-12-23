@@ -45,7 +45,7 @@ export default function Services({ services }: { services: Home["services"] }) {
                     <li key={index}>
                       <button type="button" data-skill-row="" aria-pressed="false">
                         <span>{item}</span>
-                        <span>{index + 1}</span>
+                        <span>{String(index + 1).padStart(2, "0")}</span>
                       </button>
                     </li>
                   ))}

@@ -25,7 +25,7 @@ export default function CaseStudy({ project, number, next }: Props) {
             <span className="cs-hero__mark" aria-hidden="true">
               <img src={project.mark.src} alt="" width={project.mark.width} height={project.mark.height} decoding="async" />
             </span>
-            <h1 className="cs-title ll-visually-hidden" id="cs-title">
+            <h1 className="cs-title" id="cs-title">
               {project.title}
             </h1>
             <div className="cs-hero__meta">
@@ -61,7 +61,7 @@ export default function CaseStudy({ project, number, next }: Props) {
           <section className="cs-next" aria-labelledby="next-title" data-ll-section-note="Next project">
             <div className="cs-next__head">
               <p id="next-title" data-mk-text="none">
-                Next project:
+                Next project
               </p>
               <a href="work">
                 <span>View all work</span>

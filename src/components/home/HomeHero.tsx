@@ -19,7 +19,7 @@ export default function HomeHero({ hero }: { hero: Home["hero"] }) {
             ))}
           </h1>
         </div>
-        <div className="ll-home-hero__rail" aria-label="Studio information">
+        <div className="ll-home-hero__rail" aria-label="Portfolio information">
           <span className="ll-home-hero__rail-line" aria-hidden="true" />
           <span className="ll-home-hero__stat">{hero.stat}</span>
           <time dateTime="" data-ll-clock="">
