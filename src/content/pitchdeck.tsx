@@ -44,7 +44,7 @@ export default async function PitchDeck() {
           </div>
           <div className="ll-deck__mobile-meta" aria-hidden="true">
             {" "}
-            <span>Independent creative studio</span> <span>London / everywhere</span>{" "}
+            <span>Portfolio</span> <span>London / everywhere</span>{" "}
           </div>
         </section>
       </main>

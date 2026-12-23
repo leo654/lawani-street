@@ -1,14 +1,14 @@
 {
  "home": {
-  "title": "Lawani St | Independent Creative Studio",
+  "title": "Lawani St | Portfolio",
   "path": "/",
-  "description": "Lawani St is an independent creative studio building distinctive identities, digital products, and experiences.",
+  "description": "A portfolio of distinctive identities, digital products, and experiences by Lawani St.",
   "socialDescription": "Distinctive identities, digital products, and experiences for ambitious brands.",
-  "imageAlt": "Lawani St — independent creative studio",
+  "imageAlt": "Lawani St — portfolio",
   "themeColor": "#efeee8"
  },
  "work": {
-  "title": "Selected Work | Lawani St — Independent Creative Studio",
+  "title": "Selected Work | Lawani St — Portfolio",
   "path": "/work",
   "description": "Selected identities, digital products, and campaigns created for ambitious brands by Lawani St.",
   "themeColor": "#e8e7e1"
@@ -94,7 +94,7 @@
   "path": "/pitchdeck",
   "description": "The Lawani St resume: experience, capabilities, selected work, and ways to collaborate.",
   "socialDescription": "A sharp look at the Lawani St studio, its thinking, capabilities, work, and working style.",
-  "imageAlt": "Lawani St — independent creative studio",
+  "imageAlt": "Lawani St — portfolio",
   "themeColor": "#070807"
  }
 }

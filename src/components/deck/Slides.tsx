@@ -30,7 +30,7 @@ const Email = ({ email }: { email: string }) => {
 const FrameTop = () => (
   <header className="ll-deck-frame__top" aria-hidden="true">
     <span>Lawani St.</span>
-    <span>Independent creative studio</span>
+    <span>Portfolio</span>
   </header>
 );
 
